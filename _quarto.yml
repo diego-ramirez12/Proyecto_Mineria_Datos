@@ -26,6 +26,12 @@ book:
         - entregas/E1_arquitectura_dw/uso_ia.qmd
         - entregas/E1_arquitectura_dw/pivote.qmd
 
+    - part: "E2 - EDA y Preparación de Datos"
+      chapters:
+        - entregas/E2_EDA/preparacion.qmd
+        - entregas/E2_EDA/pipeline.qmd
+        - entregas/E2_EDA/uso_ia.qmd
+
 format:
   html:
     toc: true

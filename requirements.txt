@@ -1,0 +1,6 @@
+pandas
+#Opcional google-cloud-bigquery
+db-dtypes
+pyarrow
+ipython
+ipykernel

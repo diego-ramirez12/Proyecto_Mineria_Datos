@@ -635,5 +635,291 @@
       "E1 - Arquitectura del DW",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Precisión del alcance según las fuentes disponibles</span>"
     ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html",
+    "href": "entregas/E2_EDA/preparacion.html",
+    "title": "14  Preparación de datos",
+    "section": "",
+    "text": "14.1 Alcance de esta sección\nEste documento presenta el trabajo de integración, homologación y validación realizado sobre las fuentes de salud y población del proyecto. La evidencia técnica se encuentra en los notebooks y scripts SQL del repositorio. La página sintetiza los problemas encontrados, las decisiones tomadas, los resultados y sus limitaciones.\nLa guía de la Entrega E2 — EDA y Preparación de Datos exige diagnosticar los problemas de calidad y justificar su tratamiento; también solicita reducción de dimensionalidad, muestreo, comparación antes/después, un pipeline reproducible y la carga del Data Warehouse. Estas últimas actividades son obligaciones de la entrega completa del equipo y no se consideran demostradas por el trabajo descrito en esta página.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#alcance-de-esta-sección",
+    "href": "entregas/E2_EDA/preparacion.html#alcance-de-esta-sección",
+    "title": "14  Preparación de datos",
+    "section": "",
+    "text": "NotaCriterio de documentación\n\n\n\nTodas las cifras presentadas proceden de los resultados obtenidos y compartidos durante las verificaciones del equipo. Los registros no conciliables se conservaron salvo la deduplicación exacta y justificada de afecciones. No se imputaron valores demográficos sin evidencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#fuentes-y-granularidad",
+    "href": "entregas/E2_EDA/preparacion.html#fuentes-y-granularidad",
+    "title": "14  Preparación de datos",
+    "section": "14.2 Fuentes y granularidad",
+    "text": "14.2 Fuentes y granularidad\nEl periodo de referencia es 2012–2019. Los datos se alojan en Google BigQuery, proyecto proyectomineria-511105, con una capa staging de datos de origen y una capa preparado de vistas transformadas.\n\n\n\n\n\n\n\n\n\nFuente\nContenido\nGrano de trabajo\nVolumen\n\n\n\n\nDGIS, Egresos hospitalarios\nHospitalizaciones y diagnósticos\nUna hospitalización por (anio_edicion, id_egreso)\n560,000 egresos muestreados\n\n\nINEGI, Defunciones generales\nDefunciones y causas básicas\nUna fila por defunción de la muestra\n560,000 defunciones muestreadas\n\n\nCONAPO, Proyecciones quinquenales\nPoblación municipal por edad y sexo\nAño × municipio × sexo × grupo de edad\n39,600 filas originales; 712,800 filas en formato largo\n\n\nDGIS, Afecciones\nCondiciones adicionales de hospitalizaciones\nCero o varias afecciones por egreso\n21,872,682 registros originales; 540,874 vinculados y normalizados\n\n\n\nSe distinguieron dos conceptos temporales: anio_edicion, que identifica la tabla o archivo de procedencia, y anio_analisis, que representa el año del evento cuando este puede ubicarse de manera válida dentro del intervalo estudiado. Esta separación es indispensable para evitar equiparar año de registro con año de ocurrencia.\n\n14.2.1 Arquitectura de preparación\n\n\n\n\n\nflowchart TD\n    S[\"staging: fuentes originales\"]\n    S --&gt; E[\"4 vistas normalizadas de Egresos\"]\n    S --&gt; D[\"4 vistas normalizadas de Defunciones\"]\n    S --&gt; C[\"3 vistas normalizadas de CONAPO\"]\n    S --&gt; A[\"2 vistas de vinculación y normalización de Afecciones\"]\n    E --&gt; EI[\"egresos_integrados\"]\n    D --&gt; DI[\"defunciones_integradas\"]\n    C --&gt; CI[\"conapo_integrado\"]\n    A -.-&gt;|anio_edicion + id_egreso| EI\n    EI --&gt; V[\"Reconciliaciones y controles de calidad\"]\n    DI --&gt; V\n    CI --&gt; V\n    A --&gt; V\n    V --&gt; DW[\"Insumos para DW y DataMart del equipo\"]\n\n\n\n\n\n\nNo se creó una sola tabla física que mezcle todos los eventos. Las fuentes conservan granularidades diferentes: Defunciones y Egresos no comparten una clave que permita identificar a la misma persona; Afecciones mantiene una relación 1:N con Egresos; CONAPO aporta combinaciones demográficas y población de referencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#diagnóstico-y-reglas-de-normalización",
+    "href": "entregas/E2_EDA/preparacion.html#diagnóstico-y-reglas-de-normalización",
+    "title": "14  Preparación de datos",
+    "section": "14.3 Diagnóstico y reglas de normalización",
+    "text": "14.3 Diagnóstico y reglas de normalización\n\n14.3.1 Geografía municipal\nProblema identificado. Las fuentes empleaban claves de entidad y municipio con formatos distintos y códigos especiales para lugares no especificados o sin correspondencia. Se requería una clave municipal comparable con CONAPO.\nTratamiento. Se homologaron las claves, se contrastaron contra el catálogo poblacional disponible y se conservaron las claves originales y el estado de la correspondencia. No se asignaron municipios por aproximación cuando faltaba evidencia.\nEvidencia. En la comparación final por año de análisis, la representación municipal fue de 98.99 % a 99.31 % para Defunciones y de 98.51 % a 99.39 % para Egresos, respecto a los 2,475 municipios por año de CONAPO. En todos los años, las claves municipales válidas observadas en las dos fuentes tenían correspondencia en CONAPO: cero municipios normalizados ausentes del catálogo.\nInterpretación. La homologación territorial permite comparar conjuntos por clave municipal. Los municipios sin registros en la muestra no pueden interpretarse como municipios sin eventos reales.\n\n\n14.3.2 Sexo y edad\nProblema identificado. CONAPO utiliza categorías HOMBRES y MUJERES; DGIS e INEGI utilizan códigos. Las edades están expresadas en diferentes unidades o codificaciones según la fuente.\nTratamiento. Se homologaron los códigos de sexo a 1 y 2 cuando correspondía, sin transformar valores desconocidos en categorías conocidas. Las edades interpretables se expresaron en años y después se agruparon en 18 intervalos quinquenales, de 0-4 a 85+. Las edades desconocidas permanecen marcadas como tales.\nInterpretación. La transformación facilita las comparaciones con los grupos poblacionales de CONAPO sin fabricar edades ni categorías de sexo. Las comparaciones completas solo incluyen combinaciones efectivamente conciliables.\n\n\n14.3.3 Tiempo y año de ocurrencia\nProblema identificado. En Defunciones hay diferencia entre el año de registro y el de ocurrencia. En Egresos se detectaron formatos heterogéneos de fecha entre ediciones y una lógica administrativa de MES_ESTADISTICO que no siempre coincide con el mes calendario.\nTratamiento. Se conservaron las referencias originales y se calculó anio_analisis únicamente para eventos coherentes con el periodo 2012–2019. En Egresos no se sustituyó automáticamente el mes estadístico por el mes calendario.\n\n\n\nValidación temporal\nDefunciones\nEgresos\n\n\n\n\nRegistros originales\n560,000\n560,000\n\n\nEventos con año de análisis válido\n557,177\n558,922\n\n\nSin año de análisis asignado\n2,823\n1,078\n\n\nAño de evento distinto al de edición\n10,312\n4,054\n\n\n\nInterpretación. Los registros con cambio de año son casos detectados y reconciliados, no duplicados. Los registros sin anio_analisis permanecen en las vistas para auditoría. La ausencia de años fuera del periodo en esa columna se debe a la regla de asignación; no significa que los archivos originales carecieran de fechas fuera del intervalo.\n\n\n14.3.4 Diagnósticos y causas de defunción\nProblema identificado. DIAG_INI y AFECPRIN cumplen funciones diferentes en Egresos, mientras que causa_def identifica la causa básica en Defunciones. Se identificaron diferencias de espacios, mayúsculas y algunos códigos con formato sospechoso.\nTratamiento. Se estandarizó la representación de los códigos, se conservaron las variables originales y se marcaron anomalías para su revisión. AFECPRIN no se equiparó con la primera afección adicional (NUMAFEC = 1).\nLímite. La comprobación del patrón de un código CIE-10 no certifica su existencia o vigencia clínica en un catálogo histórico. Este cotejo semántico queda identificado como limitación de calidad.\n\n\n14.3.5 Afecciones: vinculación y duplicados\nLas condiciones adicionales se vincularon con los egresos muestreados mediante (anio_edicion, id_egreso), no mediante el año real de ocurrencia.\n\n\n\nComprobación\nResultado\n\n\n\n\nAfecciones vinculadas antes de deduplicar\n540,927\n\n\nFilas redundantes exactas eliminadas\n53\n\n\nAfecciones vinculadas y normalizadas\n540,874\n\n\nEgresos con una o más afecciones\n363,689\n\n\nEgresos sin afecciones adicionales vinculadas\n196,311\n\n\n\nDecisión. Se eliminaron solamente las 53 filas redundantes bajo la regla comprobada, conservando los 560,000 egresos. Una hospitalización puede tener varias afecciones, por lo que sus conteos no deben sumarse como si fueran hospitalizaciones adicionales. La relación sigue siendo 1:N.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#consolidación-y-controles-de-calidad",
+    "href": "entregas/E2_EDA/preparacion.html#consolidación-y-controles-de-calidad",
+    "title": "14  Preparación de datos",
+    "section": "14.4 Consolidación y controles de calidad",
+    "text": "14.4 Consolidación y controles de calidad\nDespués de normalizar las fuentes, se construyeron y verificaron las vistas egresos_integrados, defunciones_integradas y conapo_integrado. Afecciones permanece vinculada y normalizada en su propia granularidad.\n\n\n\n\n\n\n\n\nEstructura preparada\nFilas conservadas\nComprobaciones principales\n\n\n\n\negresos_integrados\n560,000\n70,000 por edición; correspondencia con las cuatro vistas normalizadas; sin diferencias en los campos contrastados\n\n\ndefunciones_integradas\n560,000\n70,000 por edición; concordancia de indicadores geográficos, edad, tiempo y causa\n\n\nconapo_integrado\n712,800\n89,100 por año; cero combinaciones repetidas y cero diferencias entre sumas quinquenales y totales por municipio y sexo\n\n\nafecciones_normalizadas\n540,874\nVinculación a egresos y eliminación documentada de 53 redundancias\n\n\n\n\n14.4.1 Correspondencia demográfica con CONAPO\nLa reconciliación utilizó año de análisis, clave municipal, sexo y grupo de edad. Se clasificó cada evento en una única categoría de correspondencia o excepción, evitando dobles conteos.\n\n\n\n\n\n\n\n\nIndicador\nDefunciones\nEgresos\n\n\n\n\nRegistros de eventos de la muestra\n560,000\n560,000\n\n\nRegistros con correspondencia demográfica\n549,991 (98.21 %)\n553,462 (98.83 %)\n\n\nRegistros sin combinación completa en CONAPO, una vez validadas todas las claves\n0\n0\n\n\nRegistros enlazados con población positiva\n549,989\n553,460\n\n\nRegistros enlazados con población igual a cero\n2\n2\n\n\n\nInterpretación. Cuando las cuatro claves del evento eran válidas y conciliables, la combinación existía en CONAPO. La diferencia hasta los 560,000 registros corresponde a componentes ausentes, especiales o no conciliables; no equivale a fallas de la unión entre claves completas.\n\n\n14.4.2 Excepciones: cuatro denominadores iguales a cero\nSe examinaron las combinaciones de municipio, sexo, edad y año con eventos registrados y población proyectada de cero. También se revisaron los años cercanos y los valores para el otro sexo.\n\n\n\n\n\n\n\n\n\n\n\nFuente\nAño\nMunicipio\nSexo\nEdad\nPoblación CONAPO\n\n\n\n\nDefunciones\n2015\nSan Miguel Yotao (20288)\n1\n85+\n0\n\n\nDefunciones\n2016\nSan Miguel del Río (20267)\n2\n85+\n0\n\n\nEgresos\n2012\nSanta Magdalena Jicotlán (20047)\n1\n15-19\n0\n\n\nEgresos\n2013\nSantiago Tepetlapa (20488)\n2\n15-19\n0\n\n\n\nDecisión documentada. Se conservan los cuatro eventos y los valores originales de población, sin imputar ni eliminar registros. Los denominadores cero deben producir resultados indefinidos (NULL) cuando alguna operación requiera dividir entre población. Estos casos no demuestran por sí solos un error en las fuentes.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#registro-resumido-de-decisiones",
+    "href": "entregas/E2_EDA/preparacion.html#registro-resumido-de-decisiones",
+    "title": "14  Preparación de datos",
+    "section": "14.5 Registro resumido de decisiones",
+    "text": "14.5 Registro resumido de decisiones\n\n\n\n\n\n\n\n\nSituación detectada\nTratamiento realizado\nJustificación y efecto\n\n\n\n\nClaves territoriales heterogéneas o especiales\nHomologar las interpretables; conservar originales y alertas\nFacilita conciliación municipal sin asignaciones arbitrarias\n\n\nEdad en distintas unidades o desconocida\nConversión a años y grupos quinquenales; valores no resolubles marcados\nCompatibilidad con CONAPO sin inventar edades\n\n\nFechas y años de registro/ocurrencia distintos\nSeparar año de edición y año del evento\nEvita atribuir eventos al año incorrecto\n\n\nDiagnósticos con presentaciones distintas\nNormalizar forma y guardar códigos originales\nMejora comparación; no sustituye validación semántica CIE-10\n\n\nAfecciones repetidas de forma exacta\nEliminar 53 redundancias comprobadas\nEvita sobrecontar condiciones, manteniendo hospitales y sus relaciones\n\n\nCombinaciones con población cero\nConservar cuatro eventos y denominadores cero\nEvita alterar proyecciones sin evidencia; impide divisiones inválidas\n\n\nEventos muestreados y población completa\nDocumentar el límite inferencial\nNo presentar cocientes directos como tasas poblacionales reales",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#limitaciones-y-trabajo-que-permanece-pendiente",
+    "href": "entregas/E2_EDA/preparacion.html#limitaciones-y-trabajo-que-permanece-pendiente",
+    "title": "14  Preparación de datos",
+    "section": "14.6 Limitaciones y trabajo que permanece pendiente",
+    "text": "14.6 Limitaciones y trabajo que permanece pendiente\n\nMuestreo de eventos. Las muestras de 70,000 eventos por edición no contienen todos los casos registrados en el país. No se pueden calcular tasas de mortalidad u hospitalización reales dividiéndolas directamente por la población completa de CONAPO sin un procedimiento inferencial justificado.\nDiferente granularidad. Egresos, Defunciones, Afecciones y Población no representan el mismo tipo de observación. La comparación de Egresos y Defunciones requiere agregaciones; no identifica personas compartidas.\nCobertura de categorías. Los registros no conciliables conservan marcas de calidad y no deben eliminarse silenciosamente.\nCIE-10. Queda pendiente la verificación semántica exhaustiva frente a los catálogos históricos correspondientes.\nResto de la entrega E2. El análisis descriptivo completo, Gini y entropía, reducción con χ²/correlación/PCA, evaluación del muestreo, comparación estadística antes/después, poblamiento del DW/DataMart y prueba del pipeline desde un clon limpio deben documentarse con las evidencias de las personas responsables. Esta página no los presenta como terminados.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#evidencia-técnica-y-reproducibilidad",
+    "href": "entregas/E2_EDA/preparacion.html#evidencia-técnica-y-reproducibilidad",
+    "title": "14  Preparación de datos",
+    "section": "14.7 Evidencia técnica y reproducibilidad",
+    "text": "14.7 Evidencia técnica y reproducibilidad\nLa evidencia técnica original se conserva en los siguientes archivos de entregas/E2_EDA/:\n\nnotebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb: preparación de los archivos de origen para su carga.\nnotebooks/01_diagnostico_calidad.ipynb: inventario y diagnóstico de staging.\nnotebooks/02_normalizacion.ipynb: consultas exploratorias, interpretaciones y definiciones históricas de las 13 vistas de normalización.\nsql/integracion/conapo_integrado.sql, defunciones_integradas.sql y egresos_integrados.sql: vistas de consolidación.\nsql/validacion/: validaciones específicas de integrados, relación Egresos–Afecciones y reconciliaciones demográficas, geográficas y temporales.\n\nLas vistas preparadas son recursos de BigQuery; documentar su SQL en un notebook no equivale a haber demostrado una ejecución automática desde cero. La reproducibilidad completa requiere definir el orden de dependencias y un punto de entrada de pipeline, con verificación externa como pide la guía E2.\n\n\n\n\n\n\nTipLectura de los resultados\n\n\n\nLa validación de una consulta como SUCCESS en BigQuery demuestra que se ejecutó sin errores. La conformidad de calidad se sustenta en sus resultados: conteos, unicidad, diferencias de campos y estados de correspondencia registrados por el equipo.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#conclusión",
+    "href": "entregas/E2_EDA/preparacion.html#conclusión",
+    "title": "14  Preparación de datos",
+    "section": "14.8 Conclusión",
+    "text": "14.8 Conclusión\nLa preparación de datos dejó cuatro fuentes con representaciones demográficas y geográficas conciliables, respetando sus distintos granos. Los controles de calidad conservaron 560,000 egresos y 560,000 defunciones; verificaron el grano poblacional de 712,800 filas y la relación de 540,874 afecciones adicionales con la muestra de hospitalizaciones. La conciliación demográfica superó el 98 % en ambas fuentes y no presentó combinaciones completas sin coincidencia en CONAPO.\nEstos resultados constituyen insumos validados para las fases posteriores; no equivalen a afirmar que el dataset global esté ya reducido, que el DW esté poblado o que el pipeline de la entrega E2 haya sido probado desde cero.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html",
+    "href": "entregas/E2_EDA/pipeline.html",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "",
+    "text": "15.1 Propósito y alcance\nEsta página explica cómo se prepararon y relacionaron las fuentes de Egresos hospitalarios (DGIS), Defunciones generales (INEGI), Afecciones (DGIS) y proyecciones poblacionales (CONAPO), durante 2012–2019, en el proyecto de BigQuery proyectomineria-511105. Documenta las dependencias entre los insumos, las vistas y las consultas de validación, con énfasis en las tareas de integración y calidad de datos de la Persona 1.\nEl proceso descrito produjo vistas utilizables en el dataset preparado. No implica que el pipeline completo de la entrega E2 —hasta la carga del DW y el DataMart— esté automatizado ni verificado desde un clon limpio. Esa prueba de reproducibilidad y la carga de las capas analíticas requieren trabajo coordinado con el resto del equipo.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#propósito-y-alcance",
+    "href": "entregas/E2_EDA/pipeline.html#propósito-y-alcance",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "",
+    "text": "NotaAlcance de esta página\n\n\n\nEl detalle de los problemas de datos, sus tratamientos y sus resultados está en Preparación de datos. Las consultas SQL originales y las definiciones históricas de las vistas normalizadas están en notebooks/02_normalizacion.ipynb; los scripts finales de integración y reconciliación se encuentran en sql/.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#arquitectura-de-datos",
+    "href": "entregas/E2_EDA/pipeline.html#arquitectura-de-datos",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.2 Arquitectura de datos",
+    "text": "15.2 Arquitectura de datos\nSe mantuvieron separados los datos de entrada y las transformaciones:\n\n\n\n\n\n\n\n\n\nCapa\nUbicación\nFinalidad\nEstado conocido\n\n\n\n\nArchivos de origen y muestreo\nPreparación local; notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb\nVerificar esquemas, preparar muestras y documentar la ingesta\nProceso documentado; no se afirma una ejecución integral automática\n\n\nDatos fuente\nproyectomineria-511105.staging\nMantener las tablas cargadas para reproducir las transformaciones\nDisponible en BigQuery durante las validaciones\n\n\nNormalización\nproyectomineria-511105.preparado\nHomologar claves, sexo, edades, fechas y diagnósticos\n13 vistas creadas y documentadas\n\n\nIntegración\nproyectomineria-511105.preparado\nConsolidar Egresos, Defunciones y CONAPO sin cambiar sus granos\n3 vistas integradas verificadas\n\n\nControles de calidad\nConsultas en sql/validacion/\nComprobar conservación, unicidad, vinculación y compatibilidad\nConsultas ejecutadas; resultados analizados\n\n\nDW y DataMart\nArquitectura definida en E1\nPoblar dimensiones, hechos y ejecutar consultas analíticas\nPendiente de evidencia de carga y validación del equipo\n\n\n\n\n\n\n\n\nflowchart TD\n    S[\"Tablas staging: INEGI, DGIS y CONAPO\"]\n    N[\"13 vistas de normalización y vinculación\"]\n    EI[\"egresos_integrados\"]\n    DI[\"defunciones_integradas\"]\n    CI[\"conapo_integrado\"]\n    A[\"afecciones_normalizadas\"]\n    V[\"Pruebas de conservación y reconciliación\"]\n    DW[\"Carga DW / DataMart — responsabilidad del equipo\"]\n    S --&gt; N\n    N --&gt; EI\n    S --&gt; DI\n    N -.-&gt;|Vistas de Defunciones para comprobar equivalencia| DI\n    N --&gt; CI\n    N --&gt; A\n    EI --&gt; V\n    DI --&gt; V\n    CI --&gt; V\n    A --&gt; V\n    V -.-&gt;|Insumos validados, no carga demostrada| DW\n\n\n\n\n\n\nLa salida de esta etapa no es una única tabla combinada. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#entradas-muestras-y-granularidad",
+    "href": "entregas/E2_EDA/pipeline.html#entradas-muestras-y-granularidad",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.3 Entradas, muestras y granularidad",
+    "text": "15.3 Entradas, muestras y granularidad\n\n\n\n\n\n\n\n\n\nFuente\nEntrada de BigQuery\nGrano de salida\nFilas comprobadas\n\n\n\n\nEgresos DGIS\nstaging.Egresos_2012 … Egresos_2019\n(anio_edicion, id_egreso); una fila por hospitalización\n560,000\n\n\nDefunciones INEGI\nstaging.Defunciones_generales_muestra_12 … _19\nUna fila por defunción muestreada; sin ID individual fiable para combinar vistas\n560,000\n\n\nCONAPO\nstaging.CONAPO_quinquenal\nAño × municipio × sexo × grupo quinquenal\n712,800 tras despivotar\n\n\nAfecciones DGIS\nstaging.Afecciones_2012 … Afecciones_2019\nCero o varias afecciones por (anio_edicion, id_egreso)\n540,874 vinculadas y normalizadas\n\n\n\nLas muestras de Egresos y Defunciones incluyen 70,000 registros por edición. CONAPO contiene proyecciones poblacionales y no constituye una muestra comparable de eventos. Se mantiene anio_edicion como clave de procedencia; anio_analisis representa el año del evento cuando es interpretable para el intervalo 2012–2019.\n\n\n\n\n\n\nAdvertenciaRestricción metodológica\n\n\n\nLos conteos de hospitalizaciones o defunciones de estas muestras no son estimaciones directas de todos los eventos nacionales. Dividirlos por la población completa de CONAPO no produce tasas poblacionales reales sin justificar el diseño y los ajustes inferenciales correspondientes.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#dependencias-y-orden-de-creación-de-vistas",
+    "href": "entregas/E2_EDA/pipeline.html#dependencias-y-orden-de-creación-de-vistas",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.4 Dependencias y orden de creación de vistas",
+    "text": "15.4 Dependencias y orden de creación de vistas\nLa secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.\n\n15.4.1 1. Staging y diagnóstico\nEl notebook notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb describe la verificación de archivos, la preparación de muestras y los insumos para cargar a staging. El notebook notebooks/01_diagnostico_calidad.ipynb recoge el inventario, las comprobaciones iniciales y los problemas que motivaron la normalización.\nAntes de recrear las vistas se debe disponer de las tablas de las ocho ediciones de Egresos, Afecciones y Defunciones, además de staging.CONAPO_quinquenal. Las vistas originales no sustituyen el proceso de carga de esas tablas.\n\n\n15.4.2 2. Normalización: 13 vistas\nEl código SQL de definición se conserva en notebooks/02_normalizacion.ipynb. En una reconstrucción desde cero debe aplicarse en el siguiente orden de dependencias, no necesariamente en el orden narrativo de las secciones del notebook.\n\n\n\n\n\n\n\n\nOrden\nVista en preparado\nDepende de\n\n\n\n\n1\nconapo_geografia_normalizada\nstaging.CONAPO_quinquenal\n\n\n2\nconapo_sexo_normalizado\nconapo_geografia_normalizada\n\n\n3\nconapo_edad_normalizada\nconapo_sexo_normalizado\n\n\n4\negresos_geografia_normalizada\nEgresos de staging y catálogo de staging.CONAPO_quinquenal\n\n\n5\negresos_edad_normalizada\nEgresos de staging\n\n\n6\negresos_tiempo_normalizado\nEgresos de staging\n\n\n7\negresos_diagnosticos_normalizados\nEgresos de staging\n\n\n8\ndefunciones_geografia_normalizada\nDefunciones y catálogo de CONAPO en staging\n\n\n9\ndefunciones_edad_normalizada\nDefunciones de staging\n\n\n10\ndefunciones_tiempo_normalizado\nDefunciones de staging\n\n\n11\ndefunciones_causa_normalizada\nDefunciones de staging\n\n\n12\nafecciones_vinculadas\nAfecciones y Egresos de staging\n\n\n13\nafecciones_normalizadas\nafecciones_vinculadas\n\n\n\nLas cuatro vistas normalizadas de Egresos no dependen entre sí. Lo mismo ocurre con las cuatro vistas de Defunciones. Su orden relativo en la tabla es una secuencia válida de ejecución, no una dependencia adicional.\n\n\n\n\n\n\nImportanteEjecución de los notebooks\n\n\n\nLos notebooks fueron preparados para documentar y revisar el proceso, no para ejecutarlo destructivamente al abrirlos. El de preparación de staging usa interruptores de ejecución desactivados por defecto; el de normalización también mantiene desactivada la ejecución de SQL y la aplicación de vistas. Por tanto, ejecutar todas sus celdas sin configuración adicional no regenera el entorno de BigQuery.\n\n\n\n\n15.4.3 3. Consolidación de las fuentes\nUna vez disponibles las normalizaciones, se ejecutan los archivos de sql/integracion/:\n\n\n\n\n\n\n\n\nArchivo\nVista generada\nRegla esencial\n\n\n\n\nconapo_integrado.sql\npreparado.conapo_integrado\nSelecciona el formato largo ya producido por conapo_edad_normalizada\n\n\negresos_integrados.sql\npreparado.egresos_integrados\nReúne las cuatro vistas por (anio_edicion, id_egreso); mantiene una fila por egreso\n\n\ndefunciones_integradas.sql\npreparado.defunciones_integradas\nReaplica las reglas desde staging y su catálogo de CONAPO, sin unir registros de defunciones por posición\n\n\n\nEn Defunciones no existe una llave individual compartida que permita combinar con seguridad las cuatro vistas normalizadas mediante JOIN fila a fila. La vista integrada parte de los registros originales de staging; después se comprueba su concordancia con las vistas normalizadas mediante indicadores.\nLa estructura afecciones_normalizadas no se concatena a egresos_integrados: una hospitalización puede tener varias afecciones. La relación se mantiene por (anio_edicion, id_egreso) para no multiplicar el conteo de hospitalizaciones.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#verificación-y-reconciliación",
+    "href": "entregas/E2_EDA/pipeline.html#verificación-y-reconciliación",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.5 Verificación y reconciliación",
+    "text": "15.5 Verificación y reconciliación\nLos scripts se ubican en sql/validacion/ y se ejecutan después de crear las tres vistas integradas. La siguiente tabla describe su función y la evidencia observada, sin confundir ejecución exitosa con cumplimiento automático de todos los criterios.\n\n\n\n\n\n\n\n\nArchivo\nQué comprueba\nResultado observado\n\n\n\n\nvalidacion_egresos_integrados.sql\nConservación por edición, unicidad del ID y coincidencia de campos con las cuatro vistas\n70,000 filas por edición; estados OK en las comprobaciones realizadas\n\n\nvalidacion_defunciones_integradas.sql\nConservación y coincidencia de los indicadores geográficos, de edad, tiempo y causa\n70,000 filas por edición; estados OK\n\n\nvalidacion_conapo_integrado.sql\nUnicidad del grano, 18 intervalos y conciliación de totales de población por municipio y sexo\n712,800 filas; sin combinaciones duplicadas ni diferencias de población\n\n\nreconciliacion_egresos_afecciones.sql\nRelación 1:N entre egresos muestreados y afecciones adicionales\n560,000 egresos; 363,689 con afecciones; 540,874 afecciones vinculadas\n\n\nreconciliacion_global.sql\nSeis consultas: correspondencia demográfica, denominadores, detalle de ceros, años vecinos, cobertura municipal y coherencia temporal\nSeis declaraciones ejecutadas correctamente; resultados revisados por separado\n\n\n\n\n15.5.1 Resultados globales relevantes\n\n\n\n\n\n\n\n\nIndicador\nDefunciones\nEgresos\n\n\n\n\nRegistros conservados\n560,000\n560,000\n\n\nCorrespondencia de combinación demográfica completa con CONAPO\n549,991\n553,462\n\n\nCorrespondencias con población positiva\n549,989\n553,460\n\n\nCorrespondencias con población igual a cero\n2\n2\n\n\nRegistros con año de análisis válido\n557,177\n558,922\n\n\nRegistros con año distinto al de la edición\n10,312\n4,054\n\n\n\nLa cobertura territorial frente a los 2,475 municipios anuales de CONAPO osciló entre 98.99 % y 99.31 % en Defunciones, y entre 98.51 % y 99.39 % en Egresos. Los municipios ausentes de las muestras no representan necesariamente municipios sin eventos reales.\nLos cuatro eventos vinculados a denominadores poblacionales iguales a cero se conservaron: dos defunciones (San Miguel Yotao y San Miguel del Río) y dos egresos (Santa Magdalena Jicotlán y Santiago Tepetlapa). No se imputó población ni se modificaron los códigos de origen. No es válido dividir entre cero en un cálculo posterior.\n\n\n\n\n\n\nNotaCómo interpretar SUCCESS en BigQuery\n\n\n\nUn estado SUCCESS solo acredita que la consulta terminó sin errores técnicos. La calidad se verifica revisando sus filas devueltas, conteos y estados. La ejecución conjunta de reconciliacion_global.sql contiene seis declaraciones SELECT, cuyos resultados deben examinarse individualmente.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#organización-del-código-y-cómo-consultar-las-evidencias",
+    "href": "entregas/E2_EDA/pipeline.html#organización-del-código-y-cómo-consultar-las-evidencias",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.6 Organización del código y cómo consultar las evidencias",
+    "text": "15.6 Organización del código y cómo consultar las evidencias\nLos archivos utilizados en esta fase se encuentran en entregas/E2_EDA/, con la siguiente organización:\nE2_EDA/\n├── preparacion.qmd\n├── pipeline.qmd\n├── notebooks/\n│   ├── 00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb\n│   ├── 01_diagnostico_calidad.ipynb\n│   └── 02_normalizacion.ipynb\n└── sql/\n    ├── integracion/\n    │   ├── conapo_integrado.sql\n    │   ├── defunciones_integradas.sql\n    │   └── egresos_integrados.sql\n    └── validacion/\n        ├── validacion_conapo_integrado.sql\n        ├── validacion_defunciones_integradas.sql\n        ├── validacion_egresos_integrados.sql\n        ├── reconciliacion_egresos_afecciones.sql\n        └── reconciliacion_global.sql\nEl notebook 02_normalizacion.ipynb contiene las definiciones originales de las 13 vistas normalizadas; los tres archivos de integracion/ contienen la creación de vistas finales. Los scripts de validacion/ verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con CREATE OR REPLACE VIEW, por lo que repetir esas instrucciones reemplaza la definición de la vista, no vuelve a cargar una tabla física.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#reproducibilidad-estado-actual-y-requisitos-para-el-cierre",
+    "href": "entregas/E2_EDA/pipeline.html#reproducibilidad-estado-actual-y-requisitos-para-el-cierre",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.7 Reproducibilidad: estado actual y requisitos para el cierre",
+    "text": "15.7 Reproducibilidad: estado actual y requisitos para el cierre\nLo que ya se demostró: las vistas de normalización e integración existen en BigQuery; se preservaron los conteos previstos, se verificaron las reglas y las reconciliaciones produjeron resultados analizados.\nLo que todavía no se demostró: que una persona ajena al desarrollo pueda clonar el repositorio y generar automáticamente, con un único comando, todas las capas desde los archivos fuente hasta el DW y el DataMart. La guía de E2 exige específicamente esa prueba.\nAntes de declarar el pipeline completo como reproducible, el equipo deberá:\n\nDefinir un único punto de entrada, con configuración de proyecto, datasets, rutas y orden de dependencias, que ejecute la ingesta, preparación, validaciones y carga del DW. Este orquestador no está documentado aquí como implementado.\nIncorporar la creación automática de las 13 vistas usando sus definiciones originales; que aparezcan en un notebook no sustituye su ejecución ordenada.\nAutomatizar los controles esenciales para detectar errores en lugar de solo mostrar tablas de resultados: conservación, claves, unicidad, categorías y referencias válidas.\nRegistrar entradas y salidas de cada etapa y las decisiones de limpieza; declarar las semillas y parámetros efectivos del muestreo.\nFijar dependencias y proteger las credenciales. No incorporar archivos JSON de cuentas de servicio ni secretos al repositorio público.\nCompletar la carga del esquema estrella y el DataMart, con evidencia de dimensiones, hechos, ausencia de claves huérfanas y consultas analíticas del proyecto E1.\nEjecutar una prueba externa desde un clon limpio, realizada por otra persona del equipo, y documentar tanto el procedimiento como los resultados.\n\nEstas acciones son pendientes de la entrega global, no evidencia de un fallo de las vistas que ya validamos.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#responsabilidades-y-transferencia-al-equipo",
+    "href": "entregas/E2_EDA/pipeline.html#responsabilidades-y-transferencia-al-equipo",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.8 Responsabilidades y transferencia al equipo",
+    "text": "15.8 Responsabilidades y transferencia al equipo\n\n\n\n\n\n\n\n\nActividad\nResponsable principal / coordinación\nEstado descrito\n\n\n\n\nPreparación de staging, diagnósticos, normalización y reconciliación\nPersona 1\nImplementado y comprobado en BigQuery\n\n\nEDA, reducción y evaluación del muestreo\nPersonas del equipo asignadas a esas tareas\nSus evidencias se incorporan por separado\n\n\nCarga del DW, dimensiones, tabla de hechos y DataMart\nPersona 4\nPendiente de evidencia en esta página\n\n\nOrquestación integral y prueba desde clon limpio\nTrabajo coordinado del equipo\nPendiente\n\n\n\nPara evitar errores posteriores, se deben respetar estas reglas de transferencia:\n\nEgresos: identificador (anio_edicion, id_egreso) y una fila por hospitalización.\nAfecciones: relación 1:N con Egresos; no sumar afecciones como egresos independientes.\nDefunciones: no existe un identificador compartido para unir individualmente con Egresos; cualquier comparación requiere agregar observaciones a un grano común.\nCONAPO: una fila por año, municipio, sexo y grupo de edad; poblacion_total_sexo se repite en cada uno de los 18 grupos, por lo que no debe sumarse indiscriminadamente.\nFechas: distinguir año de edición del año de ocurrencia o análisis.\nCategorías no conciliables: conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#conclusión",
+    "href": "entregas/E2_EDA/pipeline.html#conclusión",
+    "title": "15  Pipeline de preparación e integración",
+    "section": "15.9 Conclusión",
+    "text": "15.9 Conclusión\nLa fase de integración ofrece fuentes preparadas y contrastadas, con reglas homogéneas y evidencia de conservación y compatibilidad entre claves. La documentación permite identificar de dónde procede cada vista, cómo se creó y qué consultas se utilizaron para verificarla. El siguiente paso del equipo es utilizar estos insumos en el análisis y la carga del DW, además de realizar la prueba integral de reproducibilidad exigida por la entrega E2.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pipeline de preparación e integración</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html",
+    "href": "entregas/E2_EDA/uso_ia.html",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "",
+    "text": "16.1 Alcance y responsabilidad del trabajo\nEsta página documenta el uso de inteligencia artificial durante las actividades de integración, normalización y control de calidad de datos, correspondientes a la participación del equipo en la entrega E2. No pretende describir el trabajo ni el uso de herramientas de los demás integrantes del equipo.\nLa organización de las actividades, la coordinación de los archivos, la ejecución de las consultas en BigQuery, el análisis de las salidas y la aceptación de las decisiones de tratamiento estuvieron a cargo del integrante responsable. Las decisiones sobre conservación de registros, claves de relación, tratamiento de excepciones y alcance de las conclusiones se revisaron con los datos del proyecto.\nSe utilizó ChatGPT (OpenAI, GPT-6) como herramienta de apoyo para resolver dudas técnicas, contrastar explicaciones y revisar consultas SQL, organizar la documentación del notebook y colaborar en la redacción de las páginas de Quarto. Su intervención no sustituyó el trabajo práctico en BigQuery ni la revisión de los resultados por parte del integrante responsable.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#alcance-y-responsabilidad-del-trabajo",
+    "href": "entregas/E2_EDA/uso_ia.html#alcance-y-responsabilidad-del-trabajo",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "",
+    "text": "ImportanteAutoría, supervisión y transparencia\n\n\n\nLa dirección y las decisiones finales del trabajo correspondieron al integrante responsable. La IA participó en propuestas de algunos fragmentos de SQL, además de responder dudas. Por esta razón, no se presenta el código ni la redacción como si hubieran sido producidos íntegramente sin asistencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#registro-de-uso",
+    "href": "entregas/E2_EDA/uso_ia.html#registro-de-uso",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "16.2 Registro de uso",
+    "text": "16.2 Registro de uso\n\n\n\n\n\n\n\n\nActividad\nTipo de apoyo de IA\nResponsabilidad y comprobación\n\n\n\n\nComprensión del ETL y de las fuentes\nExplicaciones sobre staging, normalización, vistas, granularidad y relaciones entre fuentes\nEl responsable determinó la organización de las fuentes y aplicó los conceptos al proyecto\n\n\nConsultas de exploración y normalización\nAclaración de sintaxis, sugerencias, revisión de algunas consultas SQL\nSe ejecutaron consultas en BigQuery y se examinaron resultados antes de aceptar decisiones\n\n\nNotebook técnico\nApoyo para ordenar exploraciones, resultados e interpretaciones en el archivo .ipynb\nSe verifico que todas las consultas fueran correspondientes a lo que el alumno planteo.\n\n\nDocumentación en Quarto\nRevisión de borradores para preparacion.qmd y pipeline.qmd, a partir del trabajo y las cifras del proyecto\nEl integrante incorporó los archivos al repositorio, revisó el contenido y comprobó su visualización en Quarto\n\n\n\n\n16.2.1 Apoyo en la interpretación de fuentes y diccionarios de datos\nSe utilizó ChatGPT como herramienta de consulta y apoyo técnico para comprender la estructura y las convenciones de codificación de las fuentes de información utilizadas en el proyecto: Defunciones INEGI, Egresos Hospitalarios DGIS, Afecciones DGIS y Proyecciones de Población CONAPO.\nLa asistencia se concentró principalmente en los siguientes aspectos:\n\nInterpretación de campos y códigos: comprensión del significado de variables, valores especiales y convenciones particulares utilizadas en los conjuntos de datos.\nCodificación geográfica: revisión de las claves de entidades federativas, municipios y localidades, así como de las diferencias en su representación entre INEGI, DGIS y CONAPO.\nInterpretación de Afecciones: comprensión de los campos ID, AFEC y NUMAFEC, identificando cómo se registran múltiples afecciones para un mismo egreso hospitalario y su diferencia respecto al diagnóstico principal.\nVariables demográficas: revisión de las distintas representaciones de edad y sexo, incluyendo unidades de edad, códigos especiales y grupos quinquenales.\nVariables temporales: comprensión de las diferencias entre los años de registro, ocurrencia y edición de las fuentes.\nCodificación de enfermedades: aclaración del significado de la clasificación CIE-10 y de los campos utilizados para registrar diagnósticos y causas de defunción.\n\nEste apoyo permitió aclarar dudas sobre la interpretación de los datos y evaluar las posibles reglas de normalización.\nLa organización del trabajo, la revisión de los resultados obtenidos en BigQuery, la selección de las decisiones aplicadas y la supervisión de las transformaciones estuvieron a cargo del integrante responsable. Las explicaciones y propuestas proporcionadas por ChatGPT se utilizaron como apoyo y se contrastaron con los datos disponibles, sin considerarlas automáticamente correctas ni sustituir las comprobaciones realizadas durante el proyecto.\nLa utilización de esta herramienta no implicó una validación exhaustiva de todos los catálogos oficiales de las fuentes; las verificaciones no realizadas quedaron identificadas como limitaciones del proceso.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#resumen-fiel-de-las-consultas-realizadas-a-la-herramienta",
+    "href": "entregas/E2_EDA/uso_ia.html#resumen-fiel-de-las-consultas-realizadas-a-la-herramienta",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "16.3 Resumen fiel de las consultas realizadas a la herramienta",
+    "text": "16.3 Resumen fiel de las consultas realizadas a la herramienta\nLas interacciones se efectuaron en forma de conversación. En lugar de reproducir cada mensaje completo, se incluyen los siguientes resúmenes fieles de las solicitudes, organizados por objetivo:\n\nComprensión y diseño del proceso: solicitar una explicación práctica de ETL a partir de tablas cargadas en staging y un Data Warehouse aún sin poblar; aclarar la función de JOIN y las diferencias entre unir fuentes y consolidar normalizaciones.\nDiagnóstico y homologación: consultar cómo interpretar y comprobar códigos municipales, sexo, edad, fechas y diagnósticos CIE-10 en las fuentes INEGI, DGIS y CONAPO.\nIntegración y pruebas: solicitar ayuda para crear o revisar vistas integradas, conservar la granularidad de Egresos y Defunciones, vincular Afecciones sin duplicar hospitalizaciones y contrastar los eventos con CONAPO.\nInterpretación de hallazgos: preguntar por conteos superiores de afecciones respecto de egresos, valores de población cero, cobertura municipal y diferencia entre el año de edición y el año de ocurrencia.\nTrazabilidad del notebook: solicitar expresamente que se utilizaran consultas SQL reales, no reconstruidas, recuperadas del historial de BigQuery, y que las interpretaciones se apoyaran en resultados efectivamente obtenidos.\nPresentación y entrega: solicitar apoyo en la redacción de páginas Quarto y la organización de notebooks y scripts SQL, conservando la supervisión y las decisiones del responsable.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#verificación-de-las-propuestas-y-resultados",
+    "href": "entregas/E2_EDA/uso_ia.html#verificación-de-las-propuestas-y-resultados",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "16.3 Verificación de las propuestas y resultados",
+    "text": "16.3 Verificación de las propuestas y resultados\nLa revisión se apoyó en evidencia del proyecto y no únicamente en las respuestas generadas por la herramienta:\n\nProcedencia del SQL. Se consultó el historial de trabajos de BigQuery y se exportaron las definiciones de las vistas mediante INFORMATION_SCHEMA. Esto permitió distinguir el SQL históricamente ejecutado de las sugerencias posteriores.\nConservación de registros. Las vistas integradas de Egresos y Defunciones conservaron 560,000 registros cada una (70,000 por edición), según las verificaciones realizadas.\nAfecciones. Se comprobó la relación de uno a muchos con Egresos: 540,874 afecciones normalizadas vinculadas a 363,689 egresos. La cantidad de afecciones puede superar a la de hospitalizaciones sin implicar duplicados de egresos.\nCONAPO. Se comprobaron 712,800 combinaciones de año, municipio, sexo y grupo quinquenal, sin diferencias en la reconciliación de los totales poblacionales por municipio y sexo.\nCorrespondencia demográfica. Se identificaron 549,991 defunciones y 553,462 egresos con correspondencia de claves en CONAPO; de ellos, dos registros por fuente correspondieron a grupos con población estimada igual a cero. Se conservaron los datos originales y se documentó esa limitación.\nCobertura y temporalidad. Se revisaron la cobertura municipal, los casos no conciliables y la distinción entre anio_edicion y anio_analisis, sin eliminar silenciosamente registros por las excepciones detectadas.\n\nEstas verificaciones respaldan los resultados descritos para la preparación e integración. No equivalen a una prueba completa del pipeline E2 desde un clon limpio, ni demuestran por sí solas la carga del DW, el DataMart, el EDA o la reducción de dimensionalidad, que requieren evidencias adicionales del equipo.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#decisiones-metodológicas-y-límites-del-apoyo",
+    "href": "entregas/E2_EDA/uso_ia.html#decisiones-metodológicas-y-límites-del-apoyo",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "16.3 Decisiones metodológicas y límites del apoyo",
+    "text": "16.3 Decisiones metodológicas y límites del apoyo\nSe mantuvieron las siguientes decisiones bajo supervisión del integrante responsable:\n\nConservar códigos y valores originales junto con sus variables normalizadas y marcas de calidad, en lugar de imputar categorías sin respaldo.\nMantener separadas las Afecciones de la tabla de Egresos para respetar la relación 1:N.\nNo unir Defunciones y Egresos como si compartieran un identificador individual.\nMantener los cuatro registros vinculados a poblaciones proyectadas de cero, sin reemplazar los denominadores por valores inventados.\nNo interpretar las muestras de eventos como tasas poblacionales reales al dividirlas directamente entre las proyecciones completas de CONAPO.\nDistinguir la validación del formato de los códigos CIE-10 de su comprobación semántica exhaustiva contra catálogos históricos.\n\nEl contenido generado o sugerido por IA se consideró material de apoyo sujeto a revisión, no una fuente de verdad independiente. Cuando no se dispuso de una consulta o un resultado histórico verificable, se evitó presentarlo como evidencia original.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#alcance-de-este-registro",
+    "href": "entregas/E2_EDA/uso_ia.html#alcance-de-este-registro",
+    "title": "16  Uso de herramientas de inteligencia artificial",
+    "section": "16.3 Alcance de este registro",
+    "text": "16.3 Alcance de este registro\nEsta declaración corresponde únicamente a las actividades aquí descritas. Para cumplir con el registro general de la entrega E2, cada integrante deberá añadir el uso de IA que haya tenido en el EDA, la limpieza y reducción, la carga del DW/DataMart, la automatización o los demás documentos, según corresponda. No se presupone que otras personas hayan utilizado —o no— herramientas de inteligencia artificial.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
   }
 ]

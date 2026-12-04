@@ -1,0 +1,223 @@
+---
+title: "Pipeline de preparación e integración"
+subtitle: "Entrega E2 · Flujo técnico, dependencias, validaciones y reproducibilidad"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+execute:
+  enabled: false
+---
+
+## Propósito y alcance
+
+Esta página explica **cómo se prepararon y relacionaron** las fuentes de Egresos hospitalarios (DGIS), Defunciones generales (INEGI), Afecciones (DGIS) y proyecciones poblacionales (CONAPO), durante **2012–2019**, en el proyecto de BigQuery `proyectomineria-511105`. Documenta las dependencias entre los insumos, las vistas y las consultas de validación, con énfasis en las tareas de **integración y calidad de datos de la Persona 1**.
+
+El proceso descrito produjo vistas utilizables en el dataset `preparado`. **No implica que el pipeline completo de la entrega E2 —hasta la carga del DW y el DataMart— esté automatizado ni verificado desde un clon limpio.** Esa prueba de reproducibilidad y la carga de las capas analíticas requieren trabajo coordinado con el resto del equipo.
+
+::: {.callout-note title="Alcance de esta página"}
+El detalle de los problemas de datos, sus tratamientos y sus resultados está en [Preparación de datos](preparacion.qmd). Las consultas SQL originales y las definiciones históricas de las vistas normalizadas están en `notebooks/02_normalizacion.ipynb`; los scripts finales de integración y reconciliación se encuentran en `sql/`.
+:::
+
+## Arquitectura de datos
+
+Se mantuvieron separados **los datos de entrada** y **las transformaciones**:
+
+| Capa | Ubicación | Finalidad | Estado conocido |
+|:--|:--|:--|:--|
+| Archivos de origen y muestreo | Preparación local; `notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb` | Verificar esquemas, preparar muestras y documentar la ingesta | Proceso documentado; no se afirma una ejecución integral automática |
+| Datos fuente | `proyectomineria-511105.staging` | Mantener las tablas cargadas para reproducir las transformaciones | Disponible en BigQuery durante las validaciones |
+| Normalización | `proyectomineria-511105.preparado` | Homologar claves, sexo, edades, fechas y diagnósticos | **13 vistas** creadas y documentadas |
+| Integración | `proyectomineria-511105.preparado` | Consolidar Egresos, Defunciones y CONAPO sin cambiar sus granos | **3 vistas integradas** verificadas |
+| Controles de calidad | Consultas en `sql/validacion/` | Comprobar conservación, unicidad, vinculación y compatibilidad | Consultas ejecutadas; resultados analizados |
+| DW y DataMart | Arquitectura definida en E1 | Poblar dimensiones, hechos y ejecutar consultas analíticas | **Pendiente de evidencia de carga y validación del equipo** |
+
+```{mermaid}
+flowchart TD
+    S["Tablas staging: INEGI, DGIS y CONAPO"]
+    N["13 vistas de normalización y vinculación"]
+    EI["egresos_integrados"]
+    DI["defunciones_integradas"]
+    CI["conapo_integrado"]
+    A["afecciones_normalizadas"]
+    V["Pruebas de conservación y reconciliación"]
+    DW["Carga DW / DataMart — responsabilidad del equipo"]
+    S --> N
+    N --> EI
+    S --> DI
+    N -.->|Vistas de Defunciones para comprobar equivalencia| DI
+    N --> CI
+    N --> A
+    EI --> V
+    DI --> V
+    CI --> V
+    A --> V
+    V -.->|Insumos validados, no carga demostrada| DW
+```
+
+La salida de esta etapa **no es una única tabla combinada**. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.
+
+## Entradas, muestras y granularidad
+
+| Fuente | Entrada de BigQuery | Grano de salida | Filas comprobadas |
+|:--|:--|:--|--:|
+| Egresos DGIS | `staging.Egresos_2012` … `Egresos_2019` | `(anio_edicion, id_egreso)`; una fila por hospitalización | 560,000 |
+| Defunciones INEGI | `staging.Defunciones_generales_muestra_12` … `_19` | Una fila por defunción muestreada; sin ID individual fiable para combinar vistas | 560,000 |
+| CONAPO | `staging.CONAPO_quinquenal` | Año × municipio × sexo × grupo quinquenal | 712,800 tras despivotar |
+| Afecciones DGIS | `staging.Afecciones_2012` … `Afecciones_2019` | Cero o varias afecciones por `(anio_edicion, id_egreso)` | 540,874 vinculadas y normalizadas |
+
+Las muestras de Egresos y Defunciones incluyen **70,000 registros por edición**. CONAPO contiene proyecciones poblacionales y no constituye una muestra comparable de eventos. Se mantiene `anio_edicion` como clave de procedencia; `anio_analisis` representa el año del evento cuando es interpretable para el intervalo 2012–2019.
+
+::: {.callout-warning title="Restricción metodológica"}
+Los conteos de hospitalizaciones o defunciones de estas muestras **no son estimaciones directas de todos los eventos nacionales**. Dividirlos por la población completa de CONAPO no produce tasas poblacionales reales sin justificar el diseño y los ajustes inferenciales correspondientes.
+:::
+
+## Dependencias y orden de creación de vistas
+
+La secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.
+
+### 1. Staging y diagnóstico
+
+El notebook `notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb` describe la verificación de archivos, la preparación de muestras y los insumos para cargar a `staging`. El notebook `notebooks/01_diagnostico_calidad.ipynb` recoge el inventario, las comprobaciones iniciales y los problemas que motivaron la normalización.
+
+Antes de recrear las vistas se debe disponer de las tablas de **las ocho ediciones** de Egresos, Afecciones y Defunciones, además de `staging.CONAPO_quinquenal`. Las vistas originales no sustituyen el proceso de carga de esas tablas.
+
+### 2. Normalización: 13 vistas
+
+El código SQL de definición se conserva en `notebooks/02_normalizacion.ipynb`. En una reconstrucción desde cero debe aplicarse en el siguiente **orden de dependencias**, no necesariamente en el orden narrativo de las secciones del notebook.
+
+| Orden | Vista en `preparado` | Depende de |
+|--:|:--|:--|
+| 1 | `conapo_geografia_normalizada` | `staging.CONAPO_quinquenal` |
+| 2 | `conapo_sexo_normalizado` | `conapo_geografia_normalizada` |
+| 3 | `conapo_edad_normalizada` | `conapo_sexo_normalizado` |
+| 4 | `egresos_geografia_normalizada` | Egresos de `staging` y catálogo de `staging.CONAPO_quinquenal` |
+| 5 | `egresos_edad_normalizada` | Egresos de `staging` |
+| 6 | `egresos_tiempo_normalizado` | Egresos de `staging` |
+| 7 | `egresos_diagnosticos_normalizados` | Egresos de `staging` |
+| 8 | `defunciones_geografia_normalizada` | Defunciones y catálogo de CONAPO en `staging` |
+| 9 | `defunciones_edad_normalizada` | Defunciones de `staging` |
+| 10 | `defunciones_tiempo_normalizado` | Defunciones de `staging` |
+| 11 | `defunciones_causa_normalizada` | Defunciones de `staging` |
+| 12 | `afecciones_vinculadas` | Afecciones y Egresos de `staging` |
+| 13 | `afecciones_normalizadas` | `afecciones_vinculadas` |
+
+Las cuatro vistas normalizadas de Egresos no dependen entre sí. Lo mismo ocurre con las cuatro vistas de Defunciones. Su orden relativo en la tabla es una **secuencia válida de ejecución**, no una dependencia adicional.
+
+::: {.callout-important title="Ejecución de los notebooks"}
+Los notebooks fueron preparados para **documentar y revisar** el proceso, no para ejecutarlo destructivamente al abrirlos. El de preparación de staging usa interruptores de ejecución desactivados por defecto; el de normalización también mantiene desactivada la ejecución de SQL y la aplicación de vistas. Por tanto, **ejecutar todas sus celdas sin configuración adicional no regenera el entorno de BigQuery**.
+:::
+
+### 3. Consolidación de las fuentes
+
+Una vez disponibles las normalizaciones, se ejecutan los archivos de `sql/integracion/`:
+
+| Archivo | Vista generada | Regla esencial |
+|:--|:--|:--|
+| `conapo_integrado.sql` | `preparado.conapo_integrado` | Selecciona el formato largo ya producido por `conapo_edad_normalizada` |
+| `egresos_integrados.sql` | `preparado.egresos_integrados` | Reúne las cuatro vistas por `(anio_edicion, id_egreso)`; mantiene una fila por egreso |
+| `defunciones_integradas.sql` | `preparado.defunciones_integradas` | Reaplica las reglas desde `staging` y su catálogo de CONAPO, sin unir registros de defunciones por posición |
+
+En **Defunciones** no existe una llave individual compartida que permita combinar con seguridad las cuatro vistas normalizadas mediante `JOIN` fila a fila. La vista integrada **parte de los registros originales de `staging`**; después se comprueba su concordancia con las vistas normalizadas mediante indicadores.
+
+La estructura `afecciones_normalizadas` **no se concatena** a `egresos_integrados`: una hospitalización puede tener varias afecciones. La relación se mantiene por `(anio_edicion, id_egreso)` para no multiplicar el conteo de hospitalizaciones.
+
+## Verificación y reconciliación
+
+Los scripts se ubican en `sql/validacion/` y se ejecutan **después** de crear las tres vistas integradas. La siguiente tabla describe su función y la evidencia observada, sin confundir ejecución exitosa con cumplimiento automático de todos los criterios.
+
+| Archivo | Qué comprueba | Resultado observado |
+|:--|:--|:--|
+| `validacion_egresos_integrados.sql` | Conservación por edición, unicidad del ID y coincidencia de campos con las cuatro vistas | 70,000 filas por edición; estados `OK` en las comprobaciones realizadas |
+| `validacion_defunciones_integradas.sql` | Conservación y coincidencia de los indicadores geográficos, de edad, tiempo y causa | 70,000 filas por edición; estados `OK` |
+| `validacion_conapo_integrado.sql` | Unicidad del grano, 18 intervalos y conciliación de totales de población por municipio y sexo | 712,800 filas; sin combinaciones duplicadas ni diferencias de población |
+| `reconciliacion_egresos_afecciones.sql` | Relación 1:N entre egresos muestreados y afecciones adicionales | 560,000 egresos; 363,689 con afecciones; 540,874 afecciones vinculadas |
+| `reconciliacion_global.sql` | Seis consultas: correspondencia demográfica, denominadores, detalle de ceros, años vecinos, cobertura municipal y coherencia temporal | Seis declaraciones ejecutadas correctamente; resultados revisados por separado |
+
+### Resultados globales relevantes
+
+| Indicador | Defunciones | Egresos |
+|:--|--:|--:|
+| Registros conservados | 560,000 | 560,000 |
+| Correspondencia de combinación demográfica completa con CONAPO | 549,991 | 553,462 |
+| Correspondencias con población positiva | 549,989 | 553,460 |
+| Correspondencias con población igual a cero | 2 | 2 |
+| Registros con año de análisis válido | 557,177 | 558,922 |
+| Registros con año distinto al de la edición | 10,312 | 4,054 |
+
+La cobertura territorial frente a los **2,475 municipios anuales de CONAPO** osciló entre **98.99 % y 99.31 %** en Defunciones, y entre **98.51 % y 99.39 %** en Egresos. Los municipios ausentes de las muestras **no representan necesariamente municipios sin eventos reales**.
+
+Los cuatro eventos vinculados a denominadores poblacionales iguales a cero **se conservaron**: dos defunciones (San Miguel Yotao y San Miguel del Río) y dos egresos (Santa Magdalena Jicotlán y Santiago Tepetlapa). No se imputó población ni se modificaron los códigos de origen. No es válido dividir entre cero en un cálculo posterior.
+
+::: {.callout-note title="Cómo interpretar SUCCESS en BigQuery"}
+Un estado `SUCCESS` solo acredita que la consulta terminó sin errores técnicos. La calidad se verifica revisando sus **filas devueltas, conteos y estados**. La ejecución conjunta de `reconciliacion_global.sql` contiene seis declaraciones `SELECT`, cuyos resultados deben examinarse individualmente.
+:::
+
+## Organización del código y cómo consultar las evidencias
+
+Los archivos utilizados en esta fase se encuentran en `entregas/E2_EDA/`, con la siguiente organización:
+
+```text
+E2_EDA/
+├── preparacion.qmd
+├── pipeline.qmd
+├── notebooks/
+│   ├── 00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb
+│   ├── 01_diagnostico_calidad.ipynb
+│   └── 02_normalizacion.ipynb
+└── sql/
+    ├── integracion/
+    │   ├── conapo_integrado.sql
+    │   ├── defunciones_integradas.sql
+    │   └── egresos_integrados.sql
+    └── validacion/
+        ├── validacion_conapo_integrado.sql
+        ├── validacion_defunciones_integradas.sql
+        ├── validacion_egresos_integrados.sql
+        ├── reconciliacion_egresos_afecciones.sql
+        └── reconciliacion_global.sql
+```
+
+El notebook **`02_normalizacion.ipynb` contiene las definiciones originales de las 13 vistas normalizadas**; los tres archivos de `integracion/` contienen la creación de vistas finales. Los scripts de `validacion/` verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con `CREATE OR REPLACE VIEW`, por lo que **repetir esas instrucciones reemplaza la definición de la vista**, no vuelve a cargar una tabla física.
+
+## Reproducibilidad: estado actual y requisitos para el cierre
+
+**Lo que ya se demostró:** las vistas de normalización e integración existen en BigQuery; se preservaron los conteos previstos, se verificaron las reglas y las reconciliaciones produjeron resultados analizados.
+
+**Lo que todavía no se demostró:** que una persona ajena al desarrollo pueda clonar el repositorio y generar automáticamente, con un único comando, todas las capas desde los archivos fuente hasta el DW y el DataMart. La guía de E2 exige específicamente esa prueba.
+
+Antes de declarar el pipeline completo como reproducible, el equipo deberá:
+
+1. **Definir un único punto de entrada**, con configuración de proyecto, datasets, rutas y orden de dependencias, que ejecute la ingesta, preparación, validaciones y carga del DW. Este orquestador **no está documentado aquí como implementado**.
+2. **Incorporar la creación automática de las 13 vistas** usando sus definiciones originales; que aparezcan en un notebook no sustituye su ejecución ordenada.
+3. **Automatizar los controles esenciales** para detectar errores en lugar de solo mostrar tablas de resultados: conservación, claves, unicidad, categorías y referencias válidas.
+4. **Registrar entradas y salidas** de cada etapa y las decisiones de limpieza; declarar las semillas y parámetros efectivos del muestreo.
+5. **Fijar dependencias y proteger las credenciales**. No incorporar archivos JSON de cuentas de servicio ni secretos al repositorio público.
+6. **Completar la carga del esquema estrella y el DataMart**, con evidencia de dimensiones, hechos, ausencia de claves huérfanas y consultas analíticas del proyecto E1.
+7. **Ejecutar una prueba externa desde un clon limpio**, realizada por otra persona del equipo, y documentar tanto el procedimiento como los resultados.
+
+Estas acciones son **pendientes de la entrega global**, no evidencia de un fallo de las vistas que ya validamos.
+
+## Responsabilidades y transferencia al equipo
+
+| Actividad | Responsable principal / coordinación | Estado descrito |
+|:--|:--|:--|
+| Preparación de staging, diagnósticos, normalización y reconciliación | Persona 1 | Implementado y comprobado en BigQuery |
+| EDA, reducción y evaluación del muestreo | Personas del equipo asignadas a esas tareas | Sus evidencias se incorporan por separado |
+| Carga del DW, dimensiones, tabla de hechos y DataMart | Persona 4 | Pendiente de evidencia en esta página |
+| Orquestación integral y prueba desde clon limpio | Trabajo coordinado del equipo | Pendiente |
+
+Para evitar errores posteriores, se deben respetar estas reglas de transferencia:
+
+- **Egresos:** identificador `(anio_edicion, id_egreso)` y una fila por hospitalización.
+- **Afecciones:** relación **1:N** con Egresos; no sumar afecciones como egresos independientes.
+- **Defunciones:** no existe un identificador compartido para unir individualmente con Egresos; cualquier comparación requiere agregar observaciones a un grano común.
+- **CONAPO:** una fila por año, municipio, sexo y grupo de edad; `poblacion_total_sexo` se repite en cada uno de los 18 grupos, por lo que **no debe sumarse indiscriminadamente**.
+- **Fechas:** distinguir año de edición del año de ocurrencia o análisis.
+- **Categorías no conciliables:** conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.
+
+## Conclusión
+
+La fase de integración ofrece **fuentes preparadas y contrastadas**, con reglas homogéneas y evidencia de conservación y compatibilidad entre claves. La documentación permite identificar de dónde procede cada vista, cómo se creó y qué consultas se utilizaron para verificarla. El siguiente paso del equipo es utilizar estos insumos en el análisis y la carga del DW, además de realizar la **prueba integral de reproducibilidad** exigida por la entrega E2.

@@ -1,0 +1,199 @@
+---
+title: "Preparación de datos"
+subtitle: "Entrega E2 · Integración, normalización y control de calidad"
+author: "Gúzman Ramírez Diego Arturo,
+Murillo Espinosa Gustavo Adrián,
+Vega Alonso Diego Hazael,
+Palacios Gónzalez Oscar"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+## Alcance de esta sección
+
+Este documento presenta el trabajo de **integración, homologación y validación** realizado sobre las fuentes de salud y población del proyecto. La evidencia técnica se encuentra en los notebooks y scripts SQL del repositorio. La página sintetiza los problemas encontrados, las decisiones tomadas, los resultados y sus limitaciones.
+
+La guía de la **Entrega E2 — EDA y Preparación de Datos** exige diagnosticar los problemas de calidad y justificar su tratamiento; también solicita reducción de dimensionalidad, muestreo, comparación antes/después, un pipeline reproducible y la carga del Data Warehouse. **Estas últimas actividades son obligaciones de la entrega completa del equipo y no se consideran demostradas por el trabajo descrito en esta página.**
+
+::: {.callout-note title="Criterio de documentación"}
+Todas las cifras presentadas proceden de los resultados obtenidos y compartidos durante las verificaciones del equipo. Los registros no conciliables se conservaron salvo la deduplicación exacta y justificada de afecciones. No se imputaron valores demográficos sin evidencia.
+:::
+
+## Fuentes y granularidad
+
+El periodo de referencia es **2012–2019**. Los datos se alojan en Google BigQuery, proyecto `proyectomineria-511105`, con una capa `staging` de datos de origen y una capa `preparado` de vistas transformadas.
+
+| Fuente | Contenido | Grano de trabajo | Volumen |
+|:--|:--|:--|--:|
+| DGIS, Egresos hospitalarios | Hospitalizaciones y diagnósticos | Una hospitalización por `(anio_edicion, id_egreso)` | 560,000 egresos muestreados |
+| INEGI, Defunciones generales | Defunciones y causas básicas | Una fila por defunción de la muestra | 560,000 defunciones muestreadas |
+| CONAPO, Proyecciones quinquenales | Población municipal por edad y sexo | Año × municipio × sexo × grupo de edad | 39,600 filas originales; 712,800 filas en formato largo |
+| DGIS, Afecciones | Condiciones adicionales de hospitalizaciones | Cero o varias afecciones por egreso | 21,872,682 registros originales; 540,874 vinculados y normalizados |
+
+Se distinguieron dos conceptos temporales: **`anio_edicion`**, que identifica la tabla o archivo de procedencia, y **`anio_analisis`**, que representa el año del evento cuando este puede ubicarse de manera válida dentro del intervalo estudiado. Esta separación es indispensable para evitar equiparar año de registro con año de ocurrencia.
+
+### Arquitectura de preparación
+
+```{mermaid}
+flowchart TD
+    S["staging: fuentes originales"]
+    S --> E["4 vistas normalizadas de Egresos"]
+    S --> D["4 vistas normalizadas de Defunciones"]
+    S --> C["3 vistas normalizadas de CONAPO"]
+    S --> A["2 vistas de vinculación y normalización de Afecciones"]
+    E --> EI["egresos_integrados"]
+    D --> DI["defunciones_integradas"]
+    C --> CI["conapo_integrado"]
+    A -.->|anio_edicion + id_egreso| EI
+    EI --> V["Reconciliaciones y controles de calidad"]
+    DI --> V
+    CI --> V
+    A --> V
+    V --> DW["Insumos para DW y DataMart del equipo"]
+```
+
+**No se creó una sola tabla física que mezcle todos los eventos.** Las fuentes conservan granularidades diferentes: Defunciones y Egresos no comparten una clave que permita identificar a la misma persona; Afecciones mantiene una relación **1:N** con Egresos; CONAPO aporta combinaciones demográficas y población de referencia.
+
+## Diagnóstico y reglas de normalización
+
+### Geografía municipal
+
+**Problema identificado.** Las fuentes empleaban claves de entidad y municipio con formatos distintos y códigos especiales para lugares no especificados o sin correspondencia. Se requería una clave municipal comparable con CONAPO.
+
+**Tratamiento.** Se homologaron las claves, se contrastaron contra el catálogo poblacional disponible y se conservaron las claves originales y el estado de la correspondencia. No se asignaron municipios por aproximación cuando faltaba evidencia.
+
+**Evidencia.** En la comparación final por año de análisis, la representación municipal fue de **98.99 % a 99.31 %** para Defunciones y de **98.51 % a 99.39 %** para Egresos, respecto a los **2,475 municipios por año** de CONAPO. En todos los años, las claves municipales válidas observadas en las dos fuentes tenían correspondencia en CONAPO: **cero municipios normalizados ausentes del catálogo**.
+
+**Interpretación.** La homologación territorial permite comparar conjuntos por clave municipal. Los municipios sin registros en la muestra **no** pueden interpretarse como municipios sin eventos reales.
+
+### Sexo y edad
+
+**Problema identificado.** CONAPO utiliza categorías `HOMBRES` y `MUJERES`; DGIS e INEGI utilizan códigos. Las edades están expresadas en diferentes unidades o codificaciones según la fuente.
+
+**Tratamiento.** Se homologaron los códigos de sexo a `1` y `2` cuando correspondía, sin transformar valores desconocidos en categorías conocidas. Las edades interpretables se expresaron en años y después se agruparon en **18 intervalos quinquenales**, de `0-4` a `85+`. Las edades desconocidas permanecen marcadas como tales.
+
+**Interpretación.** La transformación facilita las comparaciones con los grupos poblacionales de CONAPO sin fabricar edades ni categorías de sexo. Las comparaciones completas solo incluyen combinaciones efectivamente conciliables.
+
+### Tiempo y año de ocurrencia
+
+**Problema identificado.** En Defunciones hay diferencia entre el año de registro y el de ocurrencia. En Egresos se detectaron formatos heterogéneos de fecha entre ediciones y una lógica administrativa de `MES_ESTADISTICO` que no siempre coincide con el mes calendario.
+
+**Tratamiento.** Se conservaron las referencias originales y se calculó `anio_analisis` únicamente para eventos coherentes con el periodo **2012–2019**. En Egresos no se sustituyó automáticamente el mes estadístico por el mes calendario.
+
+| Validación temporal | Defunciones | Egresos |
+|:--|--:|--:|
+| Registros originales | 560,000 | 560,000 |
+| Eventos con año de análisis válido | 557,177 | 558,922 |
+| Sin año de análisis asignado | 2,823 | 1,078 |
+| Año de evento distinto al de edición | 10,312 | 4,054 |
+
+**Interpretación.** Los registros con cambio de año son casos detectados y reconciliados, no duplicados. Los registros sin `anio_analisis` permanecen en las vistas para auditoría. La ausencia de años fuera del periodo **en esa columna** se debe a la regla de asignación; no significa que los archivos originales carecieran de fechas fuera del intervalo.
+
+### Diagnósticos y causas de defunción
+
+**Problema identificado.** `DIAG_INI` y `AFECPRIN` cumplen funciones diferentes en Egresos, mientras que `causa_def` identifica la causa básica en Defunciones. Se identificaron diferencias de espacios, mayúsculas y algunos códigos con formato sospechoso.
+
+**Tratamiento.** Se estandarizó la representación de los códigos, se conservaron las variables originales y se marcaron anomalías para su revisión. `AFECPRIN` no se equiparó con la primera afección adicional (`NUMAFEC = 1`).
+
+**Límite.** La comprobación del patrón de un código CIE-10 **no certifica su existencia o vigencia clínica** en un catálogo histórico. Este cotejo semántico queda identificado como limitación de calidad.
+
+### Afecciones: vinculación y duplicados
+
+Las condiciones adicionales se vincularon con los egresos muestreados mediante **`(anio_edicion, id_egreso)`**, no mediante el año real de ocurrencia.
+
+| Comprobación | Resultado |
+|:--|--:|
+| Afecciones vinculadas antes de deduplicar | 540,927 |
+| Filas redundantes exactas eliminadas | 53 |
+| Afecciones vinculadas y normalizadas | 540,874 |
+| Egresos con una o más afecciones | 363,689 |
+| Egresos sin afecciones adicionales vinculadas | 196,311 |
+
+**Decisión.** Se eliminaron solamente las **53 filas redundantes** bajo la regla comprobada, conservando los **560,000 egresos**. Una hospitalización puede tener varias afecciones, por lo que sus conteos **no deben sumarse como si fueran hospitalizaciones adicionales**. La relación sigue siendo 1:N.
+
+## Consolidación y controles de calidad
+
+Después de normalizar las fuentes, se construyeron y verificaron las vistas `egresos_integrados`, `defunciones_integradas` y `conapo_integrado`. Afecciones permanece vinculada y normalizada en su propia granularidad.
+
+| Estructura preparada | Filas conservadas | Comprobaciones principales |
+|:--|--:|:--|
+| `egresos_integrados` | 560,000 | 70,000 por edición; correspondencia con las cuatro vistas normalizadas; sin diferencias en los campos contrastados |
+| `defunciones_integradas` | 560,000 | 70,000 por edición; concordancia de indicadores geográficos, edad, tiempo y causa |
+| `conapo_integrado` | 712,800 | 89,100 por año; cero combinaciones repetidas y cero diferencias entre sumas quinquenales y totales por municipio y sexo |
+| `afecciones_normalizadas` | 540,874 | Vinculación a egresos y eliminación documentada de 53 redundancias |
+
+### Correspondencia demográfica con CONAPO
+
+La reconciliación utilizó **año de análisis, clave municipal, sexo y grupo de edad**. Se clasificó cada evento en una única categoría de correspondencia o excepción, evitando dobles conteos.
+
+| Indicador | Defunciones | Egresos |
+|:--|--:|--:|
+| Registros de eventos de la muestra | 560,000 | 560,000 |
+| Registros con correspondencia demográfica | 549,991 (**98.21 %**) | 553,462 (**98.83 %**) |
+| Registros sin combinación completa en CONAPO, una vez validadas todas las claves | **0** | **0** |
+| Registros enlazados con población positiva | 549,989 | 553,460 |
+| Registros enlazados con población igual a cero | **2** | **2** |
+
+**Interpretación.** Cuando las cuatro claves del evento eran válidas y conciliables, la combinación existía en CONAPO. La diferencia hasta los 560,000 registros corresponde a componentes ausentes, especiales o no conciliables; no equivale a fallas de la unión entre claves completas.
+
+### Excepciones: cuatro denominadores iguales a cero
+
+Se examinaron las combinaciones de municipio, sexo, edad y año con eventos registrados y población proyectada de cero. También se revisaron los años cercanos y los valores para el otro sexo.
+
+| Fuente | Año | Municipio | Sexo | Edad | Población CONAPO |
+|:--|--:|:--|:--:|:--:|--:|
+| Defunciones | 2015 | San Miguel Yotao (`20288`) | 1 | `85+` | 0 |
+| Defunciones | 2016 | San Miguel del Río (`20267`) | 2 | `85+` | 0 |
+| Egresos | 2012 | Santa Magdalena Jicotlán (`20047`) | 1 | `15-19` | 0 |
+| Egresos | 2013 | Santiago Tepetlapa (`20488`) | 2 | `15-19` | 0 |
+
+**Decisión documentada.** Se conservan los cuatro eventos y los valores originales de población, sin imputar ni eliminar registros. Los denominadores cero deben producir resultados indefinidos (`NULL`) cuando alguna operación requiera dividir entre población. Estos casos **no demuestran por sí solos un error en las fuentes**.
+
+## Registro resumido de decisiones
+
+| Situación detectada | Tratamiento realizado | Justificación y efecto |
+|:--|:--|:--|
+| Claves territoriales heterogéneas o especiales | Homologar las interpretables; conservar originales y alertas | Facilita conciliación municipal sin asignaciones arbitrarias |
+| Edad en distintas unidades o desconocida | Conversión a años y grupos quinquenales; valores no resolubles marcados | Compatibilidad con CONAPO sin inventar edades |
+| Fechas y años de registro/ocurrencia distintos | Separar año de edición y año del evento | Evita atribuir eventos al año incorrecto |
+| Diagnósticos con presentaciones distintas | Normalizar forma y guardar códigos originales | Mejora comparación; no sustituye validación semántica CIE-10 |
+| Afecciones repetidas de forma exacta | Eliminar 53 redundancias comprobadas | Evita sobrecontar condiciones, manteniendo hospitales y sus relaciones |
+| Combinaciones con población cero | Conservar cuatro eventos y denominadores cero | Evita alterar proyecciones sin evidencia; impide divisiones inválidas |
+| Eventos muestreados y población completa | Documentar el límite inferencial | No presentar cocientes directos como tasas poblacionales reales |
+
+## Limitaciones y trabajo que permanece pendiente
+
+1. **Muestreo de eventos.** Las muestras de 70,000 eventos por edición no contienen todos los casos registrados en el país. No se pueden calcular tasas de mortalidad u hospitalización reales dividiéndolas directamente por la población completa de CONAPO sin un procedimiento inferencial justificado.
+2. **Diferente granularidad.** Egresos, Defunciones, Afecciones y Población no representan el mismo tipo de observación. La comparación de Egresos y Defunciones requiere agregaciones; no identifica personas compartidas.
+3. **Cobertura de categorías.** Los registros no conciliables conservan marcas de calidad y no deben eliminarse silenciosamente.
+4. **CIE-10.** Queda pendiente la verificación semántica exhaustiva frente a los catálogos históricos correspondientes.
+5. **Resto de la entrega E2.** El análisis descriptivo completo, Gini y entropía, reducción con χ²/correlación/PCA, evaluación del muestreo, comparación estadística antes/después, poblamiento del DW/DataMart y prueba del pipeline desde un clon limpio deben documentarse con las evidencias de las personas responsables. Esta página **no los presenta como terminados**.
+
+## Evidencia técnica y reproducibilidad
+
+La evidencia técnica original se conserva en los siguientes archivos de `entregas/E2_EDA/`:
+
+- `notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb`: preparación de los archivos de origen para su carga.
+- `notebooks/01_diagnostico_calidad.ipynb`: inventario y diagnóstico de staging.
+- `notebooks/02_normalizacion.ipynb`: consultas exploratorias, interpretaciones y definiciones históricas de las **13 vistas de normalización**.
+- `sql/integracion/conapo_integrado.sql`, `defunciones_integradas.sql` y `egresos_integrados.sql`: vistas de consolidación.
+- `sql/validacion/`: validaciones específicas de integrados, relación Egresos–Afecciones y reconciliaciones demográficas, geográficas y temporales.
+
+Las vistas preparadas son recursos de BigQuery; documentar su SQL en un notebook **no equivale a haber demostrado una ejecución automática desde cero**. La reproducibilidad completa requiere definir el orden de dependencias y un punto de entrada de pipeline, con verificación externa como pide la guía E2.
+
+::: {.callout-tip title="Lectura de los resultados"}
+La validación de una consulta como `SUCCESS` en BigQuery demuestra que **se ejecutó sin errores**. La conformidad de calidad se sustenta en sus resultados: conteos, unicidad, diferencias de campos y estados de correspondencia registrados por el equipo.
+:::
+
+## Conclusión
+
+La preparación de datos dejó cuatro fuentes con representaciones demográficas y geográficas conciliables, respetando sus distintos granos. Los controles de calidad conservaron **560,000 egresos** y **560,000 defunciones**; verificaron el grano poblacional de **712,800 filas** y la relación de **540,874 afecciones adicionales** con la muestra de hospitalizaciones. La conciliación demográfica superó el **98 %** en ambas fuentes y no presentó combinaciones completas sin coincidencia en CONAPO.
+
+Estos resultados constituyen **insumos validados para las fases posteriores**; no equivalen a afirmar que el dataset global esté ya reducido, que el DW esté poblado o que el pipeline de la entrega E2 haya sido probado desde cero.

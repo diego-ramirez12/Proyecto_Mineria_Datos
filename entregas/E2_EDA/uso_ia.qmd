@@ -1,0 +1,56 @@
+---
+title: "Uso de herramientas de inteligencia artificial"
+subtitle: "Entrega E2 · Registro de apoyo, supervisión y verificación"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+execute:
+  enabled: false
+---
+
+## Alcance y responsabilidad del trabajo
+
+Esta página documenta el uso de inteligencia artificial durante las actividades de **integración, normalización y control de calidad de datos**, correspondientes a la participación del equipo en la entrega E2. No pretende describir el trabajo ni el uso de herramientas de los demás integrantes del equipo.
+
+La **organización de las actividades, la coordinación de los archivos, la ejecución de las consultas en BigQuery, el análisis de las salidas y la aceptación de las decisiones de tratamiento** estuvieron a cargo del integrante responsable. Las decisiones sobre conservación de registros, claves de relación, tratamiento de excepciones y alcance de las conclusiones se revisaron con los datos del proyecto.
+
+Se utilizó **ChatGPT (OpenAI, GPT-6)** como herramienta de apoyo para resolver dudas técnicas, contrastar explicaciones y revisar consultas SQL, organizar la documentación del notebook y colaborar en la **redacción de las páginas de Quarto**. Su intervención no sustituyó el trabajo práctico en BigQuery ni la revisión de los resultados por parte del integrante responsable.
+
+::: {.callout-important title="Autoría, supervisión y transparencia"}
+La dirección y las decisiones finales del trabajo correspondieron al integrante responsable. **La IA participó en propuestas de algunos fragmentos de SQL**, además de responder dudas. Por esta razón, no se presenta el código ni la redacción como si hubieran sido producidos íntegramente sin asistencia. 
+:::
+
+## Registro de uso
+
+| Actividad | Tipo de apoyo de IA | Responsabilidad y comprobación |
+|:--|:--|:--|
+| Comprensión del ETL y de las fuentes | Explicaciones sobre `staging`, normalización, vistas, granularidad y relaciones entre fuentes | El responsable determinó la organización de las fuentes y aplicó los conceptos al proyecto |
+| Consultas de exploración y normalización | Aclaración de sintaxis, sugerencias, revisión de algunas consultas SQL | Se ejecutaron consultas en BigQuery y se examinaron resultados antes de aceptar decisiones |
+| Notebook técnico | Apoyo para ordenar exploraciones, resultados e interpretaciones en el archivo `.ipynb` | Se verifico que todas las consultas fueran correspondientes a lo que el alumno planteo.  |
+| Documentación en Quarto | Revisión de borradores para `preparacion.qmd` y `pipeline.qmd`, a partir del trabajo y las cifras del proyecto | El integrante incorporó los archivos al repositorio, revisó el contenido y comprobó su visualización en Quarto |
+
+### Apoyo en la interpretación de fuentes y diccionarios de datos
+
+Se utilizó ChatGPT como herramienta de consulta y apoyo técnico para comprender la estructura y las convenciones de codificación de las fuentes de información utilizadas en el proyecto: Defunciones INEGI, Egresos Hospitalarios DGIS, Afecciones DGIS y Proyecciones de Población CONAPO.
+
+La asistencia se concentró principalmente en los siguientes aspectos:
+
+- **Interpretación de campos y códigos:** comprensión del significado de variables, valores especiales y convenciones particulares utilizadas en los conjuntos de datos.
+- **Codificación geográfica:** revisión de las claves de entidades federativas, municipios y localidades, así como de las diferencias en su representación entre INEGI, DGIS y CONAPO.
+- **Interpretación de Afecciones:** comprensión de los campos `ID`, `AFEC` y `NUMAFEC`, identificando cómo se registran múltiples afecciones para un mismo egreso hospitalario y su diferencia respecto al diagnóstico principal.
+- **Variables demográficas:** revisión de las distintas representaciones de edad y sexo, incluyendo unidades de edad, códigos especiales y grupos quinquenales.
+- **Variables temporales:** comprensión de las diferencias entre los años de registro, ocurrencia y edición de las fuentes.
+- **Codificación de enfermedades:** aclaración del significado de la clasificación CIE-10 y de los campos utilizados para registrar diagnósticos y causas de defunción.
+
+Este apoyo permitió aclarar dudas sobre la interpretación de los datos y evaluar las posibles reglas de normalización.
+
+**La organización del trabajo, la revisión de los resultados obtenidos en BigQuery, la selección de las decisiones aplicadas y la supervisión de las transformaciones estuvieron a cargo del integrante responsable.** Las explicaciones y propuestas proporcionadas por ChatGPT se utilizaron como apoyo y se contrastaron con los datos disponibles, sin considerarlas automáticamente correctas ni sustituir las comprobaciones realizadas durante el proyecto.
+
+La utilización de esta herramienta no implicó una validación exhaustiva de todos los catálogos oficiales de las fuentes; las verificaciones no realizadas quedaron identificadas como limitaciones del proceso.
+
+## Alcance de este registro
+
+Esta declaración corresponde únicamente a las actividades aquí descritas. Para cumplir con el registro general de la entrega E2, **cada integrante deberá añadir el uso de IA que haya tenido en el EDA, la limpieza y reducción, la carga del DW/DataMart, la automatización o los demás documentos**, según corresponda. No se presupone que otras personas hayan utilizado —o no— herramientas de inteligencia artificial.
