@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar">
 
-<title>14&nbsp; Preparación de datos – Proyecto de Almacenes y Minería de Datos</title>
+<title>15&nbsp; Preparación de datos – Proyecto de Almacenes y Minería de Datos</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -38,17 +38,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../entregas/E2_EDA/pipeline.html" rel="next">
-<link href="../../entregas/E1_arquitectura_dw/pivote.html" rel="prev">
+<link href="../../entregas/E2_EDA/eda.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-195880404afd59f0005e11c15cb56991.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -229,14 +229,32 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/eda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/preparacion.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
   </div>
 </li>
       </ul>
@@ -251,38 +269,37 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#alcance-de-esta-sección" id="toc-alcance-de-esta-sección" class="nav-link active" data-scroll-target="#alcance-de-esta-sección"><span class="header-section-number">14.1</span> Alcance de esta sección</a></li>
-  <li><a href="#fuentes-y-granularidad" id="toc-fuentes-y-granularidad" class="nav-link" data-scroll-target="#fuentes-y-granularidad"><span class="header-section-number">14.2</span> Fuentes y granularidad</a>
+  <li><a href="#alcance-de-esta-sección" id="toc-alcance-de-esta-sección" class="nav-link active" data-scroll-target="#alcance-de-esta-sección"><span class="header-section-number">15.1</span> Alcance de esta sección</a></li>
+  <li><a href="#fuentes-y-granularidad" id="toc-fuentes-y-granularidad" class="nav-link" data-scroll-target="#fuentes-y-granularidad"><span class="header-section-number">15.2</span> Fuentes y granularidad</a>
   <ul class="collapse">
-  <li><a href="#arquitectura-de-preparación" id="toc-arquitectura-de-preparación" class="nav-link" data-scroll-target="#arquitectura-de-preparación"><span class="header-section-number">14.2.1</span> Arquitectura de preparación</a></li>
+  <li><a href="#arquitectura-de-preparación" id="toc-arquitectura-de-preparación" class="nav-link" data-scroll-target="#arquitectura-de-preparación"><span class="header-section-number">15.2.1</span> Arquitectura de preparación</a></li>
   </ul></li>
-  <li><a href="#diagnóstico-y-reglas-de-normalización" id="toc-diagnóstico-y-reglas-de-normalización" class="nav-link" data-scroll-target="#diagnóstico-y-reglas-de-normalización"><span class="header-section-number">14.3</span> Diagnóstico y reglas de normalización</a>
+  <li><a href="#diagnóstico-y-reglas-de-normalización" id="toc-diagnóstico-y-reglas-de-normalización" class="nav-link" data-scroll-target="#diagnóstico-y-reglas-de-normalización"><span class="header-section-number">15.3</span> Diagnóstico y reglas de normalización</a>
   <ul class="collapse">
-  <li><a href="#geografía-municipal" id="toc-geografía-municipal" class="nav-link" data-scroll-target="#geografía-municipal"><span class="header-section-number">14.3.1</span> Geografía municipal</a></li>
-  <li><a href="#sexo-y-edad" id="toc-sexo-y-edad" class="nav-link" data-scroll-target="#sexo-y-edad"><span class="header-section-number">14.3.2</span> Sexo y edad</a></li>
-  <li><a href="#tiempo-y-año-de-ocurrencia" id="toc-tiempo-y-año-de-ocurrencia" class="nav-link" data-scroll-target="#tiempo-y-año-de-ocurrencia"><span class="header-section-number">14.3.3</span> Tiempo y año de ocurrencia</a></li>
-  <li><a href="#diagnósticos-y-causas-de-defunción" id="toc-diagnósticos-y-causas-de-defunción" class="nav-link" data-scroll-target="#diagnósticos-y-causas-de-defunción"><span class="header-section-number">14.3.4</span> Diagnósticos y causas de defunción</a></li>
-  <li><a href="#afecciones-vinculación-y-duplicados" id="toc-afecciones-vinculación-y-duplicados" class="nav-link" data-scroll-target="#afecciones-vinculación-y-duplicados"><span class="header-section-number">14.3.5</span> Afecciones: vinculación y duplicados</a></li>
+  <li><a href="#geografía-municipal" id="toc-geografía-municipal" class="nav-link" data-scroll-target="#geografía-municipal"><span class="header-section-number">15.3.1</span> Geografía municipal</a></li>
+  <li><a href="#sexo-y-edad" id="toc-sexo-y-edad" class="nav-link" data-scroll-target="#sexo-y-edad"><span class="header-section-number">15.3.2</span> Sexo y edad</a></li>
+  <li><a href="#tiempo-y-año-de-ocurrencia" id="toc-tiempo-y-año-de-ocurrencia" class="nav-link" data-scroll-target="#tiempo-y-año-de-ocurrencia"><span class="header-section-number">15.3.3</span> Tiempo y año de ocurrencia</a></li>
+  <li><a href="#diagnósticos-y-causas-de-defunción" id="toc-diagnósticos-y-causas-de-defunción" class="nav-link" data-scroll-target="#diagnósticos-y-causas-de-defunción"><span class="header-section-number">15.3.4</span> Diagnósticos y causas de defunción</a></li>
+  <li><a href="#afecciones-vinculación-y-duplicados" id="toc-afecciones-vinculación-y-duplicados" class="nav-link" data-scroll-target="#afecciones-vinculación-y-duplicados"><span class="header-section-number">15.3.5</span> Afecciones: vinculación y duplicados</a></li>
   </ul></li>
-  <li><a href="#consolidación-y-controles-de-calidad" id="toc-consolidación-y-controles-de-calidad" class="nav-link" data-scroll-target="#consolidación-y-controles-de-calidad"><span class="header-section-number">14.4</span> Consolidación y controles de calidad</a>
+  <li><a href="#consolidación-y-controles-de-calidad" id="toc-consolidación-y-controles-de-calidad" class="nav-link" data-scroll-target="#consolidación-y-controles-de-calidad"><span class="header-section-number">15.4</span> Consolidación y controles de calidad</a>
   <ul class="collapse">
-  <li><a href="#correspondencia-demográfica-con-conapo" id="toc-correspondencia-demográfica-con-conapo" class="nav-link" data-scroll-target="#correspondencia-demográfica-con-conapo"><span class="header-section-number">14.4.1</span> Correspondencia demográfica con CONAPO</a></li>
-  <li><a href="#excepciones-cuatro-denominadores-iguales-a-cero" id="toc-excepciones-cuatro-denominadores-iguales-a-cero" class="nav-link" data-scroll-target="#excepciones-cuatro-denominadores-iguales-a-cero"><span class="header-section-number">14.4.2</span> Excepciones: cuatro denominadores iguales a cero</a></li>
+  <li><a href="#correspondencia-demográfica-con-conapo" id="toc-correspondencia-demográfica-con-conapo" class="nav-link" data-scroll-target="#correspondencia-demográfica-con-conapo"><span class="header-section-number">15.4.1</span> Correspondencia demográfica con CONAPO</a></li>
+  <li><a href="#excepciones-cuatro-denominadores-iguales-a-cero" id="toc-excepciones-cuatro-denominadores-iguales-a-cero" class="nav-link" data-scroll-target="#excepciones-cuatro-denominadores-iguales-a-cero"><span class="header-section-number">15.4.2</span> Excepciones: cuatro denominadores iguales a cero</a></li>
   </ul></li>
-  <li><a href="#registro-resumido-de-decisiones" id="toc-registro-resumido-de-decisiones" class="nav-link" data-scroll-target="#registro-resumido-de-decisiones"><span class="header-section-number">14.5</span> Registro resumido de decisiones</a></li>
-  <li><a href="#limitaciones-y-trabajo-que-permanece-pendiente" id="toc-limitaciones-y-trabajo-que-permanece-pendiente" class="nav-link" data-scroll-target="#limitaciones-y-trabajo-que-permanece-pendiente"><span class="header-section-number">14.6</span> Limitaciones y trabajo que permanece pendiente</a></li>
-  <li><a href="#evidencia-técnica-y-reproducibilidad" id="toc-evidencia-técnica-y-reproducibilidad" class="nav-link" data-scroll-target="#evidencia-técnica-y-reproducibilidad"><span class="header-section-number">14.7</span> Evidencia técnica y reproducibilidad</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">14.8</span> Conclusión</a></li>
+  <li><a href="#registro-resumido-de-decisiones" id="toc-registro-resumido-de-decisiones" class="nav-link" data-scroll-target="#registro-resumido-de-decisiones"><span class="header-section-number">15.5</span> Registro resumido de decisiones</a></li>
+  <li><a href="#limitaciones-y-trabajo-que-permanece-pendiente" id="toc-limitaciones-y-trabajo-que-permanece-pendiente" class="nav-link" data-scroll-target="#limitaciones-y-trabajo-que-permanece-pendiente"><span class="header-section-number">15.6</span> Limitaciones y trabajo que permanece pendiente</a></li>
+  <li><a href="#evidencia-técnica-y-reproducibilidad" id="toc-evidencia-técnica-y-reproducibilidad" class="nav-link" data-scroll-target="#evidencia-técnica-y-reproducibilidad"><span class="header-section-number">15.7</span> Evidencia técnica y reproducibilidad</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">15.8</span> Conclusión</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></h1>
-<p class="subtitle lead">Entrega E2 · Integración, normalización y control de calidad</p>
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></h1>
 </div>
 
 
@@ -305,8 +322,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="alcance-de-esta-sección" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="alcance-de-esta-sección"><span class="header-section-number">14.1</span> Alcance de esta sección</h2>
+<section id="alcance-de-esta-sección" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="alcance-de-esta-sección"><span class="header-section-number">15.1</span> Alcance de esta sección</h2>
 <p>Este documento presenta el trabajo de <strong>integración, homologación y validación</strong> realizado sobre las fuentes de salud y población del proyecto. La evidencia técnica se encuentra en los notebooks y scripts SQL del repositorio. La página sintetiza los problemas encontrados, las decisiones tomadas, los resultados y sus limitaciones.</p>
 <p>La guía de la <strong>Entrega E2 — EDA y Preparación de Datos</strong> exige diagnosticar los problemas de calidad y justificar su tratamiento; también solicita reducción de dimensionalidad, muestreo, comparación antes/después, un pipeline reproducible y la carga del Data Warehouse. <strong>Estas últimas actividades son obligaciones de la entrega completa del equipo y no se consideran demostradas por el trabajo descrito en esta página.</strong></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Criterio de documentación">
@@ -323,8 +340,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="fuentes-y-granularidad" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="fuentes-y-granularidad"><span class="header-section-number">14.2</span> Fuentes y granularidad</h2>
+<section id="fuentes-y-granularidad" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="fuentes-y-granularidad"><span class="header-section-number">15.2</span> Fuentes y granularidad</h2>
 <p>El periodo de referencia es <strong>2012–2019</strong>. Los datos se alojan en Google BigQuery, proyecto <code>proyectomineria-511105</code>, con una capa <code>staging</code> de datos de origen y una capa <code>preparado</code> de vistas transformadas.</p>
 <table class="caption-top table">
 <colgroup>
@@ -369,8 +386,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Se distinguieron dos conceptos temporales: <strong><code>anio_edicion</code></strong>, que identifica la tabla o archivo de procedencia, y <strong><code>anio_analisis</code></strong>, que representa el año del evento cuando este puede ubicarse de manera válida dentro del intervalo estudiado. Esta separación es indispensable para evitar equiparar año de registro con año de ocurrencia.</p>
-<section id="arquitectura-de-preparación" class="level3" data-number="14.2.1">
-<h3 data-number="14.2.1" class="anchored" data-anchor-id="arquitectura-de-preparación"><span class="header-section-number">14.2.1</span> Arquitectura de preparación</h3>
+<section id="arquitectura-de-preparación" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="arquitectura-de-preparación"><span class="header-section-number">15.2.1</span> Arquitectura de preparación</h3>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -400,23 +417,23 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>No se creó una sola tabla física que mezcle todos los eventos.</strong> Las fuentes conservan granularidades diferentes: Defunciones y Egresos no comparten una clave que permita identificar a la misma persona; Afecciones mantiene una relación <strong>1:N</strong> con Egresos; CONAPO aporta combinaciones demográficas y población de referencia.</p>
 </section>
 </section>
-<section id="diagnóstico-y-reglas-de-normalización" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="diagnóstico-y-reglas-de-normalización"><span class="header-section-number">14.3</span> Diagnóstico y reglas de normalización</h2>
-<section id="geografía-municipal" class="level3" data-number="14.3.1">
-<h3 data-number="14.3.1" class="anchored" data-anchor-id="geografía-municipal"><span class="header-section-number">14.3.1</span> Geografía municipal</h3>
+<section id="diagnóstico-y-reglas-de-normalización" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="diagnóstico-y-reglas-de-normalización"><span class="header-section-number">15.3</span> Diagnóstico y reglas de normalización</h2>
+<section id="geografía-municipal" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="geografía-municipal"><span class="header-section-number">15.3.1</span> Geografía municipal</h3>
 <p><strong>Problema identificado.</strong> Las fuentes empleaban claves de entidad y municipio con formatos distintos y códigos especiales para lugares no especificados o sin correspondencia. Se requería una clave municipal comparable con CONAPO.</p>
 <p><strong>Tratamiento.</strong> Se homologaron las claves, se contrastaron contra el catálogo poblacional disponible y se conservaron las claves originales y el estado de la correspondencia. No se asignaron municipios por aproximación cuando faltaba evidencia.</p>
 <p><strong>Evidencia.</strong> En la comparación final por año de análisis, la representación municipal fue de <strong>98.99 % a 99.31 %</strong> para Defunciones y de <strong>98.51 % a 99.39 %</strong> para Egresos, respecto a los <strong>2,475 municipios por año</strong> de CONAPO. En todos los años, las claves municipales válidas observadas en las dos fuentes tenían correspondencia en CONAPO: <strong>cero municipios normalizados ausentes del catálogo</strong>.</p>
 <p><strong>Interpretación.</strong> La homologación territorial permite comparar conjuntos por clave municipal. Los municipios sin registros en la muestra <strong>no</strong> pueden interpretarse como municipios sin eventos reales.</p>
 </section>
-<section id="sexo-y-edad" class="level3" data-number="14.3.2">
-<h3 data-number="14.3.2" class="anchored" data-anchor-id="sexo-y-edad"><span class="header-section-number">14.3.2</span> Sexo y edad</h3>
+<section id="sexo-y-edad" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="sexo-y-edad"><span class="header-section-number">15.3.2</span> Sexo y edad</h3>
 <p><strong>Problema identificado.</strong> CONAPO utiliza categorías <code>HOMBRES</code> y <code>MUJERES</code>; DGIS e INEGI utilizan códigos. Las edades están expresadas en diferentes unidades o codificaciones según la fuente.</p>
 <p><strong>Tratamiento.</strong> Se homologaron los códigos de sexo a <code>1</code> y <code>2</code> cuando correspondía, sin transformar valores desconocidos en categorías conocidas. Las edades interpretables se expresaron en años y después se agruparon en <strong>18 intervalos quinquenales</strong>, de <code>0-4</code> a <code>85+</code>. Las edades desconocidas permanecen marcadas como tales.</p>
 <p><strong>Interpretación.</strong> La transformación facilita las comparaciones con los grupos poblacionales de CONAPO sin fabricar edades ni categorías de sexo. Las comparaciones completas solo incluyen combinaciones efectivamente conciliables.</p>
 </section>
-<section id="tiempo-y-año-de-ocurrencia" class="level3" data-number="14.3.3">
-<h3 data-number="14.3.3" class="anchored" data-anchor-id="tiempo-y-año-de-ocurrencia"><span class="header-section-number">14.3.3</span> Tiempo y año de ocurrencia</h3>
+<section id="tiempo-y-año-de-ocurrencia" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="tiempo-y-año-de-ocurrencia"><span class="header-section-number">15.3.3</span> Tiempo y año de ocurrencia</h3>
 <p><strong>Problema identificado.</strong> En Defunciones hay diferencia entre el año de registro y el de ocurrencia. En Egresos se detectaron formatos heterogéneos de fecha entre ediciones y una lógica administrativa de <code>MES_ESTADISTICO</code> que no siempre coincide con el mes calendario.</p>
 <p><strong>Tratamiento.</strong> Se conservaron las referencias originales y se calculó <code>anio_analisis</code> únicamente para eventos coherentes con el periodo <strong>2012–2019</strong>. En Egresos no se sustituyó automáticamente el mes estadístico por el mes calendario.</p>
 <table class="caption-top table">
@@ -452,14 +469,14 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><strong>Interpretación.</strong> Los registros con cambio de año son casos detectados y reconciliados, no duplicados. Los registros sin <code>anio_analisis</code> permanecen en las vistas para auditoría. La ausencia de años fuera del periodo <strong>en esa columna</strong> se debe a la regla de asignación; no significa que los archivos originales carecieran de fechas fuera del intervalo.</p>
 </section>
-<section id="diagnósticos-y-causas-de-defunción" class="level3" data-number="14.3.4">
-<h3 data-number="14.3.4" class="anchored" data-anchor-id="diagnósticos-y-causas-de-defunción"><span class="header-section-number">14.3.4</span> Diagnósticos y causas de defunción</h3>
+<section id="diagnósticos-y-causas-de-defunción" class="level3" data-number="15.3.4">
+<h3 data-number="15.3.4" class="anchored" data-anchor-id="diagnósticos-y-causas-de-defunción"><span class="header-section-number">15.3.4</span> Diagnósticos y causas de defunción</h3>
 <p><strong>Problema identificado.</strong> <code>DIAG_INI</code> y <code>AFECPRIN</code> cumplen funciones diferentes en Egresos, mientras que <code>causa_def</code> identifica la causa básica en Defunciones. Se identificaron diferencias de espacios, mayúsculas y algunos códigos con formato sospechoso.</p>
 <p><strong>Tratamiento.</strong> Se estandarizó la representación de los códigos, se conservaron las variables originales y se marcaron anomalías para su revisión. <code>AFECPRIN</code> no se equiparó con la primera afección adicional (<code>NUMAFEC = 1</code>).</p>
 <p><strong>Límite.</strong> La comprobación del patrón de un código CIE-10 <strong>no certifica su existencia o vigencia clínica</strong> en un catálogo histórico. Este cotejo semántico queda identificado como limitación de calidad.</p>
 </section>
-<section id="afecciones-vinculación-y-duplicados" class="level3" data-number="14.3.5">
-<h3 data-number="14.3.5" class="anchored" data-anchor-id="afecciones-vinculación-y-duplicados"><span class="header-section-number">14.3.5</span> Afecciones: vinculación y duplicados</h3>
+<section id="afecciones-vinculación-y-duplicados" class="level3" data-number="15.3.5">
+<h3 data-number="15.3.5" class="anchored" data-anchor-id="afecciones-vinculación-y-duplicados"><span class="header-section-number">15.3.5</span> Afecciones: vinculación y duplicados</h3>
 <p>Las condiciones adicionales se vincularon con los egresos muestreados mediante <strong><code>(anio_edicion, id_egreso)</code></strong>, no mediante el año real de ocurrencia.</p>
 <table class="caption-top table">
 <thead>
@@ -494,8 +511,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Decisión.</strong> Se eliminaron solamente las <strong>53 filas redundantes</strong> bajo la regla comprobada, conservando los <strong>560,000 egresos</strong>. Una hospitalización puede tener varias afecciones, por lo que sus conteos <strong>no deben sumarse como si fueran hospitalizaciones adicionales</strong>. La relación sigue siendo 1:N.</p>
 </section>
 </section>
-<section id="consolidación-y-controles-de-calidad" class="level2" data-number="14.4">
-<h2 data-number="14.4" class="anchored" data-anchor-id="consolidación-y-controles-de-calidad"><span class="header-section-number">14.4</span> Consolidación y controles de calidad</h2>
+<section id="consolidación-y-controles-de-calidad" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="consolidación-y-controles-de-calidad"><span class="header-section-number">15.4</span> Consolidación y controles de calidad</h2>
 <p>Después de normalizar las fuentes, se construyeron y verificaron las vistas <code>egresos_integrados</code>, <code>defunciones_integradas</code> y <code>conapo_integrado</code>. Afecciones permanece vinculada y normalizada en su propia granularidad.</p>
 <table class="caption-top table">
 <colgroup>
@@ -533,8 +550,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="correspondencia-demográfica-con-conapo" class="level3" data-number="14.4.1">
-<h3 data-number="14.4.1" class="anchored" data-anchor-id="correspondencia-demográfica-con-conapo"><span class="header-section-number">14.4.1</span> Correspondencia demográfica con CONAPO</h3>
+<section id="correspondencia-demográfica-con-conapo" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="correspondencia-demográfica-con-conapo"><span class="header-section-number">15.4.1</span> Correspondencia demográfica con CONAPO</h3>
 <p>La reconciliación utilizó <strong>año de análisis, clave municipal, sexo y grupo de edad</strong>. Se clasificó cada evento en una única categoría de correspondencia o excepción, evitando dobles conteos.</p>
 <table class="caption-top table">
 <colgroup>
@@ -579,8 +596,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><strong>Interpretación.</strong> Cuando las cuatro claves del evento eran válidas y conciliables, la combinación existía en CONAPO. La diferencia hasta los 560,000 registros corresponde a componentes ausentes, especiales o no conciliables; no equivale a fallas de la unión entre claves completas.</p>
 </section>
-<section id="excepciones-cuatro-denominadores-iguales-a-cero" class="level3" data-number="14.4.2">
-<h3 data-number="14.4.2" class="anchored" data-anchor-id="excepciones-cuatro-denominadores-iguales-a-cero"><span class="header-section-number">14.4.2</span> Excepciones: cuatro denominadores iguales a cero</h3>
+<section id="excepciones-cuatro-denominadores-iguales-a-cero" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="excepciones-cuatro-denominadores-iguales-a-cero"><span class="header-section-number">15.4.2</span> Excepciones: cuatro denominadores iguales a cero</h3>
 <p>Se examinaron las combinaciones de municipio, sexo, edad y año con eventos registrados y población proyectada de cero. También se revisaron los años cercanos y los valores para el otro sexo.</p>
 <table class="caption-top table">
 <colgroup>
@@ -639,8 +656,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Decisión documentada.</strong> Se conservan los cuatro eventos y los valores originales de población, sin imputar ni eliminar registros. Los denominadores cero deben producir resultados indefinidos (<code>NULL</code>) cuando alguna operación requiera dividir entre población. Estos casos <strong>no demuestran por sí solos un error en las fuentes</strong>.</p>
 </section>
 </section>
-<section id="registro-resumido-de-decisiones" class="level2" data-number="14.5">
-<h2 data-number="14.5" class="anchored" data-anchor-id="registro-resumido-de-decisiones"><span class="header-section-number">14.5</span> Registro resumido de decisiones</h2>
+<section id="registro-resumido-de-decisiones" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="registro-resumido-de-decisiones"><span class="header-section-number">15.5</span> Registro resumido de decisiones</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -693,8 +710,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="limitaciones-y-trabajo-que-permanece-pendiente" class="level2" data-number="14.6">
-<h2 data-number="14.6" class="anchored" data-anchor-id="limitaciones-y-trabajo-que-permanece-pendiente"><span class="header-section-number">14.6</span> Limitaciones y trabajo que permanece pendiente</h2>
+<section id="limitaciones-y-trabajo-que-permanece-pendiente" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="limitaciones-y-trabajo-que-permanece-pendiente"><span class="header-section-number">15.6</span> Limitaciones y trabajo que permanece pendiente</h2>
 <ol type="1">
 <li><strong>Muestreo de eventos.</strong> Las muestras de 70,000 eventos por edición no contienen todos los casos registrados en el país. No se pueden calcular tasas de mortalidad u hospitalización reales dividiéndolas directamente por la población completa de CONAPO sin un procedimiento inferencial justificado.</li>
 <li><strong>Diferente granularidad.</strong> Egresos, Defunciones, Afecciones y Población no representan el mismo tipo de observación. La comparación de Egresos y Defunciones requiere agregaciones; no identifica personas compartidas.</li>
@@ -703,8 +720,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Resto de la entrega E2.</strong> El análisis descriptivo completo, Gini y entropía, reducción con χ²/correlación/PCA, evaluación del muestreo, comparación estadística antes/después, poblamiento del DW/DataMart y prueba del pipeline desde un clon limpio deben documentarse con las evidencias de las personas responsables. Esta página <strong>no los presenta como terminados</strong>.</li>
 </ol>
 </section>
-<section id="evidencia-técnica-y-reproducibilidad" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="evidencia-técnica-y-reproducibilidad"><span class="header-section-number">14.7</span> Evidencia técnica y reproducibilidad</h2>
+<section id="evidencia-técnica-y-reproducibilidad" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="evidencia-técnica-y-reproducibilidad"><span class="header-section-number">15.7</span> Evidencia técnica y reproducibilidad</h2>
 <p>La evidencia técnica original se conserva en los siguientes archivos de <code>entregas/E2_EDA/</code>:</p>
 <ul>
 <li><code>notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb</code>: preparación de los archivos de origen para su carga.</li>
@@ -728,8 +745,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="conclusión" class="level2" data-number="14.8">
-<h2 data-number="14.8" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">14.8</span> Conclusión</h2>
+<section id="conclusión" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">15.8</span> Conclusión</h2>
 <p>La preparación de datos dejó cuatro fuentes con representaciones demográficas y geográficas conciliables, respetando sus distintos granos. Los controles de calidad conservaron <strong>560,000 egresos</strong> y <strong>560,000 defunciones</strong>; verificaron el grano poblacional de <strong>712,800 filas</strong> y la relación de <strong>540,874 afecciones adicionales</strong> con la muestra de hospitalizaciones. La conciliación demográfica superó el <strong>98 %</strong> en ambas fuentes y no presentó combinaciones completas sin coincidencia en CONAPO.</p>
 <p>Estos resultados constituyen <strong>insumos validados para las fases posteriores</strong>; no equivalen a afirmar que el dataset global esté ya reducido, que el DW esté poblado o que el pipeline de la entrega E2 haya sido probado desde cero.</p>
 
@@ -1139,13 +1156,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../entregas/E1_arquitectura_dw/pivote.html" class="pagination-link" aria-label="Precisión del alcance según las fuentes disponibles">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Precisión del alcance según las fuentes disponibles</span></span>
+      <a href="../../entregas/E2_EDA/eda.html" class="pagination-link" aria-label="Análisis exploratorio de los eventos de salud municipales">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../entregas/E2_EDA/pipeline.html" class="pagination-link" aria-label="Pipeline de preparación e integración">
-        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

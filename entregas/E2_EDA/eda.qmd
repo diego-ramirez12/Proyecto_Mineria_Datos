@@ -1,0 +1,103 @@
+---
+title: "Análisis exploratorio de los eventos de salud municipales"
+author: "Gúzman Ramírez Diego Arturo,
+Murillo Espinosa Gustavo Adrián,
+Vega Alonso Diego Hazael,
+Palacios Gónzalez Oscar"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+
+En las ocho ediciones de 2012 a 2019, la mitad de los municipios-año acumula **a lo sumo ocho egresos** de la muestra, mientras que el promedio se acerca a 28. El tamaño del municipio influye en cómo se deben leer esos conteos. Al comparar la composción de los eventos, también aparece una asociación con la estructura de edad municipal. Este capítulo cuantifica ambos resultados y deja una referencia para evaluar el efecto de la preparación.
+
+## Datos de partida y unidad de análisis
+
+| Fuente en staging | Unidad original | Uso en el EDA |
+|---|---|---|
+| DGIS, ocho tablas de egresos | Una hospitalización, 560 000 registros | Fecha de egreso, residencia, sexo, unidad y valor de edad, afección principal y días de estancia |
+| INEGI, ocho muestras de defunciones | Una defunción registrada, 560 000 registros | Año de ocurrencia, residencia, sexo, edad codificada y causa básica |
+| CONAPO, población quinquenal | Un municipio, año y sexo, con edades en columnas | Marco de 2 475 claves por año, habitantes y proporción de la población de 65 años o más |
+
+Se parte de las muestras de *staging* anteriores a la limpieza de E2. La lectura convierte los formatos de año y edad y toma los tres primeros caracteres de la causa según E1. Para cada evento se forma la clave municipal a partir de entidad y municipio declarados. Se mantienen los códigos especiales y edades ilegibles en el agregado inicial. Las afecciones adicionales tienen una relación de uno a muchos con cada egreso. El diagnóstico principal procede directamente de la fila de hospitalización.
+
+El conjunto inicial contiene **893 349 filas y siete variables**. Cada fila cuenta los eventos de una combinación de fuente o tipo de evento, año de ocurrencia o egreso, municipio de residencia, sexo, grupo quinquenal (85 años o más en el último grupo) y categoría CIE-10. Se obtuvieron **472 978 combinaciones de defunción y 420 371 de egreso**. La suma de sus conteos recupera los **1 120 000 eventos de origen**. Las dos fuentes se mantienen identificadas en toda comparación.
+
+Hay tres denominadores de lectura. Para la composición nacional se utilizan las ocho **ediciones** completas, incluso si el año de ocurrencia difiere del de edición. Para el análisis territorial se agregan primero los eventos y luego se vinculan con CONAPO por **municipio y año de evento** dentro de 2012–2019. Se obtienen 19 800 municipios-año por fuente y entran **551 815 defunciones y 553 785 egresos**. La diferencia frente a las muestras completas es de 8 185 y 6 215 eventos, respectivamente. Incluye problemas de correspondencia temporal o territorial de la línea base. Para la estancia, el denominador vuelve a ser cada egreso individual.
+
+## Localización y variabilidad
+
+| Medida | Egresos por municipio-año | Defunciones por municipio-año | Estancia por egreso (días) |
+|---|---:|---:|---:|
+| Media / mediana / moda | 27.97 / 8 / 2 | 27.87 / 9 / 2 | 3.54 / 2 / 1 |
+| Media recortada, 10 % por extremo | 12.41 | 12.50 | 2.07 |
+| Primer y tercer cuartil | 3 y 20 | 4 y 21 | 1 y 3 |
+| Percentiles 90 y 99 | 58 y 387.03 | 48 y 411.01 | 7 y 30 |
+| Mínimo y máximo | 0 y 1 297 | 0 y 1 228 | 0 y 16 347 |
+| Rango | 1 297 | 1 228 | 16 347 |
+| Varianza / desviación estándar | 6 002.00 / 77.47 | 6 266.31 / 79.16 | 1 920.81 / 43.83 |
+| Rango intercuartílico / MAD | 17 / 6 | 17 / 6 | 2 / 1 |
+| Coeficiente de variación | 2.77 | 2.84 | 12.37 |
+| Asimetría / exceso de curtosis | 7.49 / 72.96 | 7.61 / 73.00 | 255.34 / 74 232.08 |
+
+: Distribución de los conteos territoriales y de la estancia registrada. Las varianzas y desviaciones describen el conjunto observado con divisor N. MAD es la mediana de las desviaciones absolutas respecto de la mediana. {#tbl-descriptivos}
+
+Las dos fuentes tienen medias municipales cercanas. Sin embargo, la mitad central de los egresos abarca de 3 a 20 eventos y la de las defunciones de 4 a 21. Una media de 28 sobrestima el conteo de un municipio-año típico en ambas muestras. La diferencia entre media, media recortada y mediana, junto con la asimetría positiva, muestra el efecto de las unidades con conteos altos.
+
+![Distribución de los días registrados en las 560 000 hospitalizaciones. Las barras expresan el porcentaje de egresos de cada intervalo.](img/eda_estancia.png){#fig-estancia}
+
+La @fig-estancia muestra que **338 643 egresos (60.47 %) duraron uno o dos días** según el campo original. Hay 47 285 valores cero y 57 superiores a 365 días. El máximo de 16 347 días merece cotejo con las fechas de ingreso y egreso. El IQR es de dos días y la desviación estándar de 43.83. Reportar ambas medidas permite ver cuánto pesa esa cola sin decidir por adelantado qué registros son erróneos.
+
+## Concentración territorial
+
+Las variables son el número de egresos y el número de defunciones observados por municipio-año. Cada unidad tiene el mismo peso en la distribución. Se asigna cero cuando el municipio figura en CONAPO y la muestra carece de eventos vinculados para ese año. Hay **197 ceros en egresos y 170 en defunciones**. Esos ceros describen la observación muestral. Para cada fuente se ordenaron los conteos de menor a mayor y se calculó el Gini a partir del área bajo la curva de Lorenz.
+
+![Curvas de Lorenz para los conteos de egresos y defunciones. La diagonal representa un reparto uniforme entre municipios-año.](img/eda_lorenz.png){#fig-lorenz}
+
+En la @fig-lorenz, el **10 % de municipios-año con más eventos reúne el 64.19 % de los egresos y el 63.59 % de las defunciones**. El Gini es **0.7452** y **0.7243**, respectivamente. La comparación anual conserva el orden en los ocho años. Entre 2012 y 2019 el Gini de egresos pasa de 0.7518 a 0.7333 y el de defunciones de 0.7229 a 0.7287. La población y el número observado de eventos presentan correlación positiva en cada año (Pearson entre 0.8959 y 0.9339 para egresos, entre 0.9730 y 0.9782 para defunciones). El Gini cuantifica concentración de conteos; interpretar riesgo municipal requeriría numeradores poblacionales comparables y denominadores válidos.
+
+## Heterogeneidad de causas y diagnósticos
+
+Se calculó la entropía de Shanon con logaritmo de base 2 y se dividió entre el logaritmo del número de categorías observadas en cada fuente. Las frecuencias se ponderaron por el número de eventos de cada combinación. Se conservan todas las categorías observadas en el cálculo, incluidas las de baja frecuencia. La elección de tres caracteres fija el nivel de detalle de la comparación.
+
+| Variable categórica | Eventos | Categorías observadas | Entropía en bits | Entropía normalizada | Moda y participación |
+|---|---:|---:|---:|---:|---|
+| Causa básica de defunción | 560 000 | 1 183 | 6.6870 | 0.6551 | I21, 69 920 (12.49 %) |
+| Afección principal del egreso | 560 000 | 1 538 | 7.1763 | 0.6779 | O80, 103 765 (18.53 %) |
+
+: Heterogeneidad de las categorías CIE-10 en las ediciones completas. {#tbl-causas}
+
+En la @tbl-causas, los egresos tienen a la vez **una categoría dominante de mayor peso y una entropía normalizada mayor**. La primera cifra describe solo la moda y la segunda recoge el reparto de todos los eventos. El resultado justifica conservar la distribución completa para P1. El orden global tampoco se cumple cada año de evento: en 2012 la entropía normalizada fue 0.7010 para defunciones y 0.6868 para egresos. El número de categorías observado y el conjunto de años incluidos influyen en la comparación.
+
+**Ejemplo municipal para P1.** En la clave 15121 (Cuautitlán Izcalli), hay 2 004 defunciones y 1 004 egresos vinculados al periodo. Entre las defunciones predominan I21 (266), E11 (242) y E14 (99). Entre los egresos predominan O80 (188), N18 (153) y O82 (27). Por ejemplo, N18 representa **15.24 %** de los egresos de ese municipio en la muestra y **3.64 %** de los egresos de las ocho ediciones. Estos porcentajes describen la composición de la atención observada. El conjunto de egresos corresponde a la serie de la Secretaría de Salud.
+
+## Estructura demográfica y composición de los eventos
+
+Para P2 y P3 se calculó, en cada municipio y año, la proporción de habitantes de 65 años o más. El numerador suma los cinco grupos de CONAPO desde 65–69 hasta 85 o más y el denominador suma la población de ambos sexos. Se ordenaron los municipios dentro de cada año y se dividieron en cuatro grupos de tamaño semejante, con la clave municipal como desempate. Dentro de cada cuartil se dividieron los eventos de la categoría principal entre los eventos de la misma fuente. El porcentaje resultante da más peso a los municipios que aportan más eventos.
+
+![Proporción de defunciones clasificadas como I21 y de egresos clasificados como O80 según la estructura de edad municipal.](img/eda_estructura.png){#fig-estructura}
+
+En la @fig-estructura, la participación de I21 en las defunciones pasa de **11.02 %** en el primer cuartil (23 439 de 212 707) a **15.89 %** en el cuarto (6 696 de 42 128). O80 pasa de **20.14 %** a **15.02 %** de los egresos. Los cuartiles intermedios siguen las mismas direcciones. La asociación describe grupos de municipios, con las categorías elegidas por su frecuencia en la muestra. El diseño carece de seguimiento individual y el número de eventos por edición fue fijado por muestreo. Estas condiciones limitan las inferencias causales y la estimación directa de tasas poblacionales.
+
+## Hallazgos y consecuencias para la preparación
+
+| Hallazgo | Tipo y evidencia | Pregunta de E0 y consecuencia |
+|---|---|---|
+| **H1.** El decil superior concentra más del 63 % de los eventos vinculados en ambas fuentes. | Esperado. @fig-lorenz. | **P1 y P2.** Conservar municipio, año y tipo de evento. Mantener los ceros del marco territorial al comparar la concentración después de limpiar. |
+| **H2.** La moda de egresos pesa más que la de defunciones, aunque los egresos presentan mayor entropía normalizada. | Inesperado respecto de la expectativa exploratoria de menor diversdad en la fuente con la moda más dominante. @tbl-causas. | **P1.** Conservar el detalle CIE-10 de tres caracteres. Si se agrupan categorías raras, recalcular la entropía y documentar cuánto cambia. |
+| **H3.** La proporción de I21 aumenta y la de O80 disminuye conforme crece la proporción municipal de adultos mayores. | Asociación exploratoria esperada para I21. @fig-estructura. | **P2 y P3.** Conservar la estructura demográfica, el año y el denominador propio de cada fuente. Repetir el contraste con las claves conciliadas. |
+| **H4.** El percentil 99 de estancia es de 30 días y el máximo registrado llega a 16 347. | Extremo inesperado. @tbl-descriptivos y @fig-estancia. | **P1.** Revisar los extremos frente a fechas originales. Registrar las correcciones justificadas y comparar mediana, media y dispersión después del tratamiento. |
+
+## Reproducción
+El [SQL del EDA](sql/eda/eda_staging.sql) reconstruye los agregados desde las tablas originales en la región US mediante tablas temporales. Los resultados nacionales, anuales y municipales están disponibles en [diversidad](eda/diversidad.csv), [causas](eda/causas.csv), [comparación anual](eda/anual.csv) y [estructura demográfica](eda/estructura.csv). Se incluyen también las [frecuencias exactas](eda/frecuencias.csv), los [estadísticos completos](eda/descriptivos.csv) y el [código de las figuras](eda/figuras.py).
+
+Desde la raíz del repositorio, ejecutar `python3 entregas/E2_EDA/eda/figuras.py` con las [versiones verificadas de las bibliotecas](eda/requirements.txt) regenera las figuras y los estadísticos a partir de los agregados incluidos. El código comprueba los totales anuales, los ceros, las sumas por cuartil y la normalización de la entropía. Para actualizar el análisis con otras cargas, exportar primero cada resultado del SQL con el nombre CSV indicado en sus comentarios.
+
+Para la comparación antes/después se pueden reutilizar los conteos municipales de ambas fuentes y la estancia por egreso. Deben mantenerse el mismo marco de 2 475 claves por año, la misma definición de año y las mismas unidades. Si la conciliación incorpora más eventos, conviene cuantificar la diferencia y recalcular los hallazgos con ese nuevo denominador.

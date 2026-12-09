@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>16&nbsp; Uso de herramientas de inteligencia artificial – Proyecto de Almacenes y Minería de Datos</title>
+<title>18&nbsp; Uso de herramientas de inteligencia artificial – Proyecto de Almacenes y Minería de Datos</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,17 +36,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../entregas/E2_EDA/pipeline.html" rel="prev">
+<link href="../../entregas/E2_EDA/trazabilidad.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-195880404afd59f0005e11c15cb56991.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -88,7 +88,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/uso_ia.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/uso_ia.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -224,20 +224,32 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/eda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/preparacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/uso_ia.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
   </div>
 </li>
       </ul>
@@ -252,22 +264,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#alcance-y-responsabilidad-del-trabajo" id="toc-alcance-y-responsabilidad-del-trabajo" class="nav-link active" data-scroll-target="#alcance-y-responsabilidad-del-trabajo"><span class="header-section-number">16.1</span> Alcance y responsabilidad del trabajo</a></li>
-  <li><a href="#registro-de-uso" id="toc-registro-de-uso" class="nav-link" data-scroll-target="#registro-de-uso"><span class="header-section-number">16.2</span> Registro de uso</a>
+  <li><a href="#alcance-y-responsabilidad-del-trabajo" id="toc-alcance-y-responsabilidad-del-trabajo" class="nav-link active" data-scroll-target="#alcance-y-responsabilidad-del-trabajo"><span class="header-section-number">18.1</span> Alcance y responsabilidad del trabajo</a></li>
+  <li><a href="#registro-de-uso" id="toc-registro-de-uso" class="nav-link" data-scroll-target="#registro-de-uso"><span class="header-section-number">18.2</span> Registro de uso</a>
   <ul class="collapse">
-  <li><a href="#apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" id="toc-apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" class="nav-link" data-scroll-target="#apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos"><span class="header-section-number">16.2.1</span> Apoyo en la interpretación de fuentes y diccionarios de datos</a></li>
+  <li><a href="#apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" id="toc-apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" class="nav-link" data-scroll-target="#apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos"><span class="header-section-number">18.2.1</span> Apoyo en la interpretación de fuentes y diccionarios de datos</a></li>
   </ul></li>
-  <li><a href="#alcance-de-este-registro" id="toc-alcance-de-este-registro" class="nav-link" data-scroll-target="#alcance-de-este-registro"><span class="header-section-number">16.3</span> Alcance de este registro</a></li>
+  <li><a href="#alcance-de-este-registro" id="toc-alcance-de-este-registro" class="nav-link" data-scroll-target="#alcance-de-este-registro"><span class="header-section-number">18.3</span> Alcance de este registro</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/uso_ia.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/uso_ia.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></h1>
-<p class="subtitle lead">Entrega E2 · Registro de apoyo, supervisión y verificación</p>
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></h1>
 </div>
 
 
@@ -284,9 +295,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="alcance-y-responsabilidad-del-trabajo" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="alcance-y-responsabilidad-del-trabajo"><span class="header-section-number">16.1</span> Alcance y responsabilidad del trabajo</h2>
-<p>Esta página documenta el uso de inteligencia artificial durante las actividades de <strong>integración, normalización y control de calidad de datos</strong>, correspondientes a la participación del equipo en la entrega E2. No pretende describir el trabajo ni el uso de herramientas de los demás integrantes del equipo.</p>
+<section id="alcance-y-responsabilidad-del-trabajo" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="alcance-y-responsabilidad-del-trabajo"><span class="header-section-number">18.1</span> Alcance y responsabilidad del trabajo</h2>
+<p>Esta primera sección documenta el uso de inteligencia artificial durante las actividades de <strong>integración, normalización y control de calidad de datos</strong>, correspondientes a la participación del equipo en la entrega E2.</p>
 <p>La <strong>organización de las actividades, la coordinación de los archivos, la ejecución de las consultas en BigQuery, el análisis de las salidas y la aceptación de las decisiones de tratamiento</strong> estuvieron a cargo del integrante responsable. Las decisiones sobre conservación de registros, claves de relación, tratamiento de excepciones y alcance de las conclusiones se revisaron con los datos del proyecto.</p>
 <p>Se utilizó <strong>ChatGPT (OpenAI, GPT-6)</strong> como herramienta de apoyo para resolver dudas técnicas, contrastar explicaciones y revisar consultas SQL, organizar la documentación del notebook y colaborar en la <strong>redacción de las páginas de Quarto</strong>. Su intervención no sustituyó el trabajo práctico en BigQuery ni la revisión de los resultados por parte del integrante responsable.</p>
 <div class="callout callout-style-default callout-important callout-titled" title="Autoría, supervisión y transparencia">
@@ -303,8 +314,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="registro-de-uso" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="registro-de-uso"><span class="header-section-number">16.2</span> Registro de uso</h2>
+<section id="registro-de-uso" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="registro-de-uso"><span class="header-section-number">18.2</span> Registro de uso</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -341,8 +352,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" class="level3" data-number="16.2.1">
-<h3 data-number="16.2.1" class="anchored" data-anchor-id="apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos"><span class="header-section-number">16.2.1</span> Apoyo en la interpretación de fuentes y diccionarios de datos</h3>
+<section id="apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="apoyo-en-la-interpretación-de-fuentes-y-diccionarios-de-datos"><span class="header-section-number">18.2.1</span> Apoyo en la interpretación de fuentes y diccionarios de datos</h3>
 <p>Se utilizó ChatGPT como herramienta de consulta y apoyo técnico para comprender la estructura y las convenciones de codificación de las fuentes de información utilizadas en el proyecto: Defunciones INEGI, Egresos Hospitalarios DGIS, Afecciones DGIS y Proyecciones de Población CONAPO.</p>
 <p>La asistencia se concentró principalmente en los siguientes aspectos:</p>
 <ul>
@@ -358,8 +369,8 @@ ul.task-list li input[type="checkbox"] {
 <p>La utilización de esta herramienta no implicó una validación exhaustiva de todos los catálogos oficiales de las fuentes; las verificaciones no realizadas quedaron identificadas como limitaciones del proceso.</p>
 </section>
 </section>
-<section id="alcance-de-este-registro" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="alcance-de-este-registro"><span class="header-section-number">16.3</span> Alcance de este registro</h2>
+<section id="alcance-de-este-registro" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="alcance-de-este-registro"><span class="header-section-number">18.3</span> Alcance de este registro</h2>
 <p>Esta declaración corresponde únicamente a las actividades aquí descritas. Para cumplir con el registro general de la entrega E2, <strong>cada integrante deberá añadir el uso de IA que haya tenido en el EDA, la limpieza y reducción, la carga del DW/DataMart, la automatización o los demás documentos</strong>, según corresponda. No se presupone que otras personas hayan utilizado —o no— herramientas de inteligencia artificial.</p>
 
 
@@ -768,8 +779,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../entregas/E2_EDA/pipeline.html" class="pagination-link" aria-label="Pipeline de preparación e integración">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span>
+      <a href="../../entregas/E2_EDA/trazabilidad.html" class="pagination-link" aria-label="Trazabilidad de E0 a los resultados del EDA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

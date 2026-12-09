@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar">
 
-<title>15&nbsp; Pipeline de preparación e integración – Proyecto de Almacenes y Minería de Datos</title>
+<title>16&nbsp; Pipeline de preparación e integración – Proyecto de Almacenes y Minería de Datos</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../entregas/E2_EDA/uso_ia.html" rel="next">
+<link href="../../entregas/E2_EDA/trazabilidad.html" rel="next">
 <link href="../../entregas/E2_EDA/preparacion.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -44,10 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-195880404afd59f0005e11c15cb56991.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -92,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -228,20 +229,32 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/eda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/preparacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/pipeline.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/uso_ia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
   </div>
 </li>
       </ul>
@@ -256,39 +269,44 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#propósito-y-alcance" id="toc-propósito-y-alcance" class="nav-link active" data-scroll-target="#propósito-y-alcance"><span class="header-section-number">15.1</span> Propósito y alcance</a></li>
-  <li><a href="#arquitectura-de-datos" id="toc-arquitectura-de-datos" class="nav-link" data-scroll-target="#arquitectura-de-datos"><span class="header-section-number">15.2</span> Arquitectura de datos</a></li>
-  <li><a href="#entradas-muestras-y-granularidad" id="toc-entradas-muestras-y-granularidad" class="nav-link" data-scroll-target="#entradas-muestras-y-granularidad"><span class="header-section-number">15.3</span> Entradas, muestras y granularidad</a></li>
-  <li><a href="#dependencias-y-orden-de-creación-de-vistas" id="toc-dependencias-y-orden-de-creación-de-vistas" class="nav-link" data-scroll-target="#dependencias-y-orden-de-creación-de-vistas"><span class="header-section-number">15.4</span> Dependencias y orden de creación de vistas</a>
+  <li><a href="#propósito-y-alcance" id="toc-propósito-y-alcance" class="nav-link active" data-scroll-target="#propósito-y-alcance"><span class="header-section-number">16.1</span> Propósito y alcance</a></li>
+  <li><a href="#arquitectura-de-datos" id="toc-arquitectura-de-datos" class="nav-link" data-scroll-target="#arquitectura-de-datos"><span class="header-section-number">16.2</span> Arquitectura de datos</a></li>
+  <li><a href="#entradas-muestras-y-granularidad" id="toc-entradas-muestras-y-granularidad" class="nav-link" data-scroll-target="#entradas-muestras-y-granularidad"><span class="header-section-number">16.3</span> Entradas, muestras y granularidad</a></li>
+  <li><a href="#dependencias-y-orden-de-creación-de-vistas" id="toc-dependencias-y-orden-de-creación-de-vistas" class="nav-link" data-scroll-target="#dependencias-y-orden-de-creación-de-vistas"><span class="header-section-number">16.4</span> Dependencias y orden de creación de vistas</a>
   <ul class="collapse">
-  <li><a href="#staging-y-diagnóstico" id="toc-staging-y-diagnóstico" class="nav-link" data-scroll-target="#staging-y-diagnóstico"><span class="header-section-number">15.4.1</span> 1. Staging y diagnóstico</a></li>
-  <li><a href="#normalización-13-vistas" id="toc-normalización-13-vistas" class="nav-link" data-scroll-target="#normalización-13-vistas"><span class="header-section-number">15.4.2</span> 2. Normalización: 13 vistas</a></li>
-  <li><a href="#consolidación-de-las-fuentes" id="toc-consolidación-de-las-fuentes" class="nav-link" data-scroll-target="#consolidación-de-las-fuentes"><span class="header-section-number">15.4.3</span> 3. Consolidación de las fuentes</a></li>
+  <li><a href="#staging-y-diagnóstico" id="toc-staging-y-diagnóstico" class="nav-link" data-scroll-target="#staging-y-diagnóstico"><span class="header-section-number">16.4.1</span> 1. Staging y diagnóstico</a></li>
+  <li><a href="#normalización-13-vistas" id="toc-normalización-13-vistas" class="nav-link" data-scroll-target="#normalización-13-vistas"><span class="header-section-number">16.4.2</span> 2. Normalización: 13 vistas</a></li>
+  <li><a href="#consolidación-de-las-fuentes" id="toc-consolidación-de-las-fuentes" class="nav-link" data-scroll-target="#consolidación-de-las-fuentes"><span class="header-section-number">16.4.3</span> 3. Consolidación de las fuentes</a></li>
   </ul></li>
-  <li><a href="#verificación-y-reconciliación" id="toc-verificación-y-reconciliación" class="nav-link" data-scroll-target="#verificación-y-reconciliación"><span class="header-section-number">15.5</span> Verificación y reconciliación</a>
+  <li><a href="#verificación-y-reconciliación" id="toc-verificación-y-reconciliación" class="nav-link" data-scroll-target="#verificación-y-reconciliación"><span class="header-section-number">16.5</span> Verificación y reconciliación</a>
   <ul class="collapse">
-  <li><a href="#resultados-globales-relevantes" id="toc-resultados-globales-relevantes" class="nav-link" data-scroll-target="#resultados-globales-relevantes"><span class="header-section-number">15.5.1</span> Resultados globales relevantes</a></li>
+  <li><a href="#resultados-globales-relevantes" id="toc-resultados-globales-relevantes" class="nav-link" data-scroll-target="#resultados-globales-relevantes"><span class="header-section-number">16.5.1</span> Resultados globales relevantes</a></li>
   </ul></li>
-  <li><a href="#organización-del-código-y-cómo-consultar-las-evidencias" id="toc-organización-del-código-y-cómo-consultar-las-evidencias" class="nav-link" data-scroll-target="#organización-del-código-y-cómo-consultar-las-evidencias"><span class="header-section-number">15.6</span> Organización del código y cómo consultar las evidencias</a></li>
-  <li><a href="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre" id="toc-reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="nav-link" data-scroll-target="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">15.7</span> Reproducibilidad: estado actual y requisitos para el cierre</a></li>
-  <li><a href="#responsabilidades-y-transferencia-al-equipo" id="toc-responsabilidades-y-transferencia-al-equipo" class="nav-link" data-scroll-target="#responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">15.8</span> Responsabilidades y transferencia al equipo</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">15.9</span> Conclusión</a></li>
+  <li><a href="#organización-del-código-y-cómo-consultar-las-evidencias" id="toc-organización-del-código-y-cómo-consultar-las-evidencias" class="nav-link" data-scroll-target="#organización-del-código-y-cómo-consultar-las-evidencias"><span class="header-section-number">16.6</span> Organización del código y cómo consultar las evidencias</a></li>
+  <li><a href="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre" id="toc-reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="nav-link" data-scroll-target="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">16.7</span> Reproducibilidad: estado actual y requisitos para el cierre</a></li>
+  <li><a href="#responsabilidades-y-transferencia-al-equipo" id="toc-responsabilidades-y-transferencia-al-equipo" class="nav-link" data-scroll-target="#responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">16.8</span> Responsabilidades y transferencia al equipo</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">16.9</span> Conclusión</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/preparacion.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></h1>
-<p class="subtitle lead">Entrega E2 · Flujo técnico, dependencias, validaciones y reproducibilidad</p>
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar </p>
+          </div>
+  </div>
     
   
     
@@ -299,8 +317,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="propósito-y-alcance" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="propósito-y-alcance"><span class="header-section-number">15.1</span> Propósito y alcance</h2>
+<section id="propósito-y-alcance" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="propósito-y-alcance"><span class="header-section-number">16.1</span> Propósito y alcance</h2>
 <p>Esta página explica <strong>cómo se prepararon y relacionaron</strong> las fuentes de Egresos hospitalarios (DGIS), Defunciones generales (INEGI), Afecciones (DGIS) y proyecciones poblacionales (CONAPO), durante <strong>2012–2019</strong>, en el proyecto de BigQuery <code>proyectomineria-511105</code>. Documenta las dependencias entre los insumos, las vistas y las consultas de validación, con énfasis en las tareas de <strong>integración y calidad de datos de la Persona 1</strong>.</p>
 <p>El proceso descrito produjo vistas utilizables en el dataset <code>preparado</code>. <strong>No implica que el pipeline completo de la entrega E2 —hasta la carga del DW y el DataMart— esté automatizado ni verificado desde un clon limpio.</strong> Esa prueba de reproducibilidad y la carga de las capas analíticas requieren trabajo coordinado con el resto del equipo.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Alcance de esta página">
@@ -317,8 +335,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="arquitectura-de-datos" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="arquitectura-de-datos"><span class="header-section-number">15.2</span> Arquitectura de datos</h2>
+<section id="arquitectura-de-datos" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="arquitectura-de-datos"><span class="header-section-number">16.2</span> Arquitectura de datos</h2>
 <p>Se mantuvieron separados <strong>los datos de entrada</strong> y <strong>las transformaciones</strong>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -407,8 +425,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>La salida de esta etapa <strong>no es una única tabla combinada</strong>. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.</p>
 </section>
-<section id="entradas-muestras-y-granularidad" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="entradas-muestras-y-granularidad"><span class="header-section-number">15.3</span> Entradas, muestras y granularidad</h2>
+<section id="entradas-muestras-y-granularidad" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="entradas-muestras-y-granularidad"><span class="header-section-number">16.3</span> Entradas, muestras y granularidad</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -466,16 +484,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="dependencias-y-orden-de-creación-de-vistas" class="level2" data-number="15.4">
-<h2 data-number="15.4" class="anchored" data-anchor-id="dependencias-y-orden-de-creación-de-vistas"><span class="header-section-number">15.4</span> Dependencias y orden de creación de vistas</h2>
+<section id="dependencias-y-orden-de-creación-de-vistas" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="dependencias-y-orden-de-creación-de-vistas"><span class="header-section-number">16.4</span> Dependencias y orden de creación de vistas</h2>
 <p>La secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.</p>
-<section id="staging-y-diagnóstico" class="level3" data-number="15.4.1">
-<h3 data-number="15.4.1" class="anchored" data-anchor-id="staging-y-diagnóstico"><span class="header-section-number">15.4.1</span> 1. Staging y diagnóstico</h3>
+<section id="staging-y-diagnóstico" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="staging-y-diagnóstico"><span class="header-section-number">16.4.1</span> 1. Staging y diagnóstico</h3>
 <p>El notebook <code>notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb</code> describe la verificación de archivos, la preparación de muestras y los insumos para cargar a <code>staging</code>. El notebook <code>notebooks/01_diagnostico_calidad.ipynb</code> recoge el inventario, las comprobaciones iniciales y los problemas que motivaron la normalización.</p>
 <p>Antes de recrear las vistas se debe disponer de las tablas de <strong>las ocho ediciones</strong> de Egresos, Afecciones y Defunciones, además de <code>staging.CONAPO_quinquenal</code>. Las vistas originales no sustituyen el proceso de carga de esas tablas.</p>
 </section>
-<section id="normalización-13-vistas" class="level3" data-number="15.4.2">
-<h3 data-number="15.4.2" class="anchored" data-anchor-id="normalización-13-vistas"><span class="header-section-number">15.4.2</span> 2. Normalización: 13 vistas</h3>
+<section id="normalización-13-vistas" class="level3" data-number="16.4.2">
+<h3 data-number="16.4.2" class="anchored" data-anchor-id="normalización-13-vistas"><span class="header-section-number">16.4.2</span> 2. Normalización: 13 vistas</h3>
 <p>El código SQL de definición se conserva en <code>notebooks/02_normalizacion.ipynb</code>. En una reconstrucción desde cero debe aplicarse en el siguiente <strong>orden de dependencias</strong>, no necesariamente en el orden narrativo de las secciones del notebook.</p>
 <table class="caption-top table">
 <colgroup>
@@ -573,8 +591,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="consolidación-de-las-fuentes" class="level3" data-number="15.4.3">
-<h3 data-number="15.4.3" class="anchored" data-anchor-id="consolidación-de-las-fuentes"><span class="header-section-number">15.4.3</span> 3. Consolidación de las fuentes</h3>
+<section id="consolidación-de-las-fuentes" class="level3" data-number="16.4.3">
+<h3 data-number="16.4.3" class="anchored" data-anchor-id="consolidación-de-las-fuentes"><span class="header-section-number">16.4.3</span> 3. Consolidación de las fuentes</h3>
 <p>Una vez disponibles las normalizaciones, se ejecutan los archivos de <code>sql/integracion/</code>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -611,8 +629,8 @@ ul.task-list li input[type="checkbox"] {
 <p>La estructura <code>afecciones_normalizadas</code> <strong>no se concatena</strong> a <code>egresos_integrados</code>: una hospitalización puede tener varias afecciones. La relación se mantiene por <code>(anio_edicion, id_egreso)</code> para no multiplicar el conteo de hospitalizaciones.</p>
 </section>
 </section>
-<section id="verificación-y-reconciliación" class="level2" data-number="15.5">
-<h2 data-number="15.5" class="anchored" data-anchor-id="verificación-y-reconciliación"><span class="header-section-number">15.5</span> Verificación y reconciliación</h2>
+<section id="verificación-y-reconciliación" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="verificación-y-reconciliación"><span class="header-section-number">16.5</span> Verificación y reconciliación</h2>
 <p>Los scripts se ubican en <code>sql/validacion/</code> y se ejecutan <strong>después</strong> de crear las tres vistas integradas. La siguiente tabla describe su función y la evidencia observada, sin confundir ejecución exitosa con cumplimiento automático de todos los criterios.</p>
 <table class="caption-top table">
 <colgroup>
@@ -655,8 +673,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<section id="resultados-globales-relevantes" class="level3" data-number="15.5.1">
-<h3 data-number="15.5.1" class="anchored" data-anchor-id="resultados-globales-relevantes"><span class="header-section-number">15.5.1</span> Resultados globales relevantes</h3>
+<section id="resultados-globales-relevantes" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="resultados-globales-relevantes"><span class="header-section-number">16.5.1</span> Resultados globales relevantes</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -720,8 +738,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 </section>
-<section id="organización-del-código-y-cómo-consultar-las-evidencias" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="organización-del-código-y-cómo-consultar-las-evidencias"><span class="header-section-number">15.6</span> Organización del código y cómo consultar las evidencias</h2>
+<section id="organización-del-código-y-cómo-consultar-las-evidencias" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="organización-del-código-y-cómo-consultar-las-evidencias"><span class="header-section-number">16.6</span> Organización del código y cómo consultar las evidencias</h2>
 <p>Los archivos utilizados en esta fase se encuentran en <code>entregas/E2_EDA/</code>, con la siguiente organización:</p>
 <pre class="text"><code>E2_EDA/
 ├── preparacion.qmd
@@ -743,8 +761,8 @@ ul.task-list li input[type="checkbox"] {
         └── reconciliacion_global.sql</code></pre>
 <p>El notebook <strong><code>02_normalizacion.ipynb</code> contiene las definiciones originales de las 13 vistas normalizadas</strong>; los tres archivos de <code>integracion/</code> contienen la creación de vistas finales. Los scripts de <code>validacion/</code> verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con <code>CREATE OR REPLACE VIEW</code>, por lo que <strong>repetir esas instrucciones reemplaza la definición de la vista</strong>, no vuelve a cargar una tabla física.</p>
 </section>
-<section id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">15.7</span> Reproducibilidad: estado actual y requisitos para el cierre</h2>
+<section id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">16.7</span> Reproducibilidad: estado actual y requisitos para el cierre</h2>
 <p><strong>Lo que ya se demostró:</strong> las vistas de normalización e integración existen en BigQuery; se preservaron los conteos previstos, se verificaron las reglas y las reconciliaciones produjeron resultados analizados.</p>
 <p><strong>Lo que todavía no se demostró:</strong> que una persona ajena al desarrollo pueda clonar el repositorio y generar automáticamente, con un único comando, todas las capas desde los archivos fuente hasta el DW y el DataMart. La guía de E2 exige específicamente esa prueba.</p>
 <p>Antes de declarar el pipeline completo como reproducible, el equipo deberá:</p>
@@ -759,8 +777,8 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p>Estas acciones son <strong>pendientes de la entrega global</strong>, no evidencia de un fallo de las vistas que ya validamos.</p>
 </section>
-<section id="responsabilidades-y-transferencia-al-equipo" class="level2" data-number="15.8">
-<h2 data-number="15.8" class="anchored" data-anchor-id="responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">15.8</span> Responsabilidades y transferencia al equipo</h2>
+<section id="responsabilidades-y-transferencia-al-equipo" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">16.8</span> Responsabilidades y transferencia al equipo</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -807,8 +825,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Categorías no conciliables:</strong> conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.</li>
 </ul>
 </section>
-<section id="conclusión" class="level2" data-number="15.9">
-<h2 data-number="15.9" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">15.9</span> Conclusión</h2>
+<section id="conclusión" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">16.9</span> Conclusión</h2>
 <p>La fase de integración ofrece <strong>fuentes preparadas y contrastadas</strong>, con reglas homogéneas y evidencia de conservación y compatibilidad entre claves. La documentación permite identificar de dónde procede cada vista, cómo se creó y qué consultas se utilizaron para verificarla. El siguiente paso del equipo es utilizar estos insumos en el análisis y la carga del DW, además de realizar la <strong>prueba integral de reproducibilidad</strong> exigida por la entrega E2.</p>
 
 
@@ -1218,12 +1236,12 @@ ul.task-list li input[type="checkbox"] {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../entregas/E2_EDA/preparacion.html" class="pagination-link" aria-label="Preparación de datos">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../entregas/E2_EDA/uso_ia.html" class="pagination-link" aria-label="Uso de herramientas de inteligencia artificial">
-        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../entregas/E2_EDA/trazabilidad.html" class="pagination-link" aria-label="Trazabilidad de E0 a los resultados del EDA">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

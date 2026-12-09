@@ -1,0 +1,36 @@
+---
+title: "Trazabilidad de E0 a los resultados del EDA"
+author: "Gúzman Ramírez Diego Arturo,
+Murillo Espinosa Gustavo Adrián,
+Vega Alonso Diego Hazael,
+Palacios Gónzalez Oscar"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+execute:
+  enabled: false
+---
+
+La matriz retoma las [preguntas de E0](../E0_comprension_negocio/preguntas.qmd) y la [precisión de alcance de E1](../E1_arquitectura_dw/pivote.qmd). El estado se refiere a la pregunta original y a la evidencia disponible en el [EDA](eda.qmd). Las decisiones de preparación ya realizadas se documentan en [Preparación de datos](preparacion.qmd).
+
+| Pregunta original | Variables y métricas | Evidencia obtenida | Decisión de preparación y seguimiento | Estado |
+|---|---|---|---|---|
+| **P1. ¿Cuáles son las enfermedades o padecimientos a nivel municipal?** | Municipio, año, fuente, categoría CIE-10 y conteo. Estancia del egreso para describir uso hosptalario. | H1, H2 y H4. En 15121 aparecen I21 en 266 de 2 004 defunciones y O80 en 188 de 1 004 egresos. La moda nacional de egresos representa 18.53 %. | La preparación distingue causa básica, afección principal y afecciones adicionales. Mantener el denominador propio de cada fuente y revisar los extremos de estancia con fechas. | **Parcial.** Se identifican causas y diagnósticos registrados en las muestras. La cobertura hospitalaria y la falta de una llave de paciente limitan la estimación de prevalencia. |
+| **P2. ¿Qué nos dicen los indicadores acerca de la población del municipio?** | Municipio, año, sexo y grupos quinquenales de CONAPO, población estimada, proporción de 65 años o más y conteos por fuente. | H1 y H3. Se compararon 2 475 municipios por año. Los conteos de egreso y defunción se concentran territorialmente y aumentan en promedio con el tamaño poblacional. | Agregar la población una vez por municipio-año antes del cruce. La preparación conserva cuatro eventos con denominador cero y documenta su tratamiento al calcular tasas. | **Parcial.** Se describe la estructura demográfica. Falta una fuente de nacimientos para natalidad y una expansión muestral justificada para tasas de eventos poblacionales. |
+| **P3. ¿Qué relación existe entre los indicadores y las enfermedades?** | Proporción municipal de habitantes de 65 años o más, cuartil anual, categoría principal y participación dentro de la fuente. | H3. La cuota de I21 pasa de 11.02 % a 15.89 % entre los grupos extremos. La cuota de O80 pasa de 20.14 % a 15.02 %. | Mantener denominadores por fuente y las categorías originales. Repetir el contraste tras conciliar claves y revisar el efecto de los registros recuperados. | **Parcial.** Hay una asociación en los eventos observados. La interpretación individual o causal queda fuera de la evidencia disponible. |
+
+## Verificación en sentido inverso
+
+| Campo o derivación que se conserva en el EDA | Uso y pregunta |
+|---|---|
+| Tipo de evento o fuente, causa de tres caracteres, conteo | Definen las frecuencias, denominadores y categorías en P1 y P3. |
+| Clave municipal y año de evento | Identifican el territorio y periodo comparables en P1–P3. La edición delimita la muestra de origen. |
+| Sexo y grupo de edad | Conservan el perfil de E1 y permiten concliar estratos demográficos en P1–P3. |
+| Días de estancia originales | Describen la utilización hospitalaria y permiten vigilar extremos en P1. |
+| Población municipal y población de 65 años o más | Proporcionan el tamaño y la composición municipal para P2 y P3. El cuartil deriva de su cociente. |
+
+La matriz registra qué decisiones cuentan ya con evidencia y cuáles requieren la comparación final de la Parte B. Al incorporar esa comparación y los resultados del DataMart se podrá actualizar cada estado con los conteos definitivos y la evidencia de ejecución.

@@ -1,6 +1,5 @@
 ---
 title: "Uso de herramientas de inteligencia artificial"
-subtitle: "Entrega E2 · Registro de apoyo, supervisión y verificación"
 lang: es
 format:
   html:
@@ -13,7 +12,7 @@ execute:
 
 ## Alcance y responsabilidad del trabajo
 
-Esta página documenta el uso de inteligencia artificial durante las actividades de **integración, normalización y control de calidad de datos**, correspondientes a la participación del equipo en la entrega E2. No pretende describir el trabajo ni el uso de herramientas de los demás integrantes del equipo.
+Esta primera sección documenta el uso de inteligencia artificial durante las actividades de **integración, normalización y control de calidad de datos**, correspondientes a la participación del equipo en la entrega E2. 
 
 La **organización de las actividades, la coordinación de los archivos, la ejecución de las consultas en BigQuery, el análisis de las salidas y la aceptación de las decisiones de tratamiento** estuvieron a cargo del integrante responsable. Las decisiones sobre conservación de registros, claves de relación, tratamiento de excepciones y alcance de las conclusiones se revisaron con los datos del proyecto.
 
