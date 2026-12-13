@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar">
+
+<title>14&nbsp; Análisis exploratorio de los eventos de salud municipales – Proyecto de Almacenes y Minería de Datos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../entregas/E2_EDA/preparacion.html" rel="next">
+<link href="../../entregas/E1_arquitectura_dw/pivote.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e691986c73e77fdb47157f5b6f624231.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Proyecto de Almacenes y Minería de Datos</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduccion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">E0 - Comprensión de negocio</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/bitacora.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Bitacora De Reunion Con Stakeholder</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/canvas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Business Understanding Canvas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/criterio_exito.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Criterio de Éxito</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/preguntas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preguntas priorizadas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/riesgos_supuestos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riesgos y Supuestos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E0_comprension_negocio/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Uso de IA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">E1 - Arquitectura del DW</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/fuentes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Fuentes de datos e integración</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/arquitectura.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Arquitectura de tres capas en BigQuery</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/estrella.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Grano, Diagrama Mermaid y DDL</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Trazabilidad y justificación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Registro de las consultas a IA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E1_arquitectura_dw/pivote.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Precisión del alcance según las fuentes disponibles</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">E2 - EDA y Preparación de Datos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/eda.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/preparacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación, carga del DW y DataMart</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/trazabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Trazabilidad de E0 a los resultados del EDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../entregas/E2_EDA/uso_ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Uso de herramientas de inteligencia artificial</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#datos-de-partida-y-unidad-de-análisis" id="toc-datos-de-partida-y-unidad-de-análisis" class="nav-link active" data-scroll-target="#datos-de-partida-y-unidad-de-análisis"><span class="header-section-number">14.1</span> Datos de partida y unidad de análisis</a></li>
+  <li><a href="#localización-y-variabilidad" id="toc-localización-y-variabilidad" class="nav-link" data-scroll-target="#localización-y-variabilidad"><span class="header-section-number">14.2</span> Localización y variabilidad</a></li>
+  <li><a href="#concentración-territorial" id="toc-concentración-territorial" class="nav-link" data-scroll-target="#concentración-territorial"><span class="header-section-number">14.3</span> Concentración territorial</a></li>
+  <li><a href="#heterogeneidad-de-causas-y-diagnósticos" id="toc-heterogeneidad-de-causas-y-diagnósticos" class="nav-link" data-scroll-target="#heterogeneidad-de-causas-y-diagnósticos"><span class="header-section-number">14.4</span> Heterogeneidad de causas y diagnósticos</a></li>
+  <li><a href="#estructura-demográfica-y-composición-de-los-eventos" id="toc-estructura-demográfica-y-composición-de-los-eventos" class="nav-link" data-scroll-target="#estructura-demográfica-y-composición-de-los-eventos"><span class="header-section-number">14.5</span> Estructura demográfica y composición de los eventos</a></li>
+  <li><a href="#hallazgos-y-consecuencias-para-la-preparación" id="toc-hallazgos-y-consecuencias-para-la-preparación" class="nav-link" data-scroll-target="#hallazgos-y-consecuencias-para-la-preparación"><span class="header-section-number">14.6</span> Hallazgos y consecuencias para la preparación</a></li>
+  <li><a href="#reproducción" id="toc-reproducción" class="nav-link" data-scroll-target="#reproducción"><span class="header-section-number">14.7</span> Reproducción</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Análisis exploratorio de los eventos de salud municipales</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En las ocho ediciones de 2012 a 2019, la mitad de los municipios-año acumula <strong>a lo sumo ocho egresos</strong> de la muestra, mientras que el promedio se acerca a 28. El tamaño del municipio influye en cómo se deben leer esos conteos. Al comparar la composción de los eventos, también aparece una asociación con la estructura de edad municipal. Este capítulo cuantifica ambos resultados y deja una referencia para evaluar el efecto de la preparación.</p>
+<section id="datos-de-partida-y-unidad-de-análisis" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="datos-de-partida-y-unidad-de-análisis"><span class="header-section-number">14.1</span> Datos de partida y unidad de análisis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fuente en staging</th>
+<th>Unidad original</th>
+<th>Uso en el EDA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DGIS, ocho tablas de egresos</td>
+<td>Una hospitalización, 560 000 registros</td>
+<td>Fecha de egreso, residencia, sexo, unidad y valor de edad, afección principal y días de estancia</td>
+</tr>
+<tr class="even">
+<td>INEGI, ocho muestras de defunciones</td>
+<td>Una defunción registrada, 560 000 registros</td>
+<td>Año de ocurrencia, residencia, sexo, edad codificada y causa básica</td>
+</tr>
+<tr class="odd">
+<td>CONAPO, población quinquenal</td>
+<td>Un municipio, año y sexo, con edades en columnas</td>
+<td>Marco de 2 475 claves por año, habitantes y proporción de la población de 65 años o más</td>
+</tr>
+</tbody>
+</table>
+<p>Se parte de las muestras de <em>staging</em> anteriores a la limpieza de E2. La lectura convierte los formatos de año y edad y toma los tres primeros caracteres de la causa según E1. Para cada evento se forma la clave municipal a partir de entidad y municipio declarados. Se mantienen los códigos especiales y edades ilegibles en el agregado inicial. Las afecciones adicionales tienen una relación de uno a muchos con cada egreso. El diagnóstico principal procede directamente de la fila de hospitalización.</p>
+<p>El conjunto inicial contiene <strong>893 349 filas y siete variables</strong>. Cada fila cuenta los eventos de una combinación de fuente o tipo de evento, año de ocurrencia o egreso, municipio de residencia, sexo, grupo quinquenal (85 años o más en el último grupo) y categoría CIE-10. Se obtuvieron <strong>472 978 combinaciones de defunción y 420 371 de egreso</strong>. La suma de sus conteos recupera los <strong>1 120 000 eventos de origen</strong>. Las dos fuentes se mantienen identificadas en toda comparación.</p>
+<p>Hay tres denominadores de lectura. Para la composición nacional se utilizan las ocho <strong>ediciones</strong> completas, incluso si el año de ocurrencia difiere del de edición. Para el análisis territorial se agregan primero los eventos y luego se vinculan con CONAPO por <strong>municipio y año de evento</strong> dentro de 2012–2019. Se obtienen 19 800 municipios-año por fuente y entran <strong>551 815 defunciones y 553 785 egresos</strong>. La diferencia frente a las muestras completas es de 8 185 y 6 215 eventos, respectivamente. Incluye problemas de correspondencia temporal o territorial de la línea base. Para la estancia, el denominador vuelve a ser cada egreso individual.</p>
+</section>
+<section id="localización-y-variabilidad" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="localización-y-variabilidad"><span class="header-section-number">14.2</span> Localización y variabilidad</h2>
+<div id="tbl-descriptivos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-descriptivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;14.1: Distribución de los conteos territoriales y de la estancia registrada. Las varianzas y desviaciones describen el conjunto observado con divisor N. MAD es la mediana de las desviaciones absolutas respecto de la mediana.
+</figcaption>
+<div aria-describedby="tbl-descriptivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Medida</th>
+<th style="text-align: right;">Egresos por municipio-año</th>
+<th style="text-align: right;">Defunciones por municipio-año</th>
+<th style="text-align: right;">Estancia por egreso (días)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Media / mediana / moda</td>
+<td style="text-align: right;">27.97 / 8 / 2</td>
+<td style="text-align: right;">27.87 / 9 / 2</td>
+<td style="text-align: right;">3.54 / 2 / 1</td>
+</tr>
+<tr class="even">
+<td>Media recortada, 10 % por extremo</td>
+<td style="text-align: right;">12.41</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">2.07</td>
+</tr>
+<tr class="odd">
+<td>Primer y tercer cuartil</td>
+<td style="text-align: right;">3 y 20</td>
+<td style="text-align: right;">4 y 21</td>
+<td style="text-align: right;">1 y 3</td>
+</tr>
+<tr class="even">
+<td>Percentiles 90 y 99</td>
+<td style="text-align: right;">58 y 387.03</td>
+<td style="text-align: right;">48 y 411.01</td>
+<td style="text-align: right;">7 y 30</td>
+</tr>
+<tr class="odd">
+<td>Mínimo y máximo</td>
+<td style="text-align: right;">0 y 1 297</td>
+<td style="text-align: right;">0 y 1 228</td>
+<td style="text-align: right;">0 y 16 347</td>
+</tr>
+<tr class="even">
+<td>Rango</td>
+<td style="text-align: right;">1 297</td>
+<td style="text-align: right;">1 228</td>
+<td style="text-align: right;">16 347</td>
+</tr>
+<tr class="odd">
+<td>Varianza / desviación estándar</td>
+<td style="text-align: right;">6 002.00 / 77.47</td>
+<td style="text-align: right;">6 266.31 / 79.16</td>
+<td style="text-align: right;">1 920.81 / 43.83</td>
+</tr>
+<tr class="even">
+<td>Rango intercuartílico / MAD</td>
+<td style="text-align: right;">17 / 6</td>
+<td style="text-align: right;">17 / 6</td>
+<td style="text-align: right;">2 / 1</td>
+</tr>
+<tr class="odd">
+<td>Coeficiente de variación</td>
+<td style="text-align: right;">2.77</td>
+<td style="text-align: right;">2.84</td>
+<td style="text-align: right;">12.37</td>
+</tr>
+<tr class="even">
+<td>Asimetría / exceso de curtosis</td>
+<td style="text-align: right;">7.49 / 72.96</td>
+<td style="text-align: right;">7.61 / 73.00</td>
+<td style="text-align: right;">255.34 / 74 232.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Las dos fuentes tienen medias municipales cercanas. Sin embargo, la mitad central de los egresos abarca de 3 a 20 eventos y la de las defunciones de 4 a 21. Una media de 28 sobrestima el conteo de un municipio-año típico en ambas muestras. La diferencia entre media, media recortada y mediana, junto con la asimetría positiva, muestra el efecto de las unidades con conteos altos.</p>
+<div id="fig-estancia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-estancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/eda_estancia.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;14.1: Distribución de los días registrados en las 560 000 hospitalizaciones. Las barras expresan el porcentaje de egresos de cada intervalo.
+</figcaption>
+</figure>
+</div>
+<p>La <a href="#fig-estancia" class="quarto-xref">Figura&nbsp;<span>14.1</span></a> muestra que <strong>338 643 egresos (60.47 %) duraron uno o dos días</strong> según el campo original. Hay 47 285 valores cero y 57 superiores a 365 días. El máximo de 16 347 días merece cotejo con las fechas de ingreso y egreso. El IQR es de dos días y la desviación estándar de 43.83. Reportar ambas medidas permite ver cuánto pesa esa cola sin decidir por adelantado qué registros son erróneos.</p>
+</section>
+<section id="concentración-territorial" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="concentración-territorial"><span class="header-section-number">14.3</span> Concentración territorial</h2>
+<p>Las variables son el número de egresos y el número de defunciones observados por municipio-año. Cada unidad tiene el mismo peso en la distribución. Se asigna cero cuando el municipio figura en CONAPO y la muestra carece de eventos vinculados para ese año. Hay <strong>197 ceros en egresos y 170 en defunciones</strong>. Esos ceros describen la observación muestral. Para cada fuente se ordenaron los conteos de menor a mayor y se calculó el Gini a partir del área bajo la curva de Lorenz.</p>
+<div id="fig-lorenz" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lorenz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/eda_lorenz.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lorenz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;14.2: Curvas de Lorenz para los conteos de egresos y defunciones. La diagonal representa un reparto uniforme entre municipios-año.
+</figcaption>
+</figure>
+</div>
+<p>En la <a href="#fig-lorenz" class="quarto-xref">Figura&nbsp;<span>14.2</span></a>, el <strong>10 % de municipios-año con más eventos reúne el 64.19 % de los egresos y el 63.59 % de las defunciones</strong>. El Gini es <strong>0.7452</strong> y <strong>0.7243</strong>, respectivamente. La comparación anual conserva el orden en los ocho años. Entre 2012 y 2019 el Gini de egresos pasa de 0.7518 a 0.7333 y el de defunciones de 0.7229 a 0.7287. La población y el número observado de eventos presentan correlación positiva en cada año (Pearson entre 0.8959 y 0.9339 para egresos, entre 0.9730 y 0.9782 para defunciones). El Gini cuantifica concentración de conteos; interpretar riesgo municipal requeriría numeradores poblacionales comparables y denominadores válidos.</p>
+</section>
+<section id="heterogeneidad-de-causas-y-diagnósticos" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="heterogeneidad-de-causas-y-diagnósticos"><span class="header-section-number">14.4</span> Heterogeneidad de causas y diagnósticos</h2>
+<p>Se calculó la entropía de Shanon con logaritmo de base 2 y se dividió entre el logaritmo del número de categorías observadas en cada fuente. Las frecuencias se ponderaron por el número de eventos de cada combinación. Se conservan todas las categorías observadas en el cálculo, incluidas las de baja frecuencia. La elección de tres caracteres fija el nivel de detalle de la comparación.</p>
+<div id="tbl-causas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-causas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;14.2: Heterogeneidad de las categorías CIE-10 en las ediciones completas.
+</figcaption>
+<div aria-describedby="tbl-causas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable categórica</th>
+<th style="text-align: right;">Eventos</th>
+<th style="text-align: right;">Categorías observadas</th>
+<th style="text-align: right;">Entropía en bits</th>
+<th style="text-align: right;">Entropía normalizada</th>
+<th>Moda y participación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Causa básica de defunción</td>
+<td style="text-align: right;">560 000</td>
+<td style="text-align: right;">1 183</td>
+<td style="text-align: right;">6.6870</td>
+<td style="text-align: right;">0.6551</td>
+<td>I21, 69 920 (12.49 %)</td>
+</tr>
+<tr class="even">
+<td>Afección principal del egreso</td>
+<td style="text-align: right;">560 000</td>
+<td style="text-align: right;">1 538</td>
+<td style="text-align: right;">7.1763</td>
+<td style="text-align: right;">0.6779</td>
+<td>O80, 103 765 (18.53 %)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>En la <a href="#tbl-causas" class="quarto-xref">Tabla&nbsp;<span>14.2</span></a>, los egresos tienen a la vez <strong>una categoría dominante de mayor peso y una entropía normalizada mayor</strong>. La primera cifra describe solo la moda y la segunda recoge el reparto de todos los eventos. El resultado justifica conservar la distribución completa para P1. El orden global tampoco se cumple cada año de evento: en 2012 la entropía normalizada fue 0.7010 para defunciones y 0.6868 para egresos. El número de categorías observado y el conjunto de años incluidos influyen en la comparación.</p>
+<p><strong>Ejemplo municipal para P1.</strong> En la clave 15121 (Cuautitlán Izcalli), hay 2 004 defunciones y 1 004 egresos vinculados al periodo. Entre las defunciones predominan I21 (266), E11 (242) y E14 (99). Entre los egresos predominan O80 (188), N18 (153) y O82 (27). Por ejemplo, N18 representa <strong>15.24 %</strong> de los egresos de ese municipio en la muestra y <strong>3.64 %</strong> de los egresos de las ocho ediciones. Estos porcentajes describen la composición de la atención observada. El conjunto de egresos corresponde a la serie de la Secretaría de Salud.</p>
+</section>
+<section id="estructura-demográfica-y-composición-de-los-eventos" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="estructura-demográfica-y-composición-de-los-eventos"><span class="header-section-number">14.5</span> Estructura demográfica y composición de los eventos</h2>
+<p>Para P2 y P3 se calculó, en cada municipio y año, la proporción de habitantes de 65 años o más. El numerador suma los cinco grupos de CONAPO desde 65–69 hasta 85 o más y el denominador suma la población de ambos sexos. Se ordenaron los municipios dentro de cada año y se dividieron en cuatro grupos de tamaño semejante, con la clave municipal como desempate. Dentro de cada cuartil se dividieron los eventos de la categoría principal entre los eventos de la misma fuente. El porcentaje resultante da más peso a los municipios que aportan más eventos.</p>
+<div id="fig-estructura" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-estructura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/eda_estructura.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estructura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;14.3: Proporción de defunciones clasificadas como I21 y de egresos clasificados como O80 según la estructura de edad municipal.
+</figcaption>
+</figure>
+</div>
+<p>En la <a href="#fig-estructura" class="quarto-xref">Figura&nbsp;<span>14.3</span></a>, la participación de I21 en las defunciones pasa de <strong>11.02 %</strong> en el primer cuartil (23 439 de 212 707) a <strong>15.89 %</strong> en el cuarto (6 696 de 42 128). O80 pasa de <strong>20.14 %</strong> a <strong>15.02 %</strong> de los egresos. Los cuartiles intermedios siguen las mismas direcciones. La asociación describe grupos de municipios, con las categorías elegidas por su frecuencia en la muestra. El diseño carece de seguimiento individual y el número de eventos por edición fue fijado por muestreo. Estas condiciones limitan las inferencias causales y la estimación directa de tasas poblacionales.</p>
+</section>
+<section id="hallazgos-y-consecuencias-para-la-preparación" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="hallazgos-y-consecuencias-para-la-preparación"><span class="header-section-number">14.6</span> Hallazgos y consecuencias para la preparación</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hallazgo</th>
+<th>Tipo y evidencia</th>
+<th>Pregunta de E0 y consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>H1.</strong> El decil superior concentra más del 63 % de los eventos vinculados en ambas fuentes.</td>
+<td>Esperado. <a href="#fig-lorenz" class="quarto-xref">Figura&nbsp;<span>14.2</span></a>.</td>
+<td><strong>P1 y P2.</strong> Conservar municipio, año y tipo de evento. Mantener los ceros del marco territorial al comparar la concentración después de limpiar.</td>
+</tr>
+<tr class="even">
+<td><strong>H2.</strong> La moda de egresos pesa más que la de defunciones, aunque los egresos presentan mayor entropía normalizada.</td>
+<td>Inesperado respecto de la expectativa exploratoria de menor diversdad en la fuente con la moda más dominante. <a href="#tbl-causas" class="quarto-xref">Tabla&nbsp;<span>14.2</span></a>.</td>
+<td><strong>P1.</strong> Conservar el detalle CIE-10 de tres caracteres. Si se agrupan categorías raras, recalcular la entropía y documentar cuánto cambia.</td>
+</tr>
+<tr class="odd">
+<td><strong>H3.</strong> La proporción de I21 aumenta y la de O80 disminuye conforme crece la proporción municipal de adultos mayores.</td>
+<td>Asociación exploratoria esperada para I21. <a href="#fig-estructura" class="quarto-xref">Figura&nbsp;<span>14.3</span></a>.</td>
+<td><strong>P2 y P3.</strong> Conservar la estructura demográfica, el año y el denominador propio de cada fuente. Repetir el contraste con las claves conciliadas.</td>
+</tr>
+<tr class="even">
+<td><strong>H4.</strong> El percentil 99 de estancia es de 30 días y el máximo registrado llega a 16 347.</td>
+<td>Extremo inesperado. <a href="#tbl-descriptivos" class="quarto-xref">Tabla&nbsp;<span>14.1</span></a> y <a href="#fig-estancia" class="quarto-xref">Figura&nbsp;<span>14.1</span></a>.</td>
+<td><strong>P1.</strong> Revisar los extremos frente a fechas originales. Registrar las correcciones justificadas y comparar mediana, media y dispersión después del tratamiento.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reproducción" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="reproducción"><span class="header-section-number">14.7</span> Reproducción</h2>
+<p>El <a href="sql/eda/eda_staging.sql">SQL del EDA</a> reconstruye los agregados desde las tablas originales en la región US mediante tablas temporales. Los resultados nacionales, anuales y municipales están disponibles en <a href="eda/diversidad.csv">diversidad</a>, <a href="eda/causas.csv">causas</a>, <a href="eda/anual.csv">comparación anual</a> y <a href="eda/estructura.csv">estructura demográfica</a>. Se incluyen también las <a href="eda/frecuencias.csv">frecuencias exactas</a>, los <a href="eda/descriptivos.csv">estadísticos completos</a> y el <a href="eda/figuras.py">código de las figuras</a>.</p>
+<p>Desde la raíz del repositorio, ejecutar <code>python3 entregas/E2_EDA/eda/figuras.py</code> con las <a href="eda/requirements.txt">versiones verificadas de las bibliotecas</a> regenera las figuras y los estadísticos a partir de los agregados incluidos. El código comprueba los totales anuales, los ceros, las sumas por cuartil y la normalización de la entropía. Para actualizar el análisis con otras cargas, exportar primero cada resultado del SQL con el nombre CSV indicado en sus comentarios.</p>
+<p>Para la comparación antes/después se pueden reutilizar los conteos municipales de ambas fuentes y la estancia por egreso. Deben mantenerse el mismo marco de 2 475 claves por año, la misma definición de año y las mismas unidades. Si la conciliación incorpora más eventos, conviene cuantificar la diferencia y recalcular los hallazgos con ese nuevo denominador.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../entregas/E1_arquitectura_dw/pivote.html" class="pagination-link" aria-label="Precisión del alcance según las fuentes disponibles">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Precisión del alcance según las fuentes disponibles</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../entregas/E2_EDA/preparacion.html" class="pagination-link" aria-label="Preparación de datos">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Preparación de datos</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

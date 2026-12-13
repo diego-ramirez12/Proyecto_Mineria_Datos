@@ -635,5 +635,412 @@
       "E1 - Arquitectura del DW",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Precisión del alcance según las fuentes disponibles</span>"
     ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html",
+    "href": "entregas/E2_EDA/eda.html",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "",
+    "text": "14.1 Datos de partida y unidad de análisis\nEn las ocho ediciones de 2012 a 2019, la mitad de los municipios-año acumula a lo sumo ocho egresos de la muestra, mientras que el promedio se acerca a 28. El tamaño del municipio influye en cómo se deben leer esos conteos. Al comparar la composción de los eventos, también aparece una asociación con la estructura de edad municipal. Este capítulo cuantifica ambos resultados y deja una referencia para evaluar el efecto de la preparación.\nSe parte de las muestras de staging anteriores a la limpieza de E2. La lectura convierte los formatos de año y edad y toma los tres primeros caracteres de la causa según E1. Para cada evento se forma la clave municipal a partir de entidad y municipio declarados. Se mantienen los códigos especiales y edades ilegibles en el agregado inicial. Las afecciones adicionales tienen una relación de uno a muchos con cada egreso. El diagnóstico principal procede directamente de la fila de hospitalización.\nEl conjunto inicial contiene 893 349 filas y siete variables. Cada fila cuenta los eventos de una combinación de fuente o tipo de evento, año de ocurrencia o egreso, municipio de residencia, sexo, grupo quinquenal (85 años o más en el último grupo) y categoría CIE-10. Se obtuvieron 472 978 combinaciones de defunción y 420 371 de egreso. La suma de sus conteos recupera los 1 120 000 eventos de origen. Las dos fuentes se mantienen identificadas en toda comparación.\nHay tres denominadores de lectura. Para la composición nacional se utilizan las ocho ediciones completas, incluso si el año de ocurrencia difiere del de edición. Para el análisis territorial se agregan primero los eventos y luego se vinculan con CONAPO por municipio y año de evento dentro de 2012–2019. Se obtienen 19 800 municipios-año por fuente y entran 551 815 defunciones y 553 785 egresos. La diferencia frente a las muestras completas es de 8 185 y 6 215 eventos, respectivamente. Incluye problemas de correspondencia temporal o territorial de la línea base. Para la estancia, el denominador vuelve a ser cada egreso individual.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#datos-de-partida-y-unidad-de-análisis",
+    "href": "entregas/E2_EDA/eda.html#datos-de-partida-y-unidad-de-análisis",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "",
+    "text": "Fuente en staging\nUnidad original\nUso en el EDA\n\n\n\n\nDGIS, ocho tablas de egresos\nUna hospitalización, 560 000 registros\nFecha de egreso, residencia, sexo, unidad y valor de edad, afección principal y días de estancia\n\n\nINEGI, ocho muestras de defunciones\nUna defunción registrada, 560 000 registros\nAño de ocurrencia, residencia, sexo, edad codificada y causa básica\n\n\nCONAPO, población quinquenal\nUn municipio, año y sexo, con edades en columnas\nMarco de 2 475 claves por año, habitantes y proporción de la población de 65 años o más",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#localización-y-variabilidad",
+    "href": "entregas/E2_EDA/eda.html#localización-y-variabilidad",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.2 Localización y variabilidad",
+    "text": "14.2 Localización y variabilidad\n\n\n\nTabla 14.1: Distribución de los conteos territoriales y de la estancia registrada. Las varianzas y desviaciones describen el conjunto observado con divisor N. MAD es la mediana de las desviaciones absolutas respecto de la mediana.\n\n\n\n\n\n\n\n\n\n\n\nMedida\nEgresos por municipio-año\nDefunciones por municipio-año\nEstancia por egreso (días)\n\n\n\n\nMedia / mediana / moda\n27.97 / 8 / 2\n27.87 / 9 / 2\n3.54 / 2 / 1\n\n\nMedia recortada, 10 % por extremo\n12.41\n12.50\n2.07\n\n\nPrimer y tercer cuartil\n3 y 20\n4 y 21\n1 y 3\n\n\nPercentiles 90 y 99\n58 y 387.03\n48 y 411.01\n7 y 30\n\n\nMínimo y máximo\n0 y 1 297\n0 y 1 228\n0 y 16 347\n\n\nRango\n1 297\n1 228\n16 347\n\n\nVarianza / desviación estándar\n6 002.00 / 77.47\n6 266.31 / 79.16\n1 920.81 / 43.83\n\n\nRango intercuartílico / MAD\n17 / 6\n17 / 6\n2 / 1\n\n\nCoeficiente de variación\n2.77\n2.84\n12.37\n\n\nAsimetría / exceso de curtosis\n7.49 / 72.96\n7.61 / 73.00\n255.34 / 74 232.08\n\n\n\n\n\n\nLas dos fuentes tienen medias municipales cercanas. Sin embargo, la mitad central de los egresos abarca de 3 a 20 eventos y la de las defunciones de 4 a 21. Una media de 28 sobrestima el conteo de un municipio-año típico en ambas muestras. La diferencia entre media, media recortada y mediana, junto con la asimetría positiva, muestra el efecto de las unidades con conteos altos.\n\n\n\n\n\n\nFigura 14.1: Distribución de los días registrados en las 560 000 hospitalizaciones. Las barras expresan el porcentaje de egresos de cada intervalo.\n\n\n\nLa Figura 14.1 muestra que 338 643 egresos (60.47 %) duraron uno o dos días según el campo original. Hay 47 285 valores cero y 57 superiores a 365 días. El máximo de 16 347 días merece cotejo con las fechas de ingreso y egreso. El IQR es de dos días y la desviación estándar de 43.83. Reportar ambas medidas permite ver cuánto pesa esa cola sin decidir por adelantado qué registros son erróneos.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#concentración-territorial",
+    "href": "entregas/E2_EDA/eda.html#concentración-territorial",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.3 Concentración territorial",
+    "text": "14.3 Concentración territorial\nLas variables son el número de egresos y el número de defunciones observados por municipio-año. Cada unidad tiene el mismo peso en la distribución. Se asigna cero cuando el municipio figura en CONAPO y la muestra carece de eventos vinculados para ese año. Hay 197 ceros en egresos y 170 en defunciones. Esos ceros describen la observación muestral. Para cada fuente se ordenaron los conteos de menor a mayor y se calculó el Gini a partir del área bajo la curva de Lorenz.\n\n\n\n\n\n\nFigura 14.2: Curvas de Lorenz para los conteos de egresos y defunciones. La diagonal representa un reparto uniforme entre municipios-año.\n\n\n\nEn la Figura 14.2, el 10 % de municipios-año con más eventos reúne el 64.19 % de los egresos y el 63.59 % de las defunciones. El Gini es 0.7452 y 0.7243, respectivamente. La comparación anual conserva el orden en los ocho años. Entre 2012 y 2019 el Gini de egresos pasa de 0.7518 a 0.7333 y el de defunciones de 0.7229 a 0.7287. La población y el número observado de eventos presentan correlación positiva en cada año (Pearson entre 0.8959 y 0.9339 para egresos, entre 0.9730 y 0.9782 para defunciones). El Gini cuantifica concentración de conteos; interpretar riesgo municipal requeriría numeradores poblacionales comparables y denominadores válidos.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#heterogeneidad-de-causas-y-diagnósticos",
+    "href": "entregas/E2_EDA/eda.html#heterogeneidad-de-causas-y-diagnósticos",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.4 Heterogeneidad de causas y diagnósticos",
+    "text": "14.4 Heterogeneidad de causas y diagnósticos\nSe calculó la entropía de Shanon con logaritmo de base 2 y se dividió entre el logaritmo del número de categorías observadas en cada fuente. Las frecuencias se ponderaron por el número de eventos de cada combinación. Se conservan todas las categorías observadas en el cálculo, incluidas las de baja frecuencia. La elección de tres caracteres fija el nivel de detalle de la comparación.\n\n\n\nTabla 14.2: Heterogeneidad de las categorías CIE-10 en las ediciones completas.\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariable categórica\nEventos\nCategorías observadas\nEntropía en bits\nEntropía normalizada\nModa y participación\n\n\n\n\nCausa básica de defunción\n560 000\n1 183\n6.6870\n0.6551\nI21, 69 920 (12.49 %)\n\n\nAfección principal del egreso\n560 000\n1 538\n7.1763\n0.6779\nO80, 103 765 (18.53 %)\n\n\n\n\n\n\nEn la Tabla 14.2, los egresos tienen a la vez una categoría dominante de mayor peso y una entropía normalizada mayor. La primera cifra describe solo la moda y la segunda recoge el reparto de todos los eventos. El resultado justifica conservar la distribución completa para P1. El orden global tampoco se cumple cada año de evento: en 2012 la entropía normalizada fue 0.7010 para defunciones y 0.6868 para egresos. El número de categorías observado y el conjunto de años incluidos influyen en la comparación.\nEjemplo municipal para P1. En la clave 15121 (Cuautitlán Izcalli), hay 2 004 defunciones y 1 004 egresos vinculados al periodo. Entre las defunciones predominan I21 (266), E11 (242) y E14 (99). Entre los egresos predominan O80 (188), N18 (153) y O82 (27). Por ejemplo, N18 representa 15.24 % de los egresos de ese municipio en la muestra y 3.64 % de los egresos de las ocho ediciones. Estos porcentajes describen la composición de la atención observada. El conjunto de egresos corresponde a la serie de la Secretaría de Salud.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#estructura-demográfica-y-composición-de-los-eventos",
+    "href": "entregas/E2_EDA/eda.html#estructura-demográfica-y-composición-de-los-eventos",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.5 Estructura demográfica y composición de los eventos",
+    "text": "14.5 Estructura demográfica y composición de los eventos\nPara P2 y P3 se calculó, en cada municipio y año, la proporción de habitantes de 65 años o más. El numerador suma los cinco grupos de CONAPO desde 65–69 hasta 85 o más y el denominador suma la población de ambos sexos. Se ordenaron los municipios dentro de cada año y se dividieron en cuatro grupos de tamaño semejante, con la clave municipal como desempate. Dentro de cada cuartil se dividieron los eventos de la categoría principal entre los eventos de la misma fuente. El porcentaje resultante da más peso a los municipios que aportan más eventos.\n\n\n\n\n\n\nFigura 14.3: Proporción de defunciones clasificadas como I21 y de egresos clasificados como O80 según la estructura de edad municipal.\n\n\n\nEn la Figura 14.3, la participación de I21 en las defunciones pasa de 11.02 % en el primer cuartil (23 439 de 212 707) a 15.89 % en el cuarto (6 696 de 42 128). O80 pasa de 20.14 % a 15.02 % de los egresos. Los cuartiles intermedios siguen las mismas direcciones. La asociación describe grupos de municipios, con las categorías elegidas por su frecuencia en la muestra. El diseño carece de seguimiento individual y el número de eventos por edición fue fijado por muestreo. Estas condiciones limitan las inferencias causales y la estimación directa de tasas poblacionales.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#hallazgos-y-consecuencias-para-la-preparación",
+    "href": "entregas/E2_EDA/eda.html#hallazgos-y-consecuencias-para-la-preparación",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.6 Hallazgos y consecuencias para la preparación",
+    "text": "14.6 Hallazgos y consecuencias para la preparación\n\n\n\n\n\n\n\n\nHallazgo\nTipo y evidencia\nPregunta de E0 y consecuencia\n\n\n\n\nH1. El decil superior concentra más del 63 % de los eventos vinculados en ambas fuentes.\nEsperado. Figura 14.2.\nP1 y P2. Conservar municipio, año y tipo de evento. Mantener los ceros del marco territorial al comparar la concentración después de limpiar.\n\n\nH2. La moda de egresos pesa más que la de defunciones, aunque los egresos presentan mayor entropía normalizada.\nInesperado respecto de la expectativa exploratoria de menor diversdad en la fuente con la moda más dominante. Tabla 14.2.\nP1. Conservar el detalle CIE-10 de tres caracteres. Si se agrupan categorías raras, recalcular la entropía y documentar cuánto cambia.\n\n\nH3. La proporción de I21 aumenta y la de O80 disminuye conforme crece la proporción municipal de adultos mayores.\nAsociación exploratoria esperada para I21. Figura 14.3.\nP2 y P3. Conservar la estructura demográfica, el año y el denominador propio de cada fuente. Repetir el contraste con las claves conciliadas.\n\n\nH4. El percentil 99 de estancia es de 30 días y el máximo registrado llega a 16 347.\nExtremo inesperado. Tabla 14.1 y Figura 14.1.\nP1. Revisar los extremos frente a fechas originales. Registrar las correcciones justificadas y comparar mediana, media y dispersión después del tratamiento.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/eda.html#reproducción",
+    "href": "entregas/E2_EDA/eda.html#reproducción",
+    "title": "14  Análisis exploratorio de los eventos de salud municipales",
+    "section": "14.7 Reproducción",
+    "text": "14.7 Reproducción\nEl SQL del EDA reconstruye los agregados desde las tablas originales en la región US mediante tablas temporales. Los resultados nacionales, anuales y municipales están disponibles en diversidad, causas, comparación anual y estructura demográfica. Se incluyen también las frecuencias exactas, los estadísticos completos y el código de las figuras.\nDesde la raíz del repositorio, ejecutar python3 entregas/E2_EDA/eda/figuras.py con las versiones verificadas de las bibliotecas regenera las figuras y los estadísticos a partir de los agregados incluidos. El código comprueba los totales anuales, los ceros, las sumas por cuartil y la normalización de la entropía. Para actualizar el análisis con otras cargas, exportar primero cada resultado del SQL con el nombre CSV indicado en sus comentarios.\nPara la comparación antes/después se pueden reutilizar los conteos municipales de ambas fuentes y la estancia por egreso. Deben mantenerse el mismo marco de 2 475 claves por año, la misma definición de año y las mismas unidades. Si la conciliación incorpora más eventos, conviene cuantificar la diferencia y recalcular los hallazgos con ese nuevo denominador.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Análisis exploratorio de los eventos de salud municipales</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html",
+    "href": "entregas/E2_EDA/preparacion.html",
+    "title": "15  Preparación de datos",
+    "section": "",
+    "text": "15.1 Alcance de esta sección\nEste documento presenta el trabajo de integración, homologación y validación realizado sobre las fuentes de salud y población del proyecto. La evidencia técnica se encuentra en los notebooks y scripts SQL del repositorio. La página sintetiza los problemas encontrados, las decisiones tomadas, los resultados y sus limitaciones.\nLa guía de la Entrega E2 — EDA y Preparación de Datos exige diagnosticar los problemas de calidad y justificar su tratamiento; también solicita reducción de dimensionalidad, muestreo, comparación antes/después, un pipeline reproducible y la carga del Data Warehouse. Estas últimas actividades son obligaciones de la entrega completa del equipo y no se consideran demostradas por el trabajo descrito en esta página.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#alcance-de-esta-sección",
+    "href": "entregas/E2_EDA/preparacion.html#alcance-de-esta-sección",
+    "title": "15  Preparación de datos",
+    "section": "",
+    "text": "NotaCriterio de documentación\n\n\n\nTodas las cifras presentadas proceden de los resultados obtenidos y compartidos durante las verificaciones del equipo. Los registros no conciliables se conservaron salvo la deduplicación exacta y justificada de afecciones. No se imputaron valores demográficos sin evidencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#fuentes-y-granularidad",
+    "href": "entregas/E2_EDA/preparacion.html#fuentes-y-granularidad",
+    "title": "15  Preparación de datos",
+    "section": "15.2 Fuentes y granularidad",
+    "text": "15.2 Fuentes y granularidad\nEl periodo de referencia es 2012–2019. Los datos se alojan en Google BigQuery, proyecto proyectomineria-511105, con una capa staging de datos de origen y una capa preparado de vistas transformadas.\n\n\n\n\n\n\n\n\n\nFuente\nContenido\nGrano de trabajo\nVolumen\n\n\n\n\nDGIS, Egresos hospitalarios\nHospitalizaciones y diagnósticos\nUna hospitalización por (anio_edicion, id_egreso)\n560,000 egresos muestreados\n\n\nINEGI, Defunciones generales\nDefunciones y causas básicas\nUna fila por defunción de la muestra\n560,000 defunciones muestreadas\n\n\nCONAPO, Proyecciones quinquenales\nPoblación municipal por edad y sexo\nAño × municipio × sexo × grupo de edad\n39,600 filas originales; 712,800 filas en formato largo\n\n\nDGIS, Afecciones\nCondiciones adicionales de hospitalizaciones\nCero o varias afecciones por egreso\n21,872,682 registros originales; 540,874 vinculados y normalizados\n\n\n\nSe distinguieron dos conceptos temporales: anio_edicion, que identifica la tabla o archivo de procedencia, y anio_analisis, que representa el año del evento cuando este puede ubicarse de manera válida dentro del intervalo estudiado. Esta separación es indispensable para evitar equiparar año de registro con año de ocurrencia.\n\n15.2.1 Arquitectura de preparación\n\n\n\n\n\nflowchart TD\n    S[\"staging: fuentes originales\"]\n    S --&gt; E[\"4 vistas normalizadas de Egresos\"]\n    S --&gt; D[\"4 vistas normalizadas de Defunciones\"]\n    S --&gt; C[\"3 vistas normalizadas de CONAPO\"]\n    S --&gt; A[\"2 vistas de vinculación y normalización de Afecciones\"]\n    E --&gt; EI[\"egresos_integrados\"]\n    D --&gt; DI[\"defunciones_integradas\"]\n    C --&gt; CI[\"conapo_integrado\"]\n    A -.-&gt;|anio_edicion + id_egreso| EI\n    EI --&gt; V[\"Reconciliaciones y controles de calidad\"]\n    DI --&gt; V\n    CI --&gt; V\n    A --&gt; V\n    V --&gt; DW[\"Insumos para DW y DataMart del equipo\"]\n\n\n\n\n\n\nNo se creó una sola tabla física que mezcle todos los eventos. Las fuentes conservan granularidades diferentes: Defunciones y Egresos no comparten una clave que permita identificar a la misma persona; Afecciones mantiene una relación 1:N con Egresos; CONAPO aporta combinaciones demográficas y población de referencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#diagnóstico-y-reglas-de-normalización",
+    "href": "entregas/E2_EDA/preparacion.html#diagnóstico-y-reglas-de-normalización",
+    "title": "15  Preparación de datos",
+    "section": "15.3 Diagnóstico y reglas de normalización",
+    "text": "15.3 Diagnóstico y reglas de normalización\n\n15.3.1 Geografía municipal\nProblema identificado. Las fuentes empleaban claves de entidad y municipio con formatos distintos y códigos especiales para lugares no especificados o sin correspondencia. Se requería una clave municipal comparable con CONAPO.\nTratamiento. Se homologaron las claves, se contrastaron contra el catálogo poblacional disponible y se conservaron las claves originales y el estado de la correspondencia. No se asignaron municipios por aproximación cuando faltaba evidencia.\nEvidencia. En la comparación final por año de análisis, la representación municipal fue de 98.99 % a 99.31 % para Defunciones y de 98.51 % a 99.39 % para Egresos, respecto a los 2,475 municipios por año de CONAPO. En todos los años, las claves municipales válidas observadas en las dos fuentes tenían correspondencia en CONAPO: cero municipios normalizados ausentes del catálogo.\nInterpretación. La homologación territorial permite comparar conjuntos por clave municipal. Los municipios sin registros en la muestra no pueden interpretarse como municipios sin eventos reales.\n\n\n15.3.2 Sexo y edad\nProblema identificado. CONAPO utiliza categorías HOMBRES y MUJERES; DGIS e INEGI utilizan códigos. Las edades están expresadas en diferentes unidades o codificaciones según la fuente.\nTratamiento. Se homologaron los códigos de sexo a 1 y 2 cuando correspondía, sin transformar valores desconocidos en categorías conocidas. Las edades interpretables se expresaron en años y después se agruparon en 18 intervalos quinquenales, de 0-4 a 85+. Las edades desconocidas permanecen marcadas como tales.\nInterpretación. La transformación facilita las comparaciones con los grupos poblacionales de CONAPO sin fabricar edades ni categorías de sexo. Las comparaciones completas solo incluyen combinaciones efectivamente conciliables.\n\n\n15.3.3 Tiempo y año de ocurrencia\nProblema identificado. En Defunciones hay diferencia entre el año de registro y el de ocurrencia. En Egresos se detectaron formatos heterogéneos de fecha entre ediciones y una lógica administrativa de MES_ESTADISTICO que no siempre coincide con el mes calendario.\nTratamiento. Se conservaron las referencias originales y se calculó anio_analisis únicamente para eventos coherentes con el periodo 2012–2019. En Egresos no se sustituyó automáticamente el mes estadístico por el mes calendario.\n\n\n\nValidación temporal\nDefunciones\nEgresos\n\n\n\n\nRegistros originales\n560,000\n560,000\n\n\nEventos con año de análisis válido\n557,177\n558,922\n\n\nSin año de análisis asignado\n2,823\n1,078\n\n\nAño de evento distinto al de edición\n10,312\n4,054\n\n\n\nInterpretación. Los registros con cambio de año son casos detectados y reconciliados, no duplicados. Los registros sin anio_analisis permanecen en las vistas para auditoría. La ausencia de años fuera del periodo en esa columna se debe a la regla de asignación; no significa que los archivos originales carecieran de fechas fuera del intervalo.\n\n\n15.3.4 Diagnósticos y causas de defunción\nProblema identificado. DIAG_INI y AFECPRIN cumplen funciones diferentes en Egresos, mientras que causa_def identifica la causa básica en Defunciones. Se identificaron diferencias de espacios, mayúsculas y algunos códigos con formato sospechoso.\nTratamiento. Se estandarizó la representación de los códigos, se conservaron las variables originales y se marcaron anomalías para su revisión. AFECPRIN no se equiparó con la primera afección adicional (NUMAFEC = 1).\nLímite. La comprobación del patrón de un código CIE-10 no certifica su existencia o vigencia clínica en un catálogo histórico. Este cotejo semántico queda identificado como limitación de calidad.\n\n\n15.3.5 Afecciones: vinculación y duplicados\nLas condiciones adicionales se vincularon con los egresos muestreados mediante (anio_edicion, id_egreso), no mediante el año real de ocurrencia.\n\n\n\nComprobación\nResultado\n\n\n\n\nAfecciones vinculadas antes de deduplicar\n540,927\n\n\nFilas redundantes exactas eliminadas\n53\n\n\nAfecciones vinculadas y normalizadas\n540,874\n\n\nEgresos con una o más afecciones\n363,689\n\n\nEgresos sin afecciones adicionales vinculadas\n196,311\n\n\n\nDecisión. Se eliminaron solamente las 53 filas redundantes bajo la regla comprobada, conservando los 560,000 egresos. Una hospitalización puede tener varias afecciones, por lo que sus conteos no deben sumarse como si fueran hospitalizaciones adicionales. La relación sigue siendo 1:N.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#consolidación-y-controles-de-calidad",
+    "href": "entregas/E2_EDA/preparacion.html#consolidación-y-controles-de-calidad",
+    "title": "15  Preparación de datos",
+    "section": "15.4 Consolidación y controles de calidad",
+    "text": "15.4 Consolidación y controles de calidad\nDespués de normalizar las fuentes, se construyeron y verificaron las vistas egresos_integrados, defunciones_integradas y conapo_integrado. Afecciones permanece vinculada y normalizada en su propia granularidad.\n\n\n\n\n\n\n\n\nEstructura preparada\nFilas conservadas\nComprobaciones principales\n\n\n\n\negresos_integrados\n560,000\n70,000 por edición; correspondencia con las cuatro vistas normalizadas; sin diferencias en los campos contrastados\n\n\ndefunciones_integradas\n560,000\n70,000 por edición; concordancia de indicadores geográficos, edad, tiempo y causa\n\n\nconapo_integrado\n712,800\n89,100 por año; cero combinaciones repetidas y cero diferencias entre sumas quinquenales y totales por municipio y sexo\n\n\nafecciones_normalizadas\n540,874\nVinculación a egresos y eliminación documentada de 53 redundancias\n\n\n\n\n15.4.1 Correspondencia demográfica con CONAPO\nLa reconciliación utilizó año de análisis, clave municipal, sexo y grupo de edad. Se clasificó cada evento en una única categoría de correspondencia o excepción, evitando dobles conteos.\n\n\n\n\n\n\n\n\nIndicador\nDefunciones\nEgresos\n\n\n\n\nRegistros de eventos de la muestra\n560,000\n560,000\n\n\nRegistros con correspondencia demográfica\n549,991 (98.21 %)\n553,462 (98.83 %)\n\n\nRegistros sin combinación completa en CONAPO, una vez validadas todas las claves\n0\n0\n\n\nRegistros enlazados con población positiva\n549,989\n553,460\n\n\nRegistros enlazados con población igual a cero\n2\n2\n\n\n\nInterpretación. Cuando las cuatro claves del evento eran válidas y conciliables, la combinación existía en CONAPO. La diferencia hasta los 560,000 registros corresponde a componentes ausentes, especiales o no conciliables; no equivale a fallas de la unión entre claves completas.\n\n\n15.4.2 Excepciones: cuatro denominadores iguales a cero\nSe examinaron las combinaciones de municipio, sexo, edad y año con eventos registrados y población proyectada de cero. También se revisaron los años cercanos y los valores para el otro sexo.\n\n\n\n\n\n\n\n\n\n\n\nFuente\nAño\nMunicipio\nSexo\nEdad\nPoblación CONAPO\n\n\n\n\nDefunciones\n2015\nSan Miguel Yotao (20288)\n1\n85+\n0\n\n\nDefunciones\n2016\nSan Miguel del Río (20267)\n2\n85+\n0\n\n\nEgresos\n2012\nSanta Magdalena Jicotlán (20047)\n1\n15-19\n0\n\n\nEgresos\n2013\nSantiago Tepetlapa (20488)\n2\n15-19\n0\n\n\n\nDecisión documentada. Se conservan los cuatro eventos y los valores originales de población, sin imputar ni eliminar registros. Los denominadores cero deben producir resultados indefinidos (NULL) cuando alguna operación requiera dividir entre población. Estos casos no demuestran por sí solos un error en las fuentes.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#registro-resumido-de-decisiones",
+    "href": "entregas/E2_EDA/preparacion.html#registro-resumido-de-decisiones",
+    "title": "15  Preparación de datos",
+    "section": "15.5 Registro resumido de decisiones",
+    "text": "15.5 Registro resumido de decisiones\n\n\n\n\n\n\n\n\nSituación detectada\nTratamiento realizado\nJustificación y efecto\n\n\n\n\nClaves territoriales heterogéneas o especiales\nHomologar las interpretables; conservar originales y alertas\nFacilita conciliación municipal sin asignaciones arbitrarias\n\n\nEdad en distintas unidades o desconocida\nConversión a años y grupos quinquenales; valores no resolubles marcados\nCompatibilidad con CONAPO sin inventar edades\n\n\nFechas y años de registro/ocurrencia distintos\nSeparar año de edición y año del evento\nEvita atribuir eventos al año incorrecto\n\n\nDiagnósticos con presentaciones distintas\nNormalizar forma y guardar códigos originales\nMejora comparación; no sustituye validación semántica CIE-10\n\n\nAfecciones repetidas de forma exacta\nEliminar 53 redundancias comprobadas\nEvita sobrecontar condiciones, manteniendo hospitales y sus relaciones\n\n\nCombinaciones con población cero\nConservar cuatro eventos y denominadores cero\nEvita alterar proyecciones sin evidencia; impide divisiones inválidas\n\n\nEventos muestreados y población completa\nDocumentar el límite inferencial\nNo presentar cocientes directos como tasas poblacionales reales",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#limitaciones-y-trabajo-que-permanece-pendiente",
+    "href": "entregas/E2_EDA/preparacion.html#limitaciones-y-trabajo-que-permanece-pendiente",
+    "title": "15  Preparación de datos",
+    "section": "15.6 Limitaciones y trabajo que permanece pendiente",
+    "text": "15.6 Limitaciones y trabajo que permanece pendiente\n\nMuestreo de eventos. Las muestras de 70,000 eventos por edición no contienen todos los casos registrados en el país. No se pueden calcular tasas de mortalidad u hospitalización reales dividiéndolas directamente por la población completa de CONAPO sin un procedimiento inferencial justificado.\nDiferente granularidad. Egresos, Defunciones, Afecciones y Población no representan el mismo tipo de observación. La comparación de Egresos y Defunciones requiere agregaciones; no identifica personas compartidas.\nCobertura de categorías. Los registros no conciliables conservan marcas de calidad y no deben eliminarse silenciosamente.\nCIE-10. Queda pendiente la verificación semántica exhaustiva frente a los catálogos históricos correspondientes.\nResto de la entrega E2. El análisis descriptivo completo, Gini y entropía, reducción con χ²/correlación/PCA, evaluación del muestreo, comparación estadística antes/después, poblamiento del DW/DataMart y prueba del pipeline desde un clon limpio deben documentarse con las evidencias de las personas responsables. Esta página no los presenta como terminados.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#evidencia-técnica-y-reproducibilidad",
+    "href": "entregas/E2_EDA/preparacion.html#evidencia-técnica-y-reproducibilidad",
+    "title": "15  Preparación de datos",
+    "section": "15.7 Evidencia técnica y reproducibilidad",
+    "text": "15.7 Evidencia técnica y reproducibilidad\nLa evidencia técnica original se conserva en los siguientes archivos de entregas/E2_EDA/:\n\nnotebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb: preparación de los archivos de origen para su carga.\nnotebooks/01_diagnostico_calidad.ipynb: inventario y diagnóstico de staging.\nnotebooks/02_normalizacion.ipynb: consultas exploratorias, interpretaciones y definiciones históricas de las 13 vistas de normalización.\nsql/integracion/conapo_integrado.sql, defunciones_integradas.sql y egresos_integrados.sql: vistas de consolidación.\nsql/validacion/: validaciones específicas de integrados, relación Egresos–Afecciones y reconciliaciones demográficas, geográficas y temporales.\n\nLas vistas preparadas son recursos de BigQuery; documentar su SQL en un notebook no equivale a haber demostrado una ejecución automática desde cero. La reproducibilidad completa requiere definir el orden de dependencias y un punto de entrada de pipeline, con verificación externa como pide la guía E2.\n\n\n\n\n\n\nTipLectura de los resultados\n\n\n\nLa validación de una consulta como SUCCESS en BigQuery demuestra que se ejecutó sin errores. La conformidad de calidad se sustenta en sus resultados: conteos, unicidad, diferencias de campos y estados de correspondencia registrados por el equipo.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/preparacion.html#conclusión",
+    "href": "entregas/E2_EDA/preparacion.html#conclusión",
+    "title": "15  Preparación de datos",
+    "section": "15.8 Conclusión",
+    "text": "15.8 Conclusión\nLa preparación de datos dejó cuatro fuentes con representaciones demográficas y geográficas conciliables, respetando sus distintos granos. Los controles de calidad conservaron 560,000 egresos y 560,000 defunciones; verificaron el grano poblacional de 712,800 filas y la relación de 540,874 afecciones adicionales con la muestra de hospitalizaciones. La conciliación demográfica superó el 98 % en ambas fuentes y no presentó combinaciones completas sin coincidencia en CONAPO.\nEstos resultados constituyen insumos validados para las fases posteriores; no equivalen a afirmar que el dataset global esté ya reducido, que el DW esté poblado o que el pipeline de la entrega E2 haya sido probado desde cero.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Preparación de datos</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html",
+    "href": "entregas/E2_EDA/pipeline.html",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "",
+    "text": "16.1 Propósito y alcance\nEsta página documenta la reconstrucción automatizada desde las tablas existentes en staging hasta el Data Warehouse y las consultas del DataMart, para el periodo 2012–2019, en BigQuery (proyectomineria-511105). Se reutilizaron las reglas de integración y calidad ya desarrolladas y se añadieron la carga transaccional, los catálogos y los controles del almacén.\nLa publicación definitiva finalizó correctamente el 13 de diciembre de 2026 (UTC), ejecución 20261213T044535_762347Z. La reproducibilidad se comprobó mediante dos ejecuciones completas de prueba y se contrastaron sus resultados con la publicación. La reconstrucción desde los archivos originales y una ejecución independiente desde un clon limpio no están demostradas por estas evidencias.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#propósito-y-alcance",
+    "href": "entregas/E2_EDA/pipeline.html#propósito-y-alcance",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "",
+    "text": "NotaAlcance de esta página\n\n\n\nEl detalle de los problemas de datos, sus tratamientos y sus resultados está en Preparación de datos. Las consultas SQL originales y las definiciones históricas de las vistas normalizadas están en notebooks/02_normalizacion.ipynb; los scripts finales de integración y reconciliación se encuentran en sql/.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#arquitectura-de-datos",
+    "href": "entregas/E2_EDA/pipeline.html#arquitectura-de-datos",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.2 Arquitectura de datos",
+    "text": "16.2 Arquitectura de datos\nSe mantuvieron separados los datos de entrada y las transformaciones:\n\n\n\n\n\n\n\n\n\nCapa\nUbicación\nFinalidad\nEstado conocido\n\n\n\n\nArchivos de origen y muestreo\nPreparación local; notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb\nVerificar esquemas, preparar muestras y documentar la ingesta\nProceso documentado; no se afirma una ejecución integral automática\n\n\nDatos fuente\nproyectomineria-511105.staging\nMantener las tablas cargadas para reproducir las transformaciones\nDisponible en BigQuery durante las validaciones\n\n\nNormalización\nproyectomineria-511105.preparado_dw\nHomologar claves, sexo, edades, fechas y diagnósticos\n13 vistas creadas y documentadas\n\n\nIntegración\nproyectomineria-511105.preparado_dw\nConsolidar Egresos, Defunciones y CONAPO sin cambiar sus granos\n3 vistas integradas verificadas\n\n\nControles de calidad\nConsultas en sql/validacion/\nComprobar conservación, unicidad, vinculación y compatibilidad\nConsultas ejecutadas; resultados analizados\n\n\nDW y DataMart\nArquitectura definida en E1\nPoblar dimensiones, hechos y ejecutar consultas analíticas\nPublicado y validado en dw; consultas analíticas exportadas\n\n\n\n\n\n\n\n\nflowchart TD\n    S[\"Tablas staging: INEGI, DGIS y CONAPO\"]\n    N[\"13 vistas de normalización y vinculación\"]\n    EI[\"egresos_integrados\"]\n    DI[\"defunciones_integradas\"]\n    CI[\"conapo_integrado\"]\n    A[\"afecciones_normalizadas\"]\n    V[\"Pruebas de conservación y reconciliación\"]\n    DW[\"Carga DW / DataMart\"]\n    S --&gt; N\n    N --&gt; EI\n    S --&gt; DI\n    N -.-&gt;|Vistas de Defunciones para comprobar equivalencia| DI\n    N --&gt; CI\n    N --&gt; A\n    EI --&gt; V\n    DI --&gt; V\n    CI --&gt; V\n    A --&gt; V\n    V --&gt;|Insumos validados| DW\n\n\n\n\n\n\nLas vistas originales en preparado se conservaron; la publicación reconstruye las mismas dependencias en preparado_dw.\nLa salida de esta etapa no es una única tabla combinada. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#entradas-muestras-y-granularidad",
+    "href": "entregas/E2_EDA/pipeline.html#entradas-muestras-y-granularidad",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.3 Entradas, muestras y granularidad",
+    "text": "16.3 Entradas, muestras y granularidad\n\n\n\n\n\n\n\n\n\nFuente\nEntrada de BigQuery\nGrano de salida\nFilas comprobadas\n\n\n\n\nEgresos DGIS\nstaging.Egresos_2012 … Egresos_2019\n(anio_edicion, id_egreso); una fila por hospitalización\n560,000\n\n\nDefunciones INEGI\nstaging.Defunciones_generales_muestra_12 … _19\nUna fila por defunción muestreada; sin ID individual fiable para combinar vistas\n560,000\n\n\nCONAPO\nstaging.CONAPO_quinquenal\nAño × municipio × sexo × grupo quinquenal\n712,800 tras despivotar\n\n\nAfecciones DGIS\nstaging.Afecciones_2012 … Afecciones_2019\nCero o varias afecciones por (anio_edicion, id_egreso)\n540,874 vinculadas y normalizadas\n\n\n\nLas muestras de Egresos y Defunciones incluyen 70,000 registros por edición. CONAPO contiene proyecciones poblacionales y no constituye una muestra comparable de eventos. Se mantiene anio_edicion como clave de procedencia; anio_analisis representa el año del evento cuando es interpretable para el intervalo 2012–2019.\n\n\n\n\n\n\nAdvertenciaRestricción metodológica\n\n\n\nLos conteos de hospitalizaciones o defunciones de estas muestras no son estimaciones directas de todos los eventos nacionales. Dividirlos por la población completa de CONAPO no produce tasas poblacionales reales sin justificar el diseño y los ajustes inferenciales correspondientes.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#dependencias-y-orden-de-creación-de-vistas",
+    "href": "entregas/E2_EDA/pipeline.html#dependencias-y-orden-de-creación-de-vistas",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.4 Dependencias y orden de creación de vistas",
+    "text": "16.4 Dependencias y orden de creación de vistas\nLos nombres de vistas de esta sección corresponden al diseño original; el orquestador adapta las referencias al dataset de destino configurado.\nLa secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.\n\n16.4.1 1. Staging y diagnóstico\nEl notebook notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb describe la verificación de archivos, la preparación de muestras y los insumos para cargar a staging. El notebook notebooks/01_diagnostico_calidad.ipynb recoge el inventario, las comprobaciones iniciales y los problemas que motivaron la normalización.\nAntes de recrear las vistas se debe disponer de las tablas de las ocho ediciones de Egresos, Afecciones y Defunciones, además de staging.CONAPO_quinquenal. Las vistas originales no sustituyen el proceso de carga de esas tablas.\n\n\n16.4.2 2. Normalización: 13 vistas\nEl código SQL de definición se conserva en notebooks/02_normalizacion.ipynb. En una reconstrucción desde cero debe aplicarse en el siguiente orden de dependencias, no necesariamente en el orden narrativo de las secciones del notebook.\n\n\n\n\n\n\n\n\nOrden\nVista en preparado\nDepende de\n\n\n\n\n1\nconapo_geografia_normalizada\nstaging.CONAPO_quinquenal\n\n\n2\nconapo_sexo_normalizado\nconapo_geografia_normalizada\n\n\n3\nconapo_edad_normalizada\nconapo_sexo_normalizado\n\n\n4\negresos_geografia_normalizada\nEgresos de staging y catálogo de staging.CONAPO_quinquenal\n\n\n5\negresos_edad_normalizada\nEgresos de staging\n\n\n6\negresos_tiempo_normalizado\nEgresos de staging\n\n\n7\negresos_diagnosticos_normalizados\nEgresos de staging\n\n\n8\ndefunciones_geografia_normalizada\nDefunciones y catálogo de CONAPO en staging\n\n\n9\ndefunciones_edad_normalizada\nDefunciones de staging\n\n\n10\ndefunciones_tiempo_normalizado\nDefunciones de staging\n\n\n11\ndefunciones_causa_normalizada\nDefunciones de staging\n\n\n12\nafecciones_vinculadas\nAfecciones y Egresos de staging\n\n\n13\nafecciones_normalizadas\nafecciones_vinculadas\n\n\n\nLas cuatro vistas normalizadas de Egresos no dependen entre sí. Lo mismo ocurre con las cuatro vistas de Defunciones. Su orden relativo en la tabla es una secuencia válida de ejecución, no una dependencia adicional.\n\n\n\n\n\n\nImportanteEjecución de los notebooks\n\n\n\nLos notebooks fueron preparados para documentar y revisar el proceso, no para ejecutarlo destructivamente al abrirlos. El de preparación de staging usa interruptores de ejecución desactivados por defecto; el de normalización también mantiene desactivada la ejecución de SQL y la aplicación de vistas. Por tanto, ejecutar todas sus celdas sin configuración adicional no regenera el entorno de BigQuery.\n\n\n\n\n16.4.3 3. Consolidación de las fuentes\nUna vez disponibles las normalizaciones, se ejecutan los archivos de sql/integracion/:\n\n\n\n\n\n\n\n\nArchivo\nVista generada\nRegla esencial\n\n\n\n\nconapo_integrado.sql\npreparado.conapo_integrado\nSelecciona el formato largo ya producido por conapo_edad_normalizada\n\n\negresos_integrados.sql\npreparado.egresos_integrados\nReúne las cuatro vistas por (anio_edicion, id_egreso); mantiene una fila por egreso\n\n\ndefunciones_integradas.sql\npreparado.defunciones_integradas\nReaplica las reglas desde staging y su catálogo de CONAPO, sin unir registros de defunciones por posición\n\n\n\nEn Defunciones no existe una llave individual compartida que permita combinar con seguridad las cuatro vistas normalizadas mediante JOIN fila a fila. La vista integrada parte de los registros originales de staging; después se comprueba su concordancia con las vistas normalizadas mediante indicadores.\nLa estructura afecciones_normalizadas no se concatena a egresos_integrados: una hospitalización puede tener varias afecciones. La relación se mantiene por (anio_edicion, id_egreso) para no multiplicar el conteo de hospitalizaciones.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#verificación-y-reconciliación",
+    "href": "entregas/E2_EDA/pipeline.html#verificación-y-reconciliación",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.5 Verificación y reconciliación",
+    "text": "16.5 Verificación y reconciliación\nLos scripts se ubican en sql/validacion/ y se ejecutan después de crear las tres vistas integradas. La siguiente tabla describe su función y la evidencia observada, sin confundir ejecución exitosa con cumplimiento automático de todos los criterios.\n\n\n\n\n\n\n\n\nArchivo\nQué comprueba\nResultado observado\n\n\n\n\nvalidacion_egresos_integrados.sql\nConservación por edición, unicidad del ID y coincidencia de campos con las cuatro vistas\n70,000 filas por edición; estados OK en las comprobaciones realizadas\n\n\nvalidacion_defunciones_integradas.sql\nConservación y coincidencia de los indicadores geográficos, de edad, tiempo y causa\n70,000 filas por edición; estados OK\n\n\nvalidacion_conapo_integrado.sql\nUnicidad del grano, 18 intervalos y conciliación de totales de población por municipio y sexo\n712,800 filas; sin combinaciones duplicadas ni diferencias de población\n\n\nreconciliacion_egresos_afecciones.sql\nRelación 1:N entre egresos muestreados y afecciones adicionales\n560,000 egresos; 363,689 con afecciones; 540,874 afecciones vinculadas\n\n\nreconciliacion_global.sql\nSeis consultas: correspondencia demográfica, denominadores, detalle de ceros, años vecinos, cobertura municipal y coherencia temporal\nSeis declaraciones ejecutadas correctamente; resultados revisados por separado\n\n\n\n\n16.5.1 Resultados globales relevantes\n\n\n\n\n\n\n\n\nIndicador\nDefunciones\nEgresos\n\n\n\n\nRegistros conservados\n560,000\n560,000\n\n\nCorrespondencia de combinación demográfica completa con CONAPO\n549,991\n553,462\n\n\nCorrespondencias con población positiva\n549,989\n553,460\n\n\nCorrespondencias con población igual a cero\n2\n2\n\n\nRegistros con año de análisis válido\n557,177\n558,922\n\n\nRegistros con año distinto al de la edición\n10,312\n4,054\n\n\n\nLa cobertura territorial frente a los 2,475 municipios anuales de CONAPO osciló entre 98.99 % y 99.31 % en Defunciones, y entre 98.51 % y 99.39 % en Egresos. Los municipios ausentes de las muestras no representan necesariamente municipios sin eventos reales.\nLos cuatro eventos vinculados a denominadores poblacionales iguales a cero se conservaron: dos defunciones (San Miguel Yotao y San Miguel del Río) y dos egresos (Santa Magdalena Jicotlán y Santiago Tepetlapa). No se imputó población ni se modificaron los códigos de origen. No es válido dividir entre cero en un cálculo posterior.\n\n\n\n\n\n\nNotaCómo interpretar SUCCESS en BigQuery\n\n\n\nUn estado SUCCESS solo acredita que la consulta terminó sin errores técnicos. La calidad se verifica revisando sus filas devueltas, conteos y estados. La ejecución conjunta de reconciliacion_global.sql contiene seis declaraciones SELECT, cuyos resultados deben examinarse individualmente.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#organización-del-código-y-cómo-consultar-las-evidencias",
+    "href": "entregas/E2_EDA/pipeline.html#organización-del-código-y-cómo-consultar-las-evidencias",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.6 Organización del código y cómo consultar las evidencias",
+    "text": "16.6 Organización del código y cómo consultar las evidencias\nLos archivos utilizados en esta fase se encuentran en entregas/E2_EDA/, con la siguiente organización:\nE2_EDA/\n├── preparacion.qmd\n├── pipeline.qmd\n├── notebooks/\n│   ├── 00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb\n│   ├── 01_diagnostico_calidad.ipynb\n│   └── 02_normalizacion.ipynb\n└── sql/\n    ├── integracion/\n    │   ├── conapo_integrado.sql\n    │   ├── defunciones_integradas.sql\n    │   └── egresos_integrados.sql\n    └── validacion/\n        ├── validacion_conapo_integrado.sql\n        ├── validacion_defunciones_integradas.sql\n        ├── validacion_egresos_integrados.sql\n        ├── reconciliacion_egresos_afecciones.sql\n        └── reconciliacion_global.sql\nEl notebook 02_normalizacion.ipynb contiene las definiciones originales de las 13 vistas normalizadas; los tres archivos de integracion/ contienen la creación de vistas finales. Los scripts de validacion/ verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con CREATE OR REPLACE VIEW, por lo que repetir esas instrucciones reemplaza la definición de la vista, no vuelve a cargar una tabla física.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#orquestación-y-reglas-de-integración",
+    "href": "entregas/E2_EDA/pipeline.html#orquestación-y-reglas-de-integración",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.7 Orquestación y reglas de integración",
+    "text": "16.7 Orquestación y reglas de integración\nEl punto de entrada es pipeline.py; config_pipeline.json centraliza proyecto, datasets, ubicación y catálogos. El código SQL independiente se organiza en sql/normalizacion/, sql/integracion/, sql/validacion/, sql/preparacion/, sql/carga_dw/, sql/validacion_dw/ y sql/datamart/. Los controles y consultas recuperados del notebook 03 se ejecutan sin abrir el notebook; las consultas de EDA generan los CSV de frecuencias y municipios. Los resultados exploratorios anteriores deben distinguirse de las consultas del DW con las reglas definitivas.\nLa guía de ejecución se encuentra en el README del repositorio. Se parte de las 26 tablas existentes, no se descarga ni se vuelve a muestrear la información. La semilla histórica documentada en el notebook de ingesta es 42; no interviene en la recarga desde staging. Las dependencias de la ejecución se fijaron en requirements-pipeline-lock.txt y las credenciales se obtienen mediante ADC.\nLos siguientes criterios se aplican al integrar las fuentes:\n\nEgresos: identificador (anio_edicion, id_egreso) y una fila por hospitalización.\nAfecciones: relación 1:N con Egresos; no sumar afecciones como egresos independientes.\nDefunciones: no existe un identificador compartido para unir individualmente con Egresos; cualquier comparación requiere agregar observaciones a un grano común.\nCONAPO: una fila por año, municipio, sexo y grupo de edad; poblacion_total_sexo se repite en cada uno de los 18 grupos, por lo que no debe sumarse indiscriminadamente.\nFechas: distinguir año de edición del año de ocurrencia o análisis.\nCategorías no conciliables: conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#decisiones-metodológicas-para-la-carga-del-almacén",
+    "href": "entregas/E2_EDA/pipeline.html#decisiones-metodológicas-para-la-carga-del-almacén",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.8 Decisiones metodológicas para la carga del almacén",
+    "text": "16.8 Decisiones metodológicas para la carga del almacén\n\n16.8.1 Motivo de egreso hospitalario\nSe estableció el código MOTEGRE = 5 como identificador de los egresos hospitalarios por defunción para las ediciones comprendidas entre 2012 y 2019. Los registros con motivo desconocido se mantienen como valores faltantes para evitar clasificarlos incorrectamente.\n\n\n16.8.2 Tratamiento de días de estancia hospitalaria\nSe consideran válidos los valores no negativos de la variable DIAS_ESTA, incluyendo las estancias de cero días. Los valores negativos y faltantes se excluyen del cálculo de las medidas de estancia, sin eliminar los eventos hospitalarios correspondientes.\nLos valores atípicos positivos se conservan debido a que no existe evidencia suficiente para clasificarlos como errores de registro. No se establece un límite superior arbitrario, evitando introducir sesgos derivados de la eliminación injustificada de observaciones.\n\n\n16.8.3 Catálogo de causas y diagnósticos CIE-10\nSe seleccionó el catálogo DIAGNOSTICOS_20240416.xlsx (abril de 2024). De sus 14,498 registros se recuperaron 1,811 categorías de tres caracteres y 260 categorías representadas con una X adicional de acuerdo con el descriptor. Al homologar estas últimas se obtuvieron 2,071 categorías únicas, con sus descripciones y capítulos originales. Se utiliza el identificador DGIS_CIE_ABRIL_2024_20240416 para la versión de referencia.\nEl miembro desconocido conserva eventos que no encuentran una categoría aplicable. La publicación registra dos egresos con causa desconocida y ninguna defunción con esa condición. Una coincidencia de categoría no certifica la vigencia histórica de cada subcategoría ni la validez como causa básica o afección principal. No se aplican retrospectivamente las marcas de vigencia de 2024 como regla de exclusión de eventos.\n\n\n16.8.4 Homologación territorial de los municipios\nPara la integración de las fuentes poblacionales y sanitarias se adoptó como referencia el Marco Geoestadístico de diciembre de 2022, utilizado en la reconstrucción y las proyecciones municipales de CONAPO.\nSe consultaron el descriptor de datos de CONAPO 2024, el catálogo municipal de INEGI, el registro de actualizaciones y la tabla de equivalencias municipales. Se verificó la coincidencia de las 2,475 claves municipales entre ambos catálogos.\nMediante la integración de las clasificaciones territoriales de CONAPO y los registros de creación de municipios de INEGI, se identificaron 44 municipios que requieren precaución territorial para las comparaciones históricas.\nSe estableció un criterio conservador mediante el cual los eventos sanitarios de estos municipios se conservan en miembros separados, identificados como EVENTOS_HIST_NO_HOMOLOGADO, mientras que la población utiliza la versión CONAPO_MG2022.\nLas comparaciones entre eventos e indicadores poblacionales se realizan mediante el año y la llave sustituta municipal, evitando relacionar registros pertenecientes a versiones territoriales incompatibles.\nEsta estrategia permite conservar los registros originales sin realizar redistribuciones geográficas arbitrarias. Los municipios restantes se consideran comparables por coincidencia nominal de sus claves, reconociendo que esta condición no garantiza una equivalencia exhaustiva de sus límites históricos.\nComo limitación, no se dispone de información suficiente para establecer todas las vigencias territoriales históricas requeridas por una implementación completa de SCD Tipo 2. Por ello, se utilizan versiones geográficas de referencia y miembros históricos no homologados, sin asignar fechas de vigencia no verificadas.\n\n\n16.8.5 Tratamiento de las muestras y alcance del análisis\nSe conservaron las muestras originales de 70,000 registros por edición de las fuentes de defunciones y egresos hospitalarios, correspondientes al periodo 2012-2019. No se realizó un nuevo muestreo ni se aplicaron factores de expansión, debido a que no se dispone de una justificación estadística suficiente para estimar los totales poblacionales a partir de las muestras.\nEl análisis de los eventos sanitarios tiene un alcance descriptivo y exploratorio, utilizando frecuencias observadas, proporciones internas, rankings de causas y asociaciones estadísticas mediante los coeficientes de correlación de Pearson y Spearman.\nLos indicadores demográficos se calcularon utilizando las estimaciones poblacionales de CONAPO. Sin embargo, no se calcularon tasas reales de mortalidad o morbilidad municipal utilizando directamente los eventos muestreados como numeradores.\n\n\n16.8.6 Validación y normalización temporal\nSe compararon las reglas de normalización temporal originales con las utilizadas durante la construcción del conjunto analítico validado.\nLa metodología basada únicamente en la pertenencia del año de ocurrencia al periodo de estudio identificó 557,308 defunciones con año válido, mientras que la normalización original identificó 557,177.\n\n\n\n\n\n\n\n\n\nAño de edición\nMetodología simple\nNormalización original\nDiferencia\n\n\n\n\n2012\n68,306\n68,306\n0\n\n\n2013\n69,741\n69,741\n0\n\n\n2014\n69,793\n69,743\n50\n\n\n2015\n69,862\n69,846\n16\n\n\n2016\n69,886\n69,838\n48\n\n\n2017\n69,910\n69,907\n3\n\n\n2018\n69,893\n69,891\n2\n\n\n2019\n69,917\n69,905\n12\n\n\nTotal\n557,308\n557,177\n131\n\n\n\nMediante consultas de validación en BigQuery se comprobó que los 131 registros discrepantes presentan la clasificación INCONSISTENCIA_TEMPORAL, representando aproximadamente el 0.0234 % de la muestra de defunciones.\nSe decidió conservar las reglas de normalización originales debido a sus controles adicionales de coherencia temporal.\nLos eventos sin año de análisis válido se conservaron mediante el miembro desconocido de la dimensión fecha (fecha_sk = 0), evitando eliminar información o realizar imputaciones temporales sin fundamento.\nLa validación de la tabla de hechos confirmó la existencia de 2,701 filas agregadas que representan 2,823 defunciones sin año de análisis válido. En conjunto con las 557,177 defunciones temporalmente válidas, se conservó la totalidad de los 560,000 eventos originales.\nLos registros sin año válido no se consideran en las consultas analíticas que requieren una referencia temporal específica.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#carga-del-data-warehouse",
+    "href": "entregas/E2_EDA/pipeline.html#carga-del-data-warehouse",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.9 Carga del Data Warehouse",
+    "text": "16.9 Carga del Data Warehouse\nSe ejecuta el DDL de E1 y después los scripts numerados de sql/carga_dw/ en una única transacción. Se vacían los hechos y las dimensiones del destino, se cargan las dimensiones y luego los hechos; las comprobaciones críticas abortan la transacción ante inconsistencias. Las siete tablas mantienen el grano diseñado en E1. La llave municipal distingue las versiones territoriales; se utilizan llaves deterministas y numeración ordenada de hechos. Las claves de hechos no identifican personas.\n\n\n\nTabla\nFilas de la publicación\n\n\n\n\ndim_fecha\n9\n\n\ndim_municipio\n2,520\n\n\ndim_causa_diagnostico\n2,072\n\n\ndim_perfil_demografico\n57\n\n\ndim_tipo_evento\n3\n\n\nfact_eventos_salud\n892,253\n\n\nfact_poblacion\n712,800\n\n\n\nLa dimensión municipal incluye 2,475 miembros de referencia, 44 históricos no homologados y un desconocido. La población tiene 2,475 × 8 × 2 × 18 = 712,800 filas. En los hechos sanitarios se agrupa por fecha, municipio, causa, perfil demográfico y tipo de evento. No se unen afecciones adicionales al conteo de egresos; las medidas hospitalarias se recuperan por (anio_edicion, id_egreso). Para motivos de egreso se adoptó MOTEGRE=5 según la confirmación del equipo; no se adjuntaron aquí los ocho diccionarios históricos que permitan una auditoría independiente de esa regla.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#validaciones-de-la-publicación",
+    "href": "entregas/E2_EDA/pipeline.html#validaciones-de-la-publicación",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.10 Validaciones de la publicación",
+    "text": "16.10 Validaciones de la publicación\n\n\n\n\n\n\n\n\n\n\nTipo\nFilas agregadas\nEventos preparados\nEventos DW\nDiferencia\n\n\n\n\nDefunción\n472,427\n560,000\n560,000\n0\n\n\nEgreso\n419,826\n560,000\n560,000\n0\n\n\nTotal\n892,253\n1,120,000\n1,120,000\n0\n\n\n\nLas 17 pruebas de 04_integridad.csv presentan cero errores: siete controles de llaves primarias, ocho referencias dimensionales y dos comprobaciones de grano. Las 18 filas de balance por tipo y año (incluido año desconocido) tienen diferencia cero. Se conservan 1,984,410 días de estancia y 560,000 estancias válidas, según los balances de origen y DW. La reconciliación de población por año, municipio y sexo tiene 39,600 filas, todas con diferencia cero; no se suma el total por sexo repetido por edad.\n\n\n\nAño\nPoblación de origen\nPoblación DW\nDiferencia\n\n\n\n\n2012\n118,060,514\n118,060,514\n0\n\n\n2013\n119,597,654\n119,597,654\n0\n\n\n2014\n121,048,604\n121,048,604\n0\n\n\n2015\n122,368,490\n122,368,490\n0\n\n\n2016\n123,587,407\n123,587,407\n0\n\n\n2017\n124,777,172\n124,777,172\n0\n\n\n2018\n125,995,825\n125,995,825\n0\n\n\n2019\n127,215,666\n127,215,666\n0\n\n\n\n\n16.10.1 Cobertura territorial\n\n\n\n\n\n\n\n\n\n\nTipo\nNo homologados\n% de eventos del tipo\nMunicipio desconocido\nReferencia nominal\n\n\n\n\nDefunción\n14,910\n2.6625\n5,628\n539,462\n\n\nEgreso\n14,714\n2.6275\n5,141\n540,145\n\n\nTotal\n29,624\n2.6450\n10,769\n1,079,607\n\n\n\nLa marca territorial no elimina eventos. Los miembros históricos se excluyen de las comparaciones con población por medio de la llave municipal; la referencia nominal tampoco garantiza que todos los eventos sean aptos para el análisis (por ejemplo, puede faltar el año).\nLas consultas y evidencias se encuentran en sql/validacion_dw/ y evidencias/README.md. Los CSV conservan el detalle de los controles.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#datamart-resultados-e-interpretación",
+    "href": "entregas/E2_EDA/pipeline.html#datamart-resultados-e-interpretación",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.11 DataMart: resultados e interpretación",
+    "text": "16.11 DataMart: resultados e interpretación\nLas consultas fuente están en sql/datamart/; el proceso genera CSV completos y SQL con los destinos efectivos. Los ejemplos siguientes se obtuvieron de la publicación, no son datos simulados.\n\n16.11.1 P1. Principales causas observadas\n01_p1_ranking.sql suma los eventos por año, municipio, versión territorial, tipo y categoría y calcula DENSE_RANK() OVER (PARTITION BY anio,cvegeo,version_territorial,codigo_tipo ORDER BY eventos_observados DESC). Se muestran las primeras cinco posiciones, incluyendo empates. Excluye llaves desconocidas de fecha, municipio y causa. El resultado contiene 372,855 filas.\nEjemplo: municipio de Aguascalientes (01001), 2019, versión CONAPO_MG2022.\n\n\n\nTipo\nCategoría\nEventos observados\nPosición\n\n\n\n\nDefunción\nE11\n29\n1\n\n\nDefunción\nI21\n24\n2\n\n\nDefunción\nJ44\n24\n2\n\n\nEgreso\nO80\n83\n1\n\n\nEgreso\nN18\n75\n2\n\n\nEgreso\nC91\n18\n3\n\n\n\nEn esta muestra, E11 encabeza las defunciones del municipio y O80 los egresos; I21 y J44 empatan. Los conteos no representan la mortalidad ni morbilidad total del municipio. En el conjunto del ranking, I21 aparece en primera posición en 8,453 grupos municipio-versión-año de defunciones y O80 en 11,420 grupos de egresos (incluye empates). No debe interpretarse como número de municipios distintos ni como frecuencia nacional total.\n\n\n16.11.2 P2. Indicadores demográficos\n02_p2_indicadores.sql agrega población dentro del año por municipio y utiliza los grupos 0–14, 15–64 y 65+. Devuelve 19,800 filas municipio-año. Ejemplo de Aguascalientes:\n\n\n\n\n\n\n\n\n\n\n\nAño\nPoblación\n% 65+\nÍndice de envejecimiento\nDependencia\nHombres por 100 mujeres\n\n\n\n\n2012\n849,528\n5.26\n17.64\n54.01\n95.01\n\n\n2019\n956,982\n6.50\n24.50\n49.31\n95.71\n\n\n\nAumentó la población y la proporción de 65 años o más. El índice de envejecimiento pasó de aproximadamente 18 a 24.5 mayores por cada 100 menores de 15 años, mientras que la razón de dependencia disminuyó. Son indicadores de población estimada, no resultados inferidos de los eventos sanitarios.\n\n\n16.11.3 P3. Asociación entre estructura poblacional y eventos\n03_p3_asociacion.sql relaciona la fracción de población de 65+ con la proporción interna de I21 en defunciones y O80 en egresos. Agrega primero los hechos, cruza por año y municipio_sk, exige población positiva y compara umbrales de 1 y 20 eventos observados. Spearman se calcula como la correlación de los rangos medios (incluidos empates). Devuelve 32 filas. Ejemplo de 2019:\n\n\n\n\n\n\n\n\n\n\n\nTipo y causa\nUmbral\nMunicipios\nPearson\nSpearman\nCuota agrupada (%)\n\n\n\n\nDefunción I21\n1\n2,426\n0.081\n-0.0004\n14.16\n\n\nDefunción I21\n20\n609\n0.263\n0.282\n13.94\n\n\nEgreso O80\n1\n2,428\n-0.197\n-0.310\n16.47\n\n\nEgreso O80\n20\n655\n-0.259\n-0.255\n16.13\n\n\n\nEn 2019 la asociación para I21 es casi nula por rangos con umbral 1 y positiva con umbral 20; para O80 es negativa en ambos escenarios. El umbral cambia los municipios incluidos y no constituye una corrección del diseño muestral. Las asociaciones son ecológicas y descriptivas; no establecen causalidad ni riesgo individual.\n\n\n16.11.4 Consulta complementaria: estancias hospitalarias\n04_estancia.sql calcula un promedio ponderado por el número de estancias válidas, no un promedio de promedios. Incluye una fila de año desconocido y ocho filas de años válidos.\n\n\n\nIndicador global de la muestra\nResultado\n\n\n\n\nEgresos observados\n560,000\n\n\nDías acumulados\n1,984,410\n\n\nEstancias válidas\n560,000\n\n\nEstancia promedio\n3.54 días\n\n\nEgresos por defunción\n12,174\n\n\nProporción de egresos por defunción\n2.1739 %\n\n\n\nEntre los años válidos, la estancia media oscila entre 3.35 días (2016) y 3.70 días (2013). El año desconocido reúne 1,078 egresos y su promedio es 9.93 días; no corresponde a un año calendario. Se conservaron valores positivos extremos, por lo que el promedio puede ser sensible a ellos. El porcentaje de egresos por defunción se refiere a la muestra hospitalaria y no equivale a una tasa poblacional ni se suma a las defunciones INEGI.\nLos CSV de P3 y estancia están completos en evidencias/datamart/; allí también se incluyen extractos de P1/P2 y resúmenes derivados. Las salidas completas se pueden regenerar desde staging.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#reproducibilidad-y-publicación",
+    "href": "entregas/E2_EDA/pipeline.html#reproducibilidad-y-publicación",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.12 Reproducibilidad y publicación",
+    "text": "16.12 Reproducibilidad y publicación\n\n\n\n\n\n\n\n\nEjecución (UTC)\nDestinos\nDuración registrada\n\n\n\n\n20261213T024040_224713Z\npreparado_pruebas, dw_pruebas\n1,292.18 s\n\n\n20261213T040845_541109Z\npreparado_pruebas, dw_pruebas\n1,439.90 s\n\n\n20261213T044535_762347Z\npreparado_dw, dw\n879.91 s\n\n\n\ncomparar_corridas.py confirmó las nueve comprobaciones de las dos corridas de prueba: conteos y huellas, balances de eventos y población, integridad, cobertura territorial y las cuatro consultas DataMart. Las huellas y conteos de las siete tablas de publicación coinciden exactamente con la segunda corrida de prueba. En una comparación posterior de los nueve CSV exportados, ocho coincidieron byte a byte y P3 coincidió dentro de la tolerancia numérica del comparador (relativa 1e-9, absoluta 1e-10). No se utilizó el comparador original para cruzar destinos diferentes, pues exige configuración idéntica.\nLa ejecución definitiva registró EXITO.txt con completo, 62 operaciones auditadas y 879.91 segundos de duración (aproximadamente 14 min 40 s). Los tiempos dependen de BigQuery y no constituyen una garantía. Los logs, configuraciones y comprobaciones se conservaron en evidencias/reproducibilidad/. El comando de publicación es python entregas/E2_EDA/pipeline.py --publicar con los destinos definitivos; la prueba ordinaria debe usar destinos separados y no requiere publicar.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/pipeline.html#limitaciones-y-conclusión",
+    "href": "entregas/E2_EDA/pipeline.html#limitaciones-y-conclusión",
+    "title": "16  Pipeline de preparación, carga del DW y DataMart",
+    "section": "16.13 Limitaciones y conclusión",
+    "text": "16.13 Limitaciones y conclusión\nLa automatización parte de staging disponible y no acredita la ingesta desde archivos originales ni una ejecución por otra persona desde un clon limpio. Se mantienen las limitaciones de las muestras, los diagnósticos históricos y la equivalencia territorial nominal. El diseño territorial conserva versiones de referencia sin pretender reconstruir un SCD Tipo 2 exhaustivo. Los resultados publicados conservan los 1,120,000 eventos y 712,800 filas de población, respetan el grano y pasan los controles ejecutados; las consultas permiten análisis descriptivos y reproducibles con las entradas disponibles.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pipeline de preparación, carga del DW y DataMart</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/trazabilidad.html",
+    "href": "entregas/E2_EDA/trazabilidad.html",
+    "title": "17  Trazabilidad de E0 a los resultados del EDA",
+    "section": "",
+    "text": "17.1 Verificación en sentido inverso\nLa matriz retoma las preguntas de E0 y la precisión de alcance de E1. El estado se refiere a la pregunta original y a la evidencia disponible en el EDA. Las decisiones de preparación ya realizadas se documentan en Preparación de datos.\nLa matriz registra qué decisiones cuentan ya con evidencia y cuáles requieren la comparación final de la Parte B. Al incorporar esa comparación y los resultados del DataMart se podrá actualizar cada estado con los conteos definitivos y la evidencia de ejecución.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Trazabilidad de E0 a los resultados del EDA</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/trazabilidad.html#verificación-en-sentido-inverso",
+    "href": "entregas/E2_EDA/trazabilidad.html#verificación-en-sentido-inverso",
+    "title": "17  Trazabilidad de E0 a los resultados del EDA",
+    "section": "",
+    "text": "Campo o derivación que se conserva en el EDA\nUso y pregunta\n\n\n\n\nTipo de evento o fuente, causa de tres caracteres, conteo\nDefinen las frecuencias, denominadores y categorías en P1 y P3.\n\n\nClave municipal y año de evento\nIdentifican el territorio y periodo comparables en P1–P3. La edición delimita la muestra de origen.\n\n\nSexo y grupo de edad\nConservan el perfil de E1 y permiten concliar estratos demográficos en P1–P3.\n\n\nDías de estancia originales\nDescriben la utilización hospitalaria y permiten vigilar extremos en P1.\n\n\nPoblación municipal y población de 65 años o más\nProporcionan el tamaño y la composición municipal para P2 y P3. El cuartil deriva de su cociente.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Trazabilidad de E0 a los resultados del EDA</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html",
+    "href": "entregas/E2_EDA/uso_ia.html",
+    "title": "18  Uso de herramientas de inteligencia artificial",
+    "section": "",
+    "text": "18.1 Alcance y responsabilidad del trabajo\nEsta primera sección documenta el uso de inteligencia artificial durante las actividades de integración, normalización y control de calidad de datos, correspondientes a la participación del equipo en la entrega E2.\nLa organización de las actividades, la coordinación de los archivos, la ejecución de las consultas en BigQuery, el análisis de las salidas y la aceptación de las decisiones de tratamiento estuvieron a cargo del integrante responsable. Las decisiones sobre conservación de registros, claves de relación, tratamiento de excepciones y alcance de las conclusiones se revisaron con los datos del proyecto.\nSe utilizó ChatGPT (OpenAI, GPT-6) como herramienta de apoyo para resolver dudas técnicas, contrastar explicaciones y revisar consultas SQL, organizar la documentación del notebook y colaborar en la redacción de las páginas de Quarto. Su intervención no sustituyó el trabajo práctico en BigQuery ni la revisión de los resultados por parte del integrante responsable.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#alcance-y-responsabilidad-del-trabajo",
+    "href": "entregas/E2_EDA/uso_ia.html#alcance-y-responsabilidad-del-trabajo",
+    "title": "18  Uso de herramientas de inteligencia artificial",
+    "section": "",
+    "text": "ImportanteAutoría, supervisión y transparencia\n\n\n\nLa dirección y las decisiones finales del trabajo correspondieron al integrante responsable. La IA participó en propuestas de algunos fragmentos de SQL, además de responder dudas. Por esta razón, no se presenta el código ni la redacción como si hubieran sido producidos íntegramente sin asistencia.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#registro-de-uso",
+    "href": "entregas/E2_EDA/uso_ia.html#registro-de-uso",
+    "title": "18  Uso de herramientas de inteligencia artificial",
+    "section": "18.2 Registro de uso",
+    "text": "18.2 Registro de uso\n\n\n\n\n\n\n\n\nActividad\nTipo de apoyo de IA\nResponsabilidad y comprobación\n\n\n\n\nComprensión del ETL y de las fuentes\nExplicaciones sobre staging, normalización, vistas, granularidad y relaciones entre fuentes\nEl responsable determinó la organización de las fuentes y aplicó los conceptos al proyecto\n\n\nConsultas de exploración y normalización\nAclaración de sintaxis, sugerencias, revisión de algunas consultas SQL\nSe ejecutaron consultas en BigQuery y se examinaron resultados antes de aceptar decisiones\n\n\nNotebook técnico\nApoyo para ordenar exploraciones, resultados e interpretaciones en el archivo .ipynb\nSe verifico que todas las consultas fueran correspondientes a lo que el alumno planteo.\n\n\nDocumentación en Quarto\nRevisión de borradores para preparacion.qmd y pipeline.qmd, a partir del trabajo y las cifras del proyecto\nEl integrante incorporó los archivos al repositorio, revisó el contenido y comprobó su visualización en Quarto\n\n\n\n\n18.2.1 Apoyo en la interpretación de fuentes y diccionarios de datos\nSe utilizó ChatGPT como herramienta de consulta y apoyo técnico para comprender la estructura y las convenciones de codificación de las fuentes de información utilizadas en el proyecto: Defunciones INEGI, Egresos Hospitalarios DGIS, Afecciones DGIS y Proyecciones de Población CONAPO.\nLa asistencia se concentró principalmente en los siguientes aspectos:\n\nInterpretación de campos y códigos: comprensión del significado de variables, valores especiales y convenciones particulares utilizadas en los conjuntos de datos.\nCodificación geográfica: revisión de las claves de entidades federativas, municipios y localidades, así como de las diferencias en su representación entre INEGI, DGIS y CONAPO.\nInterpretación de Afecciones: comprensión de los campos ID, AFEC y NUMAFEC, identificando cómo se registran múltiples afecciones para un mismo egreso hospitalario y su diferencia respecto al diagnóstico principal.\nVariables demográficas: revisión de las distintas representaciones de edad y sexo, incluyendo unidades de edad, códigos especiales y grupos quinquenales.\nVariables temporales: comprensión de las diferencias entre los años de registro, ocurrencia y edición de las fuentes.\nCodificación de enfermedades: aclaración del significado de la clasificación CIE-10 y de los campos utilizados para registrar diagnósticos y causas de defunción.\n\nEste apoyo permitió aclarar dudas sobre la interpretación de los datos y evaluar las posibles reglas de normalización.\nLa organización del trabajo, la revisión de los resultados obtenidos en BigQuery, la selección de las decisiones aplicadas y la supervisión de las transformaciones estuvieron a cargo del integrante responsable. Las explicaciones y propuestas proporcionadas por ChatGPT se utilizaron como apoyo y se contrastaron con los datos disponibles, sin considerarlas automáticamente correctas ni sustituir las comprobaciones realizadas durante el proyecto.\nLa utilización de esta herramienta no implicó una validación exhaustiva de todos los catálogos oficiales de las fuentes; las verificaciones no realizadas quedaron identificadas como limitaciones del proceso.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
+  },
+  {
+    "objectID": "entregas/E2_EDA/uso_ia.html#alcance-de-este-registro",
+    "href": "entregas/E2_EDA/uso_ia.html#alcance-de-este-registro",
+    "title": "18  Uso de herramientas de inteligencia artificial",
+    "section": "18.3 Alcance de este registro",
+    "text": "18.3 Alcance de este registro\nEsta declaración corresponde únicamente a las actividades aquí descritas. Para cumplir con el registro general de la entrega E2, cada integrante deberá añadir el uso de IA que haya tenido en el EDA, la limpieza y reducción, la carga del DW/DataMart, la automatización o los demás documentos, según corresponda. No se presupone que otras personas hayan utilizado —o no— herramientas de inteligencia artificial.",
+    "crumbs": [
+      "E2 - EDA y Preparación de Datos",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Uso de herramientas de inteligencia artificial</span>"
+    ]
   }
 ]
