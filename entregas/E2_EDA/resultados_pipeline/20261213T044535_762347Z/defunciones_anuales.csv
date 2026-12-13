@@ -1,0 +1,9 @@
+edicion,defunciones,registro_no_numerico_o_nulo,registro_distinto_edicion,ocurrencia_no_numerica_o_nula,fuera_periodo,mismo_anio,otro_anio_en_periodo,ocurrencia_posterior_registro,causa_vacia,categorias_observadas,revisar_residencia,sexo_fuera_1_2,edad_no_numerica_o_nula
+2012,70000,0,0,0,1694,68306,0,15,0,854,257,70,0
+2013,70000,0,0,0,259,68202,1539,16,0,845,259,31,0
+2014,70000,0,0,0,207,68252,1541,23,0,861,245,28,0
+2015,70000,0,0,0,138,68424,1438,11,0,858,252,31,0
+2016,70000,0,0,0,114,68610,1276,11,0,840,236,44,0
+2017,70000,0,0,0,90,68618,1292,14,0,837,1011,42,0
+2018,70000,0,0,0,107,68297,1596,32,0,843,2054,30,0
+2019,70000,0,0,0,83,68244,1673,15,0,842,1314,37,0

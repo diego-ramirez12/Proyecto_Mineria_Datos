@@ -1,0 +1,1381 @@
+table_name,view_definition
+afecciones_normalizadas,"WITH numeradas AS (
+  SELECT
+    *,
+
+    ROW_NUMBER() OVER (
+      PARTITION BY
+        anio_edicion,
+        id_egreso,
+        numafec,
+        codigo_afeccion
+
+      ORDER BY
+        afec_original,
+        numafec_original
+    ) AS numero_fila
+
+  FROM
+    `proyectomineria-511105.preparado.afecciones_vinculadas`
+)
+
+SELECT
+  anio_edicion,
+  id_egreso,
+
+  numafec,
+  numafec_original,
+
+  afec_original,
+  codigo_afeccion AS codigo_cie10,
+
+  CASE
+    WHEN REGEXP_CONTAINS(
+      codigo_afeccion,
+      r'^[A-Z][0-9]{2}[A-Z0-9]?$'
+    )
+      THEN 'PATRON_VALIDO'
+
+    ELSE 'REVISAR_CODIGO'
+  END AS estado_codigo
+
+FROM numeradas
+
+WHERE numero_fila = 1"
+afecciones_vinculadas,"WITH egresos_muestra AS (
+  SELECT DISTINCT
+    CAST(_TABLE_SUFFIX AS INT64) AS anio_edicion,
+    NULLIF(TRIM(ID), '') AS id_egreso
+
+  FROM `proyectomineria-511105.staging.Egresos_*`
+
+  WHERE _TABLE_SUFFIX IN (
+    '2012','2013','2014','2015',
+    '2016','2017','2018','2019'
+  )
+),
+
+-- 2. Normalizar campos básicos de Afecciones.
+afecciones AS (
+  SELECT
+    CAST(_TABLE_SUFFIX AS INT64) AS anio_edicion,
+
+    NULLIF(TRIM(ID), '') AS id_egreso,
+
+    AFEC AS afec_original,
+
+    UPPER(TRIM(AFEC)) AS codigo_afeccion,
+
+    NUMAFEC AS numafec_original,
+
+    SAFE_CAST(TRIM(NUMAFEC) AS INT64)
+      AS numafec
+
+  FROM `proyectomineria-511105.staging.Afecciones_*`
+
+  WHERE _TABLE_SUFFIX IN (
+    '2012','2013','2014','2015',
+    '2016','2017','2018','2019'
+  )
+)
+
+-- 3. Conservar solo las afecciones relacionadas
+-- con los egresos de nuestra muestra.
+SELECT
+  a.*
+
+FROM afecciones a
+
+INNER JOIN egresos_muestra e
+  ON a.anio_edicion = e.anio_edicion
+ AND a.id_egreso = e.id_egreso"
+conapo_edad_normalizada,"WITH base AS (
+  SELECT
+    anio,
+    clave_entidad,
+    clave_municipio,
+    NOM_ENT AS nombre_entidad,
+    NOM_MUN AS nombre_municipio,
+    sexo_normalizado,
+    POB_TOTAL AS poblacion_total_sexo,
+
+    POB_00_04,
+    POB_05_09,
+    POB_010_014,
+    POB_015_019,
+    POB_20_24,
+    POB_25_29,
+    POB_30_34,
+    POB_35_39,
+    POB_40_44,
+    POB_45_49,
+    POB_50_54,
+    POB_55_59,
+    POB_60_64,
+    POB_65_69,
+    POB_70_74,
+    POB_75_79,
+    POB_80_84,
+    POB_85_MM
+
+  FROM
+    `proyectomineria-511105.preparado.conapo_sexo_normalizado`
+),
+
+grupos AS (
+  SELECT
+    *
+  FROM base
+  UNPIVOT INCLUDE NULLS (
+    poblacion FOR columna_edad IN (
+      POB_00_04,
+      POB_05_09,
+      POB_010_014,
+      POB_015_019,
+      POB_20_24,
+      POB_25_29,
+      POB_30_34,
+      POB_35_39,
+      POB_40_44,
+      POB_45_49,
+      POB_50_54,
+      POB_55_59,
+      POB_60_64,
+      POB_65_69,
+      POB_70_74,
+      POB_75_79,
+      POB_80_84,
+      POB_85_MM
+    )
+  )
+)
+
+SELECT
+  anio,
+  clave_entidad,
+  clave_municipio,
+  nombre_entidad,
+  nombre_municipio,
+  sexo_normalizado,
+
+  CASE columna_edad
+    WHEN 'POB_00_04'   THEN '0-4'
+    WHEN 'POB_05_09'   THEN '5-9'
+    WHEN 'POB_010_014' THEN '10-14'
+    WHEN 'POB_015_019' THEN '15-19'
+    WHEN 'POB_20_24'   THEN '20-24'
+    WHEN 'POB_25_29'   THEN '25-29'
+    WHEN 'POB_30_34'   THEN '30-34'
+    WHEN 'POB_35_39'   THEN '35-39'
+    WHEN 'POB_40_44'   THEN '40-44'
+    WHEN 'POB_45_49'   THEN '45-49'
+    WHEN 'POB_50_54'   THEN '50-54'
+    WHEN 'POB_55_59'   THEN '55-59'
+    WHEN 'POB_60_64'   THEN '60-64'
+    WHEN 'POB_65_69'   THEN '65-69'
+    WHEN 'POB_70_74'   THEN '70-74'
+    WHEN 'POB_75_79'   THEN '75-79'
+    WHEN 'POB_80_84'   THEN '80-84'
+    WHEN 'POB_85_MM'   THEN '85+'
+  END AS grupo_edad,
+
+  poblacion,
+  poblacion_total_sexo,
+
+  CASE
+    WHEN poblacion IS NULL THEN 'POBLACION_NULA'
+    WHEN poblacion < 0 THEN 'POBLACION_NEGATIVA'
+    ELSE 'NORMALIZADA'
+  END AS estado_edad
+
+FROM grupos"
+conapo_geografia_normalizada,"WITH base AS (
+  SELECT
+    t.*,
+
+    SAFE_CAST(
+      TRIM(CAST(ANO AS STRING)) AS INT64
+    ) AS anio_num,
+
+    SAFE_CAST(
+      TRIM(CAST(CLAVE_ENT AS STRING)) AS INT64
+    ) AS entidad_num,
+
+    SAFE_CAST(
+      TRIM(CAST(CLAVE AS STRING)) AS INT64
+    ) AS municipio_clave_num
+
+  FROM `proyectomineria-511105.staging.CONAPO_quinquenal` t
+),
+
+formato AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN municipio_clave_num BETWEEN 0 AND 99999
+      THEN FORMAT('%05d', municipio_clave_num)
+      ELSE NULL
+    END AS cvegeo_candidata
+
+  FROM base
+),
+
+normalizados AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN entidad_num BETWEEN 1 AND 32
+      THEN FORMAT('%02d', entidad_num)
+      ELSE NULL
+    END AS entidad_normalizada,
+
+    CASE
+      WHEN entidad_num BETWEEN 1 AND 32
+        AND SUBSTR(cvegeo_candidata, 1, 2)
+            = FORMAT('%02d', entidad_num)
+
+        AND SAFE_CAST(
+          SUBSTR(cvegeo_candidata, 3, 3)
+          AS INT64
+        ) BETWEEN 1 AND 998
+
+      THEN cvegeo_candidata
+      ELSE NULL
+    END AS municipio_normalizado
+
+  FROM formato
+)
+
+SELECT
+  * EXCEPT (
+    anio_num,
+    entidad_num,
+    municipio_clave_num,
+    cvegeo_candidata,
+    entidad_normalizada,
+    municipio_normalizado
+  ),
+
+  anio_num AS anio,
+
+  entidad_normalizada AS clave_entidad,
+
+  municipio_normalizado AS clave_municipio,
+
+  CASE
+    WHEN anio_num NOT BETWEEN 2012 AND 2019
+      OR anio_num IS NULL
+      THEN 'ANIO_FUERA_PERIODO'
+
+    WHEN entidad_normalizada IS NULL
+      THEN 'ENTIDAD_INVALIDA'
+
+    WHEN cvegeo_candidata IS NULL
+      THEN 'CLAVE_MUNICIPAL_INVALIDA'
+
+    WHEN SUBSTR(cvegeo_candidata, 1, 2)
+         != entidad_normalizada
+      THEN 'ENTIDAD_NO_COINCIDE'
+
+    WHEN municipio_normalizado IS NULL
+      THEN 'MUNICIPIO_INVALIDO'
+
+    ELSE 'NORMALIZADO'
+  END AS estado_geografico
+
+FROM normalizados"
+conapo_integrado,"SELECT
+  anio,
+
+  -- Año poblacional para relacionar con los eventos.
+  anio AS anio_analisis,
+
+  -- Geografía normalizada.
+  clave_entidad,
+  clave_municipio,
+  nombre_entidad,
+  nombre_municipio,
+
+  -- Variables demográficas.
+  sexo_normalizado,
+  grupo_edad,
+
+  -- Población del grupo quinquenal.
+  poblacion,
+
+  -- Total poblacional del municipio y sexo.
+  poblacion_total_sexo,
+
+  -- Indicador de calidad.
+  estado_edad
+
+FROM
+  `proyectomineria-511105.preparado.conapo_edad_normalizada`"
+conapo_sexo_normalizado,"SELECT
+  g.*,
+
+  CASE UPPER(TRIM(CAST(SEXO AS STRING)))
+    WHEN 'HOMBRES' THEN '1'
+    WHEN 'MUJERES' THEN '2'
+    ELSE NULL
+  END AS sexo_normalizado,
+
+  CASE
+    WHEN UPPER(TRIM(CAST(SEXO AS STRING)))
+      IN ('HOMBRES', 'MUJERES')
+    THEN 'NORMALIZADO'
+    ELSE 'SEXO_NO_RECONOCIDO'
+  END AS estado_sexo
+
+FROM
+  `proyectomineria-511105.preparado.conapo_geografia_normalizada` g"
+defunciones_causa_normalizada,"WITH base AS (
+  SELECT
+    CAST(CONCAT('20', _TABLE_SUFFIX) AS INT64)
+      AS anio_edicion,
+
+    t.*,
+
+    -- Homologar espacios y mayúsculas.
+    NULLIF(
+      UPPER(TRIM(causa_def)),
+      ''
+    ) AS causa_cie10
+
+  FROM
+    `proyectomineria-511105.staging.Defunciones_generales_muestra_*` t
+
+  WHERE _TABLE_SUFFIX IN (
+    '12','13','14','15',
+    '16','17','18','19'
+  )
+)
+
+-- 2. Generar campos normalizados.
+SELECT
+  *,
+
+  -- Primeros tres caracteres: categoría CIE-10.
+  SUBSTR(causa_cie10, 1, 3)
+    AS categoria_cie10,
+
+  -- Cuarto carácter: subcategoría, si existe.
+  CASE
+    WHEN REGEXP_CONTAINS(
+      causa_cie10,
+      r'^[A-Z][0-9]{2}[A-Z0-9]$'
+    )
+    THEN SUBSTR(causa_cie10, 4, 1)
+    ELSE NULL
+  END AS subcategoria_cie10,
+
+  CASE
+    WHEN causa_cie10 IS NULL
+      THEN 'CAUSA_NO_ESPECIFICADA'
+
+    WHEN REGEXP_CONTAINS(
+      causa_cie10,
+      r'^[A-Z][0-9]{2}[A-Z0-9]?$'
+    )
+      THEN 'PATRON_VALIDO'
+
+    ELSE 'REVISAR_CODIGO'
+  END AS estado_cie10
+
+FROM base"
+defunciones_edad_normalizada,"WITH base AS (
+  SELECT
+    CAST(CONCAT('20', _TABLE_SUFFIX) AS INT64)
+      AS anio_fuente,
+    t.*
+  FROM
+    `proyectomineria-511105.staging.Defunciones_generales_muestra_*` t
+  WHERE _TABLE_SUFFIX IN (
+    '12','13','14','15',
+    '16','17','18','19'
+  )
+),
+
+limpios AS (
+  SELECT
+    *,
+    SAFE_CAST(
+      TRIM(CAST(EDAD AS STRING)) AS INT64
+    ) AS edad_codigo
+  FROM base
+),
+
+interpretados AS (
+  SELECT
+    *,
+
+    CASE
+      -- Edades inferiores a un año.
+      WHEN edad_codigo BETWEEN 1001 AND 1023
+        OR edad_codigo BETWEEN 2001 AND 2029
+        OR edad_codigo BETWEEN 3001 AND 3011
+        OR edad_codigo IN (1097, 1098, 2098, 3098)
+      THEN 0
+
+      -- Edades expresadas en años.
+      WHEN edad_codigo BETWEEN 4001 AND 4120
+      THEN edad_codigo - 4000
+
+      -- Edad no especificada u otros valores.
+      ELSE NULL
+    END AS edad_anios
+
+  FROM limpios
+)
+
+SELECT
+  * EXCEPT (edad_codigo),
+
+  CASE
+    WHEN edad_anios BETWEEN 0 AND 84
+    THEN FORMAT(
+      '%d-%d',
+      DIV(edad_anios, 5) * 5,
+      DIV(edad_anios, 5) * 5 + 4
+    )
+
+    WHEN edad_anios >= 85
+    THEN '85+'
+
+    ELSE NULL
+  END AS grupo_edad,
+
+  CASE
+    WHEN edad_codigo = 4998
+    THEN 'NO_ESPECIFICADA'
+
+    WHEN edad_anios IS NOT NULL
+    THEN 'NORMALIZADA'
+
+    ELSE 'FUERA_DE_DICCIONARIO'
+  END AS estado_edad
+
+FROM interpretados"
+defunciones_geografia_normalizada,"WITH base AS (
+  SELECT
+    CAST(CONCAT('20', _TABLE_SUFFIX) AS INT64)
+      AS anio_fuente,
+    t.*
+  FROM
+    `proyectomineria-511105.staging.Defunciones_generales_muestra_*` t
+
+  WHERE _TABLE_SUFFIX IN (
+    '12', '13', '14', '15',
+    '16', '17', '18', '19'
+  )
+),
+
+limpios AS (
+  SELECT
+    *,
+    SAFE_CAST(TRIM(ENT_RESID) AS INT64) AS ent_num,
+    SAFE_CAST(TRIM(MUN_RESID) AS INT64) AS mun_num
+  FROM base
+),
+
+candidatos AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN ent_num BETWEEN 1 AND 32
+       AND mun_num BETWEEN 1 AND 998
+      THEN FORMAT('%02d%03d', ent_num, mun_num)
+      ELSE NULL
+    END AS cvegeo_candidata
+
+  FROM limpios
+),
+
+catalogo_conapo AS (
+  SELECT
+    SAFE_CAST(CAST(ANO AS STRING) AS INT64) AS anio,
+
+    LPAD(
+      TRIM(CAST(CLAVE AS STRING)),
+      5, '0'
+    ) AS cvegeo,
+
+    MAX(TRIM(CAST(NOM_MUN AS STRING)))
+      AS nombre_municipio
+
+  FROM `proyectomineria-511105.staging.CONAPO_quinquenal`
+
+  GROUP BY anio, cvegeo
+)
+
+SELECT
+  d.* EXCEPT(
+    ent_num,
+    mun_num,
+    cvegeo_candidata
+  ),
+
+  CASE
+    WHEN d.ent_num BETWEEN 1 AND 32
+    THEN FORMAT('%02d', d.ent_num)
+    ELSE NULL
+  END AS clave_entidad,
+
+  c.cvegeo AS clave_municipio,
+
+  c.nombre_municipio,
+
+  CASE
+    WHEN d.ent_num IS NULL
+      OR d.ent_num NOT BETWEEN 1 AND 32
+      THEN 'ENTIDAD_ESPECIAL_O_INVALIDA'
+
+    WHEN d.mun_num = 999
+      THEN 'MUNICIPIO_NO_ESPECIFICADO'
+
+    WHEN d.mun_num IS NULL
+      OR d.mun_num NOT BETWEEN 1 AND 998
+      THEN 'MUNICIPIO_OTRO_CODIGO'
+
+    WHEN c.cvegeo IS NULL
+      THEN 'SIN_CORRESPONDENCIA_CONAPO'
+
+    ELSE 'CON_CORRESPONDENCIA_CONAPO'
+  END AS estado_geografico
+
+FROM candidatos d
+
+LEFT JOIN catalogo_conapo c
+  ON d.anio_fuente = c.anio
+  AND d.cvegeo_candidata = c.cvegeo"
+defunciones_integradas,"WITH catalogo_conapo AS (
+  -- Mismo catálogo y misma regla de concordancia geográfica que
+  -- preparado.defunciones_geografia_normalizada.
+  SELECT
+    SAFE_CAST(CAST(ANO AS STRING) AS INT64) AS anio,
+    LPAD(TRIM(CAST(CLAVE AS STRING)), 5, '0') AS cvegeo,
+    MAX(TRIM(CAST(NOM_MUN AS STRING))) AS nombre_municipio
+  FROM `proyectomineria-511105.staging.CONAPO_quinquenal`
+  GROUP BY anio, cvegeo
+),
+
+base AS (
+  SELECT
+    CAST(CONCAT('20', _TABLE_SUFFIX) AS INT64) AS anio_edicion,
+    t.*,
+
+    -- Geografía (residencia, no registro).
+    SAFE_CAST(TRIM(ENT_RESID) AS INT64) AS ent_num,
+    SAFE_CAST(TRIM(MUN_RESID) AS INT64) AS mun_num,
+
+    -- Edad: INEGI codifica la unidad en el primer dígito.
+    SAFE_CAST(TRIM(CAST(EDAD AS STRING)) AS INT64) AS edad_codigo,
+
+    -- Tiempo: 9999 significa año no especificado.
+    SAFE_CAST(NULLIF(TRIM(ANIO_OCUR), '9999') AS INT64)
+      AS anio_ocurrencia,
+    SAFE_CAST(NULLIF(TRIM(ANIO_REGIS), '9999') AS INT64)
+      AS anio_registro,
+    SAFE_CAST(NULLIF(TRIM(ANIO_NACIM), '9999') AS INT64)
+      AS anio_nacimiento,
+
+    -- Causa: conservar causa_def original.
+    NULLIF(UPPER(TRIM(causa_def)), '') AS causa_cie10
+  FROM `proyectomineria-511105.staging.Defunciones_generales_muestra_*` t
+  WHERE _TABLE_SUFFIX IN ('12','13','14','15','16','17','18','19')
+),
+
+transformaciones AS (
+  SELECT
+    *,
+    CASE
+      WHEN ent_num BETWEEN 1 AND 32
+       AND mun_num BETWEEN 1 AND 998
+      THEN FORMAT('%02d%03d', ent_num, mun_num)
+      ELSE NULL
+    END AS cvegeo_candidata,
+
+    CASE
+      WHEN edad_codigo BETWEEN 1001 AND 1023
+        OR edad_codigo BETWEEN 2001 AND 2029
+        OR edad_codigo BETWEEN 3001 AND 3011
+        OR edad_codigo IN (1097, 1098, 2098, 3098)
+      THEN 0
+      WHEN edad_codigo BETWEEN 4001 AND 4120
+      THEN edad_codigo - 4000
+      ELSE NULL
+    END AS edad_anios,
+
+    CASE
+      WHEN anio_nacimiento IS NOT NULL
+       AND anio_ocurrencia IS NOT NULL
+       AND (
+         anio_nacimiento > anio_ocurrencia
+         OR (
+           edad_codigo BETWEEN 4001 AND 4120
+           AND anio_ocurrencia - anio_nacimiento
+               NOT IN (edad_codigo - 4000, edad_codigo - 3999)
+         )
+       )
+      THEN TRUE
+      ELSE FALSE
+    END AS alerta_coherencia
+  FROM base
+),
+
+clasificados AS (
+  SELECT
+    d.* EXCEPT (ent_num, mun_num, cvegeo_candidata, edad_codigo),
+
+    -- Geografía (reglas ya validadas por el equipo).
+    CASE
+      WHEN d.ent_num BETWEEN 1 AND 32
+      THEN FORMAT('%02d', d.ent_num)
+      ELSE NULL
+    END AS clave_entidad,
+    c.cvegeo AS clave_municipio,
+    c.nombre_municipio,
+    CASE
+      WHEN d.ent_num IS NULL OR d.ent_num NOT BETWEEN 1 AND 32
+      THEN 'ENTIDAD_ESPECIAL_O_INVALIDA'
+      WHEN d.mun_num = 999
+      THEN 'MUNICIPIO_NO_ESPECIFICADO'
+      WHEN d.mun_num IS NULL OR d.mun_num NOT BETWEEN 1 AND 998
+      THEN 'MUNICIPIO_OTRO_CODIGO'
+      WHEN c.cvegeo IS NULL
+      THEN 'SIN_CORRESPONDENCIA_CONAPO'
+      ELSE 'CON_CORRESPONDENCIA_CONAPO'
+    END AS estado_geografico,
+
+    -- Sexo: códigos INEGI ya contrastados con DGIS y CONAPO.
+    -- 9 se conserva como no especificado (nunca se imputa a 1 ni a 2).
+    CASE
+      WHEN TRIM(d.SEXO) IN ('1', '2', '9') THEN TRIM(d.SEXO)
+      ELSE NULL
+    END AS sexo_normalizado,
+    CASE
+      WHEN TRIM(d.SEXO) IN ('1', '2') THEN 'CONOCIDO'
+      WHEN TRIM(d.SEXO) = '9' THEN 'NO_ESPECIFICADO'
+      ELSE 'FUERA_DICCIONARIO'
+    END AS estado_sexo,
+
+    -- Edad (mismos intervalos de 5 años y 85+).
+    CASE
+      WHEN d.edad_anios BETWEEN 0 AND 84
+      THEN FORMAT(
+        '%d-%d',
+        DIV(d.edad_anios, 5) * 5,
+        DIV(d.edad_anios, 5) * 5 + 4
+      )
+      WHEN d.edad_anios >= 85 THEN '85+'
+      ELSE NULL
+    END AS grupo_edad,
+    CASE
+      WHEN d.edad_codigo = 4998 THEN 'NO_ESPECIFICADA'
+      WHEN d.edad_anios IS NOT NULL THEN 'NORMALIZADA'
+      ELSE 'FUERA_DE_DICCIONARIO'
+    END AS estado_edad,
+
+    -- Tiempo (misma clasificación y priorización ya validadas).
+    CASE
+      WHEN d.anio_ocurrencia IS NULL
+        THEN 'OCURRENCIA_NO_ESPECIFICADA'
+      WHEN d.anio_registro IS NULL
+        THEN 'REGISTRO_NO_ESPECIFICADO'
+      WHEN d.anio_ocurrencia > d.anio_registro
+        THEN 'OCURRENCIA_POSTERIOR_REGISTRO'
+      WHEN d.alerta_coherencia
+        THEN 'INCONSISTENCIA_TEMPORAL'
+      WHEN d.anio_ocurrencia NOT BETWEEN 2012 AND 2019
+        THEN 'FUERA_DEL_PERIODO'
+      WHEN d.anio_ocurrencia < d.anio_registro
+        THEN 'REGISTRO_TARDIO_EN_PERIODO'
+      ELSE 'MISMO_ANIO_EN_PERIODO'
+    END AS estado_temporal,
+
+    -- Causa básica CIE-10.
+    SUBSTR(d.causa_cie10, 1, 3) AS categoria_cie10,
+    CASE
+      WHEN REGEXP_CONTAINS(
+        d.causa_cie10, r'^[A-Z][0-9]{2}[A-Z0-9]$'
+      )
+      THEN SUBSTR(d.causa_cie10, 4, 1)
+      ELSE NULL
+    END AS subcategoria_cie10,
+    CASE
+      WHEN d.causa_cie10 IS NULL THEN 'CAUSA_NO_ESPECIFICADA'
+      WHEN REGEXP_CONTAINS(
+        d.causa_cie10, r'^[A-Z][0-9]{2}[A-Z0-9]?$'
+      ) THEN 'PATRON_VALIDO'
+      ELSE 'REVISAR_CODIGO'
+    END AS estado_cie10
+  FROM transformaciones d
+  LEFT JOIN catalogo_conapo c
+    ON d.anio_edicion = c.anio
+   AND d.cvegeo_candidata = c.cvegeo
+)
+
+SELECT
+  *,
+  CASE
+    WHEN estado_temporal IN (
+      'MISMO_ANIO_EN_PERIODO',
+      'REGISTRO_TARDIO_EN_PERIODO'
+    ) THEN anio_ocurrencia
+    ELSE NULL
+  END AS anio_analisis
+FROM clasificados"
+defunciones_tiempo_normalizado,"WITH base AS (
+  SELECT
+    CAST(CONCAT('20', _TABLE_SUFFIX) AS INT64)
+      AS anio_edicion,
+
+    t.*,
+
+    SAFE_CAST(
+      NULLIF(TRIM(ANIO_OCUR), '9999') AS INT64
+    ) AS anio_ocurrencia,
+
+    SAFE_CAST(
+      NULLIF(TRIM(ANIO_REGIS), '9999') AS INT64
+    ) AS anio_registro,
+
+    SAFE_CAST(
+      NULLIF(TRIM(ANIO_NACIM), '9999') AS INT64
+    ) AS anio_nacimiento,
+
+    SAFE_CAST(TRIM(EDAD) AS INT64)
+      AS edad_codigo
+
+  FROM
+    `proyectomineria-511105.staging.Defunciones_generales_muestra_*` t
+
+  WHERE _TABLE_SUFFIX IN (
+    '12', '13', '14', '15',
+    '16', '17', '18', '19'
+  )
+),
+
+-- 2. Comprobar la coherencia cronológica.
+revision AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN anio_nacimiento IS NOT NULL
+       AND anio_ocurrencia IS NOT NULL
+       AND (
+         -- Nacimiento posterior a la muerte.
+         anio_nacimiento > anio_ocurrencia
+
+         OR (
+           -- Comprobar edad expresada en años.
+           edad_codigo BETWEEN 4001 AND 4120
+
+           AND anio_ocurrencia - anio_nacimiento
+             NOT IN (
+               edad_codigo - 4000,
+               edad_codigo - 3999
+             )
+         )
+       )
+      THEN TRUE
+      ELSE FALSE
+    END AS alerta_coherencia
+
+  FROM base
+),
+
+-- 3. Clasificar las defunciones.
+clasificados AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN anio_ocurrencia IS NULL
+        THEN 'OCURRENCIA_NO_ESPECIFICADA'
+
+      WHEN anio_registro IS NULL
+        THEN 'REGISTRO_NO_ESPECIFICADO'
+
+      WHEN anio_ocurrencia > anio_registro
+        THEN 'OCURRENCIA_POSTERIOR_REGISTRO'
+
+      WHEN alerta_coherencia
+        THEN 'INCONSISTENCIA_TEMPORAL'
+
+      WHEN anio_ocurrencia NOT BETWEEN 2012 AND 2019
+        THEN 'FUERA_DEL_PERIODO'
+
+      WHEN anio_ocurrencia < anio_registro
+        THEN 'REGISTRO_TARDIO_EN_PERIODO'
+
+      ELSE 'MISMO_ANIO_EN_PERIODO'
+    END AS estado_temporal
+
+  FROM revision
+)
+
+-- 4. Generar el año de análisis.
+SELECT
+  * EXCEPT (edad_codigo),
+
+  CASE
+    WHEN estado_temporal IN (
+      'MISMO_ANIO_EN_PERIODO',
+      'REGISTRO_TARDIO_EN_PERIODO'
+    )
+    THEN anio_ocurrencia
+    ELSE NULL
+  END AS anio_analisis
+
+FROM clasificados"
+egresos_diagnosticos_normalizados,"WITH base AS (
+  SELECT
+    CAST(_TABLE_SUFFIX AS INT64) AS anio_edicion,
+    TRIM(ID) AS id_egreso,
+
+    DIAG_INI AS diag_ini_original,
+    AFECPRIN AS afecprin_original,
+
+    UPPER(TRIM(DIAG_INI)) AS diag_ini_limpio,
+    UPPER(TRIM(AFECPRIN)) AS afecprin_limpio
+
+  FROM `proyectomineria-511105.staging.Egresos_*`
+
+  WHERE _TABLE_SUFFIX IN (
+    '2012','2013','2014','2015',
+    '2016','2017','2018','2019'
+  )
+),
+
+normalizados AS (
+  SELECT
+    *,
+
+    -- Eliminamos únicamente un punto final sobrante.
+    REGEXP_REPLACE(
+      diag_ini_limpio, r'\.$', ''
+    ) AS diag_ini_cie10,
+
+    REGEXP_REPLACE(
+      afecprin_limpio, r'\.$', ''
+    ) AS afecprin_cie10
+
+  FROM base
+)
+
+SELECT
+  anio_edicion,
+  id_egreso,
+
+  diag_ini_original,
+  afecprin_original,
+
+  diag_ini_cie10,
+  afecprin_cie10,
+
+  CASE
+    WHEN NOT REGEXP_CONTAINS(
+      diag_ini_cie10,
+      r'^[A-Z][0-9]{2}[A-Z0-9]?$'
+    )
+      THEN 'REVISAR_CODIGO'
+
+    WHEN diag_ini_limpio != diag_ini_cie10
+      THEN 'FORMATO_AJUSTADO'
+
+    ELSE 'PATRON_VALIDO'
+  END AS estado_diag_ini,
+
+  CASE
+    WHEN NOT REGEXP_CONTAINS(
+      afecprin_cie10,
+      r'^[A-Z][0-9]{2}[A-Z0-9]?$'
+    )
+      THEN 'REVISAR_CODIGO'
+
+    WHEN afecprin_limpio != afecprin_cie10
+      THEN 'FORMATO_AJUSTADO'
+
+    ELSE 'PATRON_VALIDO'
+  END AS estado_afecprin
+
+FROM normalizados"
+egresos_edad_normalizada,"WITH base AS (
+  SELECT 2012 AS anio, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2012`
+  UNION ALL
+  SELECT 2013, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2013`
+  UNION ALL
+  SELECT 2014, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2014`
+  UNION ALL
+  SELECT 2015, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2015`
+  UNION ALL
+  SELECT 2016, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2016`
+  UNION ALL
+  SELECT 2017, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2017`
+  UNION ALL
+  SELECT 2018, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2018`
+  UNION ALL
+  SELECT 2019, ID, EDAD, CVEEDAD
+  FROM `proyectomineria-511105.staging.Egresos_2019`
+),
+
+limpios AS (
+  SELECT
+    anio,
+    TRIM(CAST(ID AS STRING)) AS id_egreso,
+    TRIM(CAST(EDAD AS STRING)) AS edad_original,
+    TRIM(CAST(CVEEDAD AS STRING)) AS unidad_original,
+    SAFE_CAST(EDAD AS INT64) AS edad,
+    SAFE_CAST(CVEEDAD AS INT64) AS unidad
+  FROM base
+),
+
+interpretados AS (
+  SELECT
+    *,
+    CASE
+      WHEN unidad = 0 AND edad BETWEEN 1 AND 23 THEN 0
+      WHEN unidad = 1 AND edad BETWEEN 1 AND 29 THEN 0
+      WHEN unidad = 2 AND edad BETWEEN 1 AND 11 THEN 0
+      WHEN unidad = 3 AND edad BETWEEN 1 AND 130 THEN edad
+      ELSE NULL
+    END AS edad_anios,
+
+    CASE
+      WHEN unidad = 9 AND edad = 999
+        THEN 'NO_ESPECIFICADA'
+      WHEN unidad IN (0, 1, 2) AND edad = 99
+        THEN 'NO_ESPECIFICADA'
+      WHEN unidad = 3 AND edad = 999
+        THEN 'NO_ESPECIFICADA'
+      WHEN (unidad = 0 AND edad BETWEEN 1 AND 23)
+        OR (unidad = 1 AND edad BETWEEN 1 AND 29)
+        OR (unidad = 2 AND edad BETWEEN 1 AND 11)
+        OR (unidad = 3 AND edad BETWEEN 1 AND 130)
+        THEN 'NORMALIZADA'
+      ELSE 'FUERA_DE_DICCIONARIO'
+    END AS estado_edad
+  FROM limpios
+)
+
+SELECT
+  anio,
+  id_egreso,
+  edad_original,
+  unidad_original,
+  edad_anios,
+
+  CASE
+    WHEN edad_anios BETWEEN 0 AND 84
+      THEN FORMAT(
+        '%d-%d',
+        DIV(edad_anios, 5) * 5,
+        DIV(edad_anios, 5) * 5 + 4
+      )
+    WHEN edad_anios BETWEEN 85 AND 130 THEN '85+'
+    ELSE NULL
+  END AS grupo_edad,
+
+  estado_edad
+FROM interpretados"
+egresos_geografia_normalizada,"WITH egresos_base AS (
+  SELECT 2012 AS anio, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2012`
+
+  UNION ALL
+  SELECT 2013, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2013`
+
+  UNION ALL
+  SELECT 2014, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2014`
+
+  UNION ALL
+  SELECT 2015, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2015`
+
+  UNION ALL
+  SELECT 2016, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2016`
+
+  UNION ALL
+  SELECT 2017, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2017`
+
+  UNION ALL
+  SELECT 2018, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2018`
+
+  UNION ALL
+  SELECT 2019, ID, ENTIDAD, MUNIC, LOC
+  FROM `proyectomineria-511105.staging.Egresos_2019`
+),
+
+-- 2. Limpiar espacios y convertir códigos para validación.
+limpios AS (
+  SELECT
+    anio,
+    TRIM(ID) AS id_egreso,
+    NULLIF(TRIM(ENTIDAD), '') AS entidad_original,
+    NULLIF(TRIM(MUNIC), '') AS municipio_original,
+    NULLIF(TRIM(LOC), '') AS localidad_original,
+
+    SAFE_CAST(TRIM(ENTIDAD) AS INT64) AS ent_num,
+    SAFE_CAST(TRIM(MUNIC) AS INT64) AS mun_num,
+    SAFE_CAST(TRIM(LOC) AS INT64) AS loc_num
+  FROM egresos_base
+),
+
+-- 3. Construir claves candidatas, incluida la regla
+--    para municipios duplicados como 006006.
+candidatos AS (
+  SELECT
+    *,
+
+    CASE
+      WHEN ent_num BETWEEN 1 AND 32
+        AND mun_num BETWEEN 1 AND 998
+        AND REGEXP_CONTAINS(
+          municipio_original, r'^[0-9]{1,3}$'
+        )
+      THEN FORMAT('%02d%03d', ent_num, mun_num)
+
+      WHEN ent_num BETWEEN 1 AND 32
+        AND REGEXP_CONTAINS(
+          municipio_original, r'^[0-9]{6}$'
+        )
+        AND SUBSTR(municipio_original, 1, 3)
+          = SUBSTR(municipio_original, 4, 3)
+        AND SAFE_CAST(
+          SUBSTR(municipio_original, 1, 3) AS INT64
+        ) BETWEEN 1 AND 998
+      THEN FORMAT(
+        '%02d%s',
+        ent_num,
+        SUBSTR(municipio_original, 1, 3)
+      )
+
+      ELSE NULL
+    END AS cvegeo_candidata,
+
+    CASE
+      WHEN ent_num BETWEEN 1 AND 32
+        AND mun_num BETWEEN 1 AND 998
+        AND REGEXP_CONTAINS(
+          municipio_original, r'^[0-9]{1,3}$'
+        )
+      THEN 'FORMATO_ORDINARIO'
+
+      WHEN ent_num BETWEEN 1 AND 32
+        AND REGEXP_CONTAINS(
+          municipio_original, r'^[0-9]{6}$'
+        )
+        AND SUBSTR(municipio_original, 1, 3)
+          = SUBSTR(municipio_original, 4, 3)
+        AND SAFE_CAST(
+          SUBSTR(municipio_original, 1, 3) AS INT64
+        ) BETWEEN 1 AND 998
+      THEN 'PATRON_DUPLICADO'
+
+      ELSE 'SIN_REGLA'
+    END AS metodo_clave
+  FROM limpios
+),
+
+-- 4. Obtener claves únicas por año desde CONAPO.
+catalogo_conapo AS (
+  SELECT
+    SAFE_CAST(TRIM(CAST(ANO AS STRING)) AS INT64)
+      AS anio,
+
+    LPAD(
+      TRIM(CAST(CLAVE AS STRING)), 5, '0'
+    ) AS cvegeo,
+
+    MAX(TRIM(CAST(NOM_MUN AS STRING)))
+      AS nombre_municipio
+
+  FROM `proyectomineria-511105.staging.CONAPO_quinquenal`
+
+  WHERE SAFE_CAST(
+    TRIM(CAST(ANO AS STRING)) AS INT64
+  ) BETWEEN 2012 AND 2019
+
+  GROUP BY anio, cvegeo
+)
+
+-- 5. Producir una fila normalizada por egreso.
+SELECT
+  e.anio,
+  e.id_egreso,
+
+  -- Valores originales para trazabilidad.
+  e.entidad_original,
+  e.municipio_original,
+  e.localidad_original,
+
+  -- Entidad normalizada.
+  CASE
+    WHEN e.ent_num BETWEEN 1 AND 32
+    THEN FORMAT('%02d', e.ent_num)
+    ELSE NULL
+  END AS clave_entidad,
+
+  -- Municipio normalizado solamente si coincide.
+  c.cvegeo AS clave_municipio,
+  c.nombre_municipio,
+
+  -- Método empleado para construir la clave.
+  e.metodo_clave,
+
+  -- Clasificación de calidad geográfica.
+  CASE
+    WHEN e.ent_num IS NULL
+      OR e.ent_num NOT BETWEEN 1 AND 32
+      THEN 'ENTIDAD_ESPECIAL_O_INVALIDA'
+
+    WHEN e.mun_num = 999
+      THEN 'MUNICIPIO_NO_ESPECIFICADO'
+
+    WHEN e.municipio_original IS NULL
+      THEN 'MUNICIPIO_SIN_DATO'
+
+    WHEN e.cvegeo_candidata IS NULL
+      THEN 'MUNICIPIO_SIN_REGLA'
+
+    WHEN c.cvegeo IS NULL
+      THEN 'SIN_CORRESPONDENCIA_CONAPO'
+
+    WHEN e.metodo_clave = 'PATRON_DUPLICADO'
+      THEN 'RECUPERADO_POR_DUPLICACION'
+
+    ELSE 'CON_CORRESPONDENCIA_CONAPO'
+  END AS estado_geografico,
+
+  -- Alerta informativa; no normalizamos LOC.
+  CASE
+    WHEN e.mun_num = 999
+      AND e.loc_num IS DISTINCT FROM 9999
+    THEN TRUE
+    ELSE FALSE
+  END AS alerta_localidad
+
+FROM candidatos e
+
+LEFT JOIN catalogo_conapo c
+  ON e.anio = c.anio
+  AND e.cvegeo_candidata = c.cvegeo"
+egresos_integrados,"WITH origen AS (
+  -- Extraemos solo columnas presentes en todas las ediciones.
+  -- Las tablas originales tienen esquemas distintos, así que evitamos SELECT *.
+  SELECT
+    CAST(_TABLE_SUFFIX AS INT64) AS anio_edicion,
+    TRIM(ID) AS id_egreso,
+    NULLIF(TRIM(SEXO), '') AS sexo_original
+  FROM `proyectomineria-511105.staging.Egresos_*`
+  WHERE _TABLE_SUFFIX IN (
+    '2012', '2013', '2014', '2015',
+    '2016', '2017', '2018', '2019'
+  )
+)
+SELECT
+  -- Identidad del egreso (única dentro de cada edición de la muestra).
+  o.anio_edicion,
+  o.id_egreso,
+
+  -- Sexo: 1 = hombres, 2 = mujeres, 9 = no especificado.
+  -- Se retiene 9; no debe confundirse con la población masculina/femenina.
+  o.sexo_original,
+  CASE
+    WHEN o.sexo_original IN ('1', '2', '9') THEN o.sexo_original
+    ELSE NULL
+  END AS sexo_normalizado,
+  CASE
+    WHEN o.sexo_original IN ('1', '2') THEN 'NORMALIZADO'
+    WHEN o.sexo_original = '9' THEN 'NO_ESPECIFICADO'
+    WHEN o.sexo_original IS NULL THEN 'SIN_DATO'
+    ELSE 'CODIGO_INESPERADO'
+  END AS estado_sexo,
+
+  -- Geografía (reglas y correspondencia CONAPO ya validadas).
+  g.entidad_original,
+  g.municipio_original,
+  g.localidad_original,
+  g.clave_entidad,
+  g.clave_municipio,
+  g.nombre_municipio,
+  g.metodo_clave,
+  g.estado_geografico,
+  g.alerta_localidad,
+
+  -- Edad y grupos quinquenales.
+  ed.edad_original,
+  ed.unidad_original,
+  ed.edad_anios,
+  ed.grupo_edad,
+  ed.estado_edad,
+
+  -- Fecha de egreso, calendario y año de análisis.
+  tm.egreso_original,
+  tm.mes_estadistico_original,
+  tm.fecha_egreso,
+  tm.fecha_egreso_visual,
+  tm.anio_egreso,
+  tm.mes_egreso,
+  tm.anio_analisis,
+  tm.estado_temporal,
+  tm.validacion_mes,
+
+  -- Diagnóstico inicial y afección principal (no son comorbilidades).
+  dg.diag_ini_original,
+  dg.afecprin_original,
+  dg.diag_ini_cie10,
+  dg.afecprin_cie10,
+  dg.estado_diag_ini,
+  dg.estado_afecprin
+
+FROM origen AS o
+LEFT JOIN `proyectomineria-511105.preparado.egresos_geografia_normalizada` AS g
+  ON g.anio = o.anio_edicion AND g.id_egreso = o.id_egreso
+LEFT JOIN `proyectomineria-511105.preparado.egresos_edad_normalizada` AS ed
+  ON ed.anio = o.anio_edicion AND ed.id_egreso = o.id_egreso
+LEFT JOIN `proyectomineria-511105.preparado.egresos_tiempo_normalizado` AS tm
+  ON tm.anio = o.anio_edicion AND tm.id_egreso = o.id_egreso
+LEFT JOIN `proyectomineria-511105.preparado.egresos_diagnosticos_normalizados` AS dg
+  ON dg.anio_edicion = o.anio_edicion AND dg.id_egreso = o.id_egreso"
+egresos_tiempo_normalizado,"WITH base AS (
+  SELECT
+    CAST(_TABLE_SUFFIX AS INT64) AS anio,
+    ID AS id_egreso,
+    EGRESO AS egreso_original,
+    MES_ESTADISTICO AS mes_estadistico_original
+
+  FROM `proyectomineria-511105.staging.Egresos_*`
+
+  WHERE _TABLE_SUFFIX IN (
+    '2012', '2013', '2014', '2015',
+    '2016', '2017', '2018', '2019'
+  )
+),
+
+-- 2. Interpretar el formato según el año de edición.
+fechas AS (
+  SELECT
+    *,
+
+    CASE
+      -- 2012 y 2013: DD/MM/AAAA
+      WHEN anio IN (2012, 2013)
+        AND REGEXP_CONTAINS(
+          TRIM(egreso_original),
+          r'^\d{2}/\d{2}/\d{4}$'
+        )
+      THEN SAFE.PARSE_DATE(
+        '%d/%m/%Y',
+        TRIM(egreso_original)
+      )
+
+      -- 2016: MM/DD/AAAA HH:MM
+      WHEN anio = 2016
+        AND REGEXP_CONTAINS(
+          TRIM(egreso_original),
+          r'^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}$'
+        )
+      THEN SAFE.PARSE_DATE(
+        '%m/%d/%Y',
+        SUBSTR(TRIM(egreso_original), 1, 10)
+      )
+
+      -- 2014, 2015, 2017, 2018 y 2019:
+      -- AAAA-MM-DD con hora opcional.
+      WHEN anio IN (2014, 2015, 2017, 2018, 2019)
+        AND REGEXP_CONTAINS(
+          TRIM(egreso_original),
+          r'^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}:\d{2}(\.\d+)?)?$'
+        )
+      THEN SAFE.PARSE_DATE(
+        '%Y-%m-%d',
+        SUBSTR(TRIM(egreso_original), 1, 10)
+      )
+
+      ELSE NULL
+    END AS fecha_egreso
+
+  FROM base
+),
+
+-- 3. Extraer año y mes normalizados.
+normalizados AS (
+  SELECT
+    *,
+    EXTRACT(YEAR FROM fecha_egreso) AS anio_egreso,
+    EXTRACT(MONTH FROM fecha_egreso) AS mes_egreso
+
+  FROM fechas
+)
+
+-- 4. Generar campos para el análisis.
+SELECT
+  anio,
+  id_egreso,
+
+  egreso_original,
+  mes_estadistico_original,
+
+  fecha_egreso,
+
+  FORMAT_DATE('%d/%m/%Y', fecha_egreso)
+    AS fecha_egreso_visual,
+
+  anio_egreso,
+  mes_egreso,
+
+  CASE
+    WHEN anio_egreso BETWEEN 2012 AND 2019
+      THEN anio_egreso
+    ELSE NULL
+  END AS anio_analisis,
+
+  CASE
+    WHEN fecha_egreso IS NULL
+      THEN 'FECHA_NO_INTERPRETABLE'
+
+    WHEN anio_egreso NOT BETWEEN 2012 AND 2019
+      THEN 'FUERA_DEL_PERIODO'
+
+    WHEN anio_egreso != anio
+      THEN 'ANIO_DISTINTO_EDICION'
+
+    ELSE 'NORMALIZADA'
+  END AS estado_temporal,
+
+  CASE
+    WHEN fecha_egreso IS NULL
+      THEN 'SIN_FECHA_VALIDA'
+
+    WHEN SAFE_CAST(
+      mes_estadistico_original AS INT64
+    ) IS NULL
+      THEN 'MES_NO_INTERPRETABLE'
+
+    WHEN mes_egreso != SAFE_CAST(
+      mes_estadistico_original AS INT64
+    )
+      THEN 'MES_DIFERENTE'
+
+    ELSE 'COINCIDE'
+  END AS validacion_mes
+
+FROM normalizados"

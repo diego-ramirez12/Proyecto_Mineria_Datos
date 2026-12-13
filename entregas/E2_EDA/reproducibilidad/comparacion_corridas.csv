@@ -1,0 +1,10 @@
+resultado,comparacion
+01_conteos_dw,OK
+02_balance_eventos,OK
+03_balance_poblacion,OK
+04_integridad,OK
+05_cobertura_territorial,OK
+01_p1_ranking,OK
+02_p2_indicadores,OK
+03_p3_asociacion,OK
+04_estancia,OK

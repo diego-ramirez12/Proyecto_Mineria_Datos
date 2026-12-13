@@ -1,0 +1,1 @@
+ASSERT (SELECT COUNT(DISTINCT categoria_cie10)=2 FROM `proyectomineria-511105.preparado_dw.catalogo_cie10_dw` WHERE categoria_cie10 IN ('I21','O80')) AS 'Faltan categorias del DataMart';

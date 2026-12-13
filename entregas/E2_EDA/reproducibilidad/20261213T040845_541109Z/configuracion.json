@@ -1,0 +1,11 @@
+{
+  "project_id": "proyectomineria-511105",
+  "location": null,
+  "staging": "staging",
+  "preparado": "preparado_pruebas",
+  "dw": "dw_pruebas",
+  "maximum_bytes_billed": 10000000000,
+  "catalogo_cie10_csv": "configuracion/catalogo_cie10.csv",
+  "territorio_csv": "configuracion/territorio.csv",
+  "reglas_hospitalarias_csv": "configuracion/reglas_hospitalarias.csv"
+}

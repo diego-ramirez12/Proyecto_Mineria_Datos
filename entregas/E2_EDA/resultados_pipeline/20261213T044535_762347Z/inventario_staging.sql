@@ -1,0 +1,1 @@
+SELECT table_name,table_type FROM `proyectomineria-511105.staging.INFORMATION_SCHEMA.TABLES` ORDER BY table_name

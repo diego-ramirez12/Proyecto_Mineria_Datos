@@ -1,0 +1,3 @@
+WITH origen AS (SELECT anio,cvegeo,sexo,SUM(poblacion) AS poblacion_origen FROM `proyectomineria-511105.preparado.poblacion_dw_base` GROUP BY 1,2,3),
+ hechos AS (SELECT f.anio,m.cvegeo,p.sexo,SUM(h.poblacion_estimada) AS poblacion_dw FROM `proyectomineria-511105.dw.fact_poblacion` h JOIN `proyectomineria-511105.dw.dim_fecha` f USING(fecha_sk) JOIN `proyectomineria-511105.dw.dim_municipio` m USING(municipio_sk) JOIN `proyectomineria-511105.dw.dim_perfil_demografico` p USING(perfil_demografico_sk) GROUP BY 1,2,3)
+SELECT *,poblacion_dw-poblacion_origen AS diferencia FROM origen FULL JOIN hechos USING(anio,cvegeo,sexo) ORDER BY anio,cvegeo,sexo;

@@ -1,0 +1,27 @@
+table_name,table_type
+Afecciones_2012,BASE TABLE
+Afecciones_2013,BASE TABLE
+Afecciones_2014,BASE TABLE
+Afecciones_2015,BASE TABLE
+Afecciones_2016,BASE TABLE
+Afecciones_2017,BASE TABLE
+Afecciones_2018,BASE TABLE
+Afecciones_2019,BASE TABLE
+CONAPO_diversos_municipios,BASE TABLE
+CONAPO_quinquenal,BASE TABLE
+Defunciones_generales_muestra_12,BASE TABLE
+Defunciones_generales_muestra_13,BASE TABLE
+Defunciones_generales_muestra_14,BASE TABLE
+Defunciones_generales_muestra_15,BASE TABLE
+Defunciones_generales_muestra_16,BASE TABLE
+Defunciones_generales_muestra_17,BASE TABLE
+Defunciones_generales_muestra_18,BASE TABLE
+Defunciones_generales_muestra_19,BASE TABLE
+Egresos_2012,BASE TABLE
+Egresos_2013,BASE TABLE
+Egresos_2014,BASE TABLE
+Egresos_2015,BASE TABLE
+Egresos_2016,BASE TABLE
+Egresos_2017,BASE TABLE
+Egresos_2018,BASE TABLE
+Egresos_2019,BASE TABLE

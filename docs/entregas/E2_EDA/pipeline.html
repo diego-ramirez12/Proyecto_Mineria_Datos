@@ -8,7 +8,7 @@
 
 <meta name="author" content="Gúzman Ramírez Diego Arturo, Murillo Espinosa Gustavo Adrián, Vega Alonso Diego Hazael, Palacios Gónzalez Oscar">
 
-<title>16&nbsp; Pipeline de preparación e integración – Proyecto de Almacenes y Minería de Datos</title>
+<title>16&nbsp; Pipeline de preparación, carga del DW y DataMart – Proyecto de Almacenes y Minería de Datos</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-195880404afd59f0005e11c15cb56991.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e691986c73e77fdb47157f5b6f624231.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -93,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación, carga del DW y DataMart</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -242,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../entregas/E2_EDA/pipeline.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación, carga del DW y DataMart</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -283,18 +283,39 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#resultados-globales-relevantes" id="toc-resultados-globales-relevantes" class="nav-link" data-scroll-target="#resultados-globales-relevantes"><span class="header-section-number">16.5.1</span> Resultados globales relevantes</a></li>
   </ul></li>
   <li><a href="#organización-del-código-y-cómo-consultar-las-evidencias" id="toc-organización-del-código-y-cómo-consultar-las-evidencias" class="nav-link" data-scroll-target="#organización-del-código-y-cómo-consultar-las-evidencias"><span class="header-section-number">16.6</span> Organización del código y cómo consultar las evidencias</a></li>
-  <li><a href="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre" id="toc-reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="nav-link" data-scroll-target="#reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">16.7</span> Reproducibilidad: estado actual y requisitos para el cierre</a></li>
-  <li><a href="#responsabilidades-y-transferencia-al-equipo" id="toc-responsabilidades-y-transferencia-al-equipo" class="nav-link" data-scroll-target="#responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">16.8</span> Responsabilidades y transferencia al equipo</a></li>
-  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">16.9</span> Conclusión</a></li>
+  <li><a href="#orquestación-y-reglas-de-integración" id="toc-orquestación-y-reglas-de-integración" class="nav-link" data-scroll-target="#orquestación-y-reglas-de-integración"><span class="header-section-number">16.7</span> Orquestación y reglas de integración</a></li>
+  <li><a href="#decisiones-metodológicas-para-la-carga-del-almacén" id="toc-decisiones-metodológicas-para-la-carga-del-almacén" class="nav-link" data-scroll-target="#decisiones-metodológicas-para-la-carga-del-almacén"><span class="header-section-number">16.8</span> Decisiones metodológicas para la carga del almacén</a>
+  <ul class="collapse">
+  <li><a href="#motivo-de-egreso-hospitalario" id="toc-motivo-de-egreso-hospitalario" class="nav-link" data-scroll-target="#motivo-de-egreso-hospitalario"><span class="header-section-number">16.8.1</span> Motivo de egreso hospitalario</a></li>
+  <li><a href="#tratamiento-de-días-de-estancia-hospitalaria" id="toc-tratamiento-de-días-de-estancia-hospitalaria" class="nav-link" data-scroll-target="#tratamiento-de-días-de-estancia-hospitalaria"><span class="header-section-number">16.8.2</span> Tratamiento de días de estancia hospitalaria</a></li>
+  <li><a href="#catálogo-de-causas-y-diagnósticos-cie-10" id="toc-catálogo-de-causas-y-diagnósticos-cie-10" class="nav-link" data-scroll-target="#catálogo-de-causas-y-diagnósticos-cie-10"><span class="header-section-number">16.8.3</span> Catálogo de causas y diagnósticos CIE-10</a></li>
+  <li><a href="#homologación-territorial-de-los-municipios" id="toc-homologación-territorial-de-los-municipios" class="nav-link" data-scroll-target="#homologación-territorial-de-los-municipios"><span class="header-section-number">16.8.4</span> Homologación territorial de los municipios</a></li>
+  <li><a href="#tratamiento-de-las-muestras-y-alcance-del-análisis" id="toc-tratamiento-de-las-muestras-y-alcance-del-análisis" class="nav-link" data-scroll-target="#tratamiento-de-las-muestras-y-alcance-del-análisis"><span class="header-section-number">16.8.5</span> Tratamiento de las muestras y alcance del análisis</a></li>
+  <li><a href="#validación-y-normalización-temporal" id="toc-validación-y-normalización-temporal" class="nav-link" data-scroll-target="#validación-y-normalización-temporal"><span class="header-section-number">16.8.6</span> Validación y normalización temporal</a></li>
+  </ul></li>
+  <li><a href="#carga-del-data-warehouse" id="toc-carga-del-data-warehouse" class="nav-link" data-scroll-target="#carga-del-data-warehouse"><span class="header-section-number">16.9</span> Carga del Data Warehouse</a></li>
+  <li><a href="#validaciones-de-la-publicación" id="toc-validaciones-de-la-publicación" class="nav-link" data-scroll-target="#validaciones-de-la-publicación"><span class="header-section-number">16.10</span> Validaciones de la publicación</a>
+  <ul class="collapse">
+  <li><a href="#cobertura-territorial" id="toc-cobertura-territorial" class="nav-link" data-scroll-target="#cobertura-territorial"><span class="header-section-number">16.10.1</span> Cobertura territorial</a></li>
+  </ul></li>
+  <li><a href="#datamart-resultados-e-interpretación" id="toc-datamart-resultados-e-interpretación" class="nav-link" data-scroll-target="#datamart-resultados-e-interpretación"><span class="header-section-number">16.11</span> DataMart: resultados e interpretación</a>
+  <ul class="collapse">
+  <li><a href="#p1.-principales-causas-observadas" id="toc-p1.-principales-causas-observadas" class="nav-link" data-scroll-target="#p1.-principales-causas-observadas"><span class="header-section-number">16.11.1</span> P1. Principales causas observadas</a></li>
+  <li><a href="#p2.-indicadores-demográficos" id="toc-p2.-indicadores-demográficos" class="nav-link" data-scroll-target="#p2.-indicadores-demográficos"><span class="header-section-number">16.11.2</span> P2. Indicadores demográficos</a></li>
+  <li><a href="#p3.-asociación-entre-estructura-poblacional-y-eventos" id="toc-p3.-asociación-entre-estructura-poblacional-y-eventos" class="nav-link" data-scroll-target="#p3.-asociación-entre-estructura-poblacional-y-eventos"><span class="header-section-number">16.11.3</span> P3. Asociación entre estructura poblacional y eventos</a></li>
+  <li><a href="#consulta-complementaria-estancias-hospitalarias" id="toc-consulta-complementaria-estancias-hospitalarias" class="nav-link" data-scroll-target="#consulta-complementaria-estancias-hospitalarias"><span class="header-section-number">16.11.4</span> Consulta complementaria: estancias hospitalarias</a></li>
+  </ul></li>
+  <li><a href="#reproducibilidad-y-publicación" id="toc-reproducibilidad-y-publicación" class="nav-link" data-scroll-target="#reproducibilidad-y-publicación"><span class="header-section-number">16.12</span> Reproducibilidad y publicación</a></li>
+  <li><a href="#limitaciones-y-conclusión" id="toc-limitaciones-y-conclusión" class="nav-link" data-scroll-target="#limitaciones-y-conclusión"><span class="header-section-number">16.13</span> Limitaciones y conclusión</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/eda.html">E2 - EDA y Preparación de Datos</a></li><li class="breadcrumb-item"><a href="../../entregas/E2_EDA/pipeline.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación, carga del DW y DataMart</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación e integración</span></h1>
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pipeline de preparación, carga del DW y DataMart</span></h1>
 </div>
 
 
@@ -319,8 +340,8 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="propósito-y-alcance" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="propósito-y-alcance"><span class="header-section-number">16.1</span> Propósito y alcance</h2>
-<p>Esta página explica <strong>cómo se prepararon y relacionaron</strong> las fuentes de Egresos hospitalarios (DGIS), Defunciones generales (INEGI), Afecciones (DGIS) y proyecciones poblacionales (CONAPO), durante <strong>2012–2019</strong>, en el proyecto de BigQuery <code>proyectomineria-511105</code>. Documenta las dependencias entre los insumos, las vistas y las consultas de validación, con énfasis en las tareas de <strong>integración y calidad de datos de la Persona 1</strong>.</p>
-<p>El proceso descrito produjo vistas utilizables en el dataset <code>preparado</code>. <strong>No implica que el pipeline completo de la entrega E2 —hasta la carga del DW y el DataMart— esté automatizado ni verificado desde un clon limpio.</strong> Esa prueba de reproducibilidad y la carga de las capas analíticas requieren trabajo coordinado con el resto del equipo.</p>
+<p>Esta página documenta la reconstrucción automatizada desde las tablas existentes en <code>staging</code> hasta el Data Warehouse y las consultas del DataMart, para el periodo <strong>2012–2019</strong>, en BigQuery (<code>proyectomineria-511105</code>). Se reutilizaron las reglas de integración y calidad ya desarrolladas y se añadieron la carga transaccional, los catálogos y los controles del almacén.</p>
+<p>La publicación definitiva finalizó correctamente el 13 de diciembre de 2026 (UTC), ejecución <code>20261213T044535_762347Z</code>. La reproducibilidad se comprobó mediante dos ejecuciones completas de prueba y se contrastaron sus resultados con la publicación. La reconstrucción desde los archivos originales y una ejecución independiente desde un clon limpio no están demostradas por estas evidencias.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Alcance de esta página">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -368,13 +389,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Normalización</td>
-<td style="text-align: left;"><code>proyectomineria-511105.preparado</code></td>
+<td style="text-align: left;"><code>proyectomineria-511105.preparado_dw</code></td>
 <td style="text-align: left;">Homologar claves, sexo, edades, fechas y diagnósticos</td>
 <td style="text-align: left;"><strong>13 vistas</strong> creadas y documentadas</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Integración</td>
-<td style="text-align: left;"><code>proyectomineria-511105.preparado</code></td>
+<td style="text-align: left;"><code>proyectomineria-511105.preparado_dw</code></td>
 <td style="text-align: left;">Consolidar Egresos, Defunciones y CONAPO sin cambiar sus granos</td>
 <td style="text-align: left;"><strong>3 vistas integradas</strong> verificadas</td>
 </tr>
@@ -388,7 +409,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">DW y DataMart</td>
 <td style="text-align: left;">Arquitectura definida en E1</td>
 <td style="text-align: left;">Poblar dimensiones, hechos y ejecutar consultas analíticas</td>
-<td style="text-align: left;"><strong>Pendiente de evidencia de carga y validación del equipo</strong></td>
+<td style="text-align: left;">Publicado y validado en <code>dw</code>; consultas analíticas exportadas</td>
 </tr>
 </tbody>
 </table>
@@ -405,7 +426,7 @@ ul.task-list li input[type="checkbox"] {
     CI["conapo_integrado"]
     A["afecciones_normalizadas"]
     V["Pruebas de conservación y reconciliación"]
-    DW["Carga DW / DataMart — responsabilidad del equipo"]
+    DW["Carga DW / DataMart"]
     S --&gt; N
     N --&gt; EI
     S --&gt; DI
@@ -416,13 +437,14 @@ ul.task-list li input[type="checkbox"] {
     DI --&gt; V
     CI --&gt; V
     A --&gt; V
-    V -.-&gt;|Insumos validados, no carga demostrada| DW
+    V --&gt;|Insumos validados| DW
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
 </div>
 </div>
+<p>Las vistas originales en <code>preparado</code> se conservaron; la publicación reconstruye las mismas dependencias en <code>preparado_dw</code>.</p>
 <p>La salida de esta etapa <strong>no es una única tabla combinada</strong>. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.</p>
 </section>
 <section id="entradas-muestras-y-granularidad" class="level2" data-number="16.3">
@@ -486,6 +508,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="dependencias-y-orden-de-creación-de-vistas" class="level2" data-number="16.4">
 <h2 data-number="16.4" class="anchored" data-anchor-id="dependencias-y-orden-de-creación-de-vistas"><span class="header-section-number">16.4</span> Dependencias y orden de creación de vistas</h2>
+<p>Los nombres de vistas de esta sección corresponden al diseño original; el orquestador adapta las referencias al dataset de destino configurado.</p>
 <p>La secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.</p>
 <section id="staging-y-diagnóstico" class="level3" data-number="16.4.1">
 <h3 data-number="16.4.1" class="anchored" data-anchor-id="staging-y-diagnóstico"><span class="header-section-number">16.4.1</span> 1. Staging y diagnóstico</h3>
@@ -761,61 +784,11 @@ ul.task-list li input[type="checkbox"] {
         └── reconciliacion_global.sql</code></pre>
 <p>El notebook <strong><code>02_normalizacion.ipynb</code> contiene las definiciones originales de las 13 vistas normalizadas</strong>; los tres archivos de <code>integracion/</code> contienen la creación de vistas finales. Los scripts de <code>validacion/</code> verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con <code>CREATE OR REPLACE VIEW</code>, por lo que <strong>repetir esas instrucciones reemplaza la definición de la vista</strong>, no vuelve a cargar una tabla física.</p>
 </section>
-<section id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre" class="level2" data-number="16.7">
-<h2 data-number="16.7" class="anchored" data-anchor-id="reproducibilidad-estado-actual-y-requisitos-para-el-cierre"><span class="header-section-number">16.7</span> Reproducibilidad: estado actual y requisitos para el cierre</h2>
-<p><strong>Lo que ya se demostró:</strong> las vistas de normalización e integración existen en BigQuery; se preservaron los conteos previstos, se verificaron las reglas y las reconciliaciones produjeron resultados analizados.</p>
-<p><strong>Lo que todavía no se demostró:</strong> que una persona ajena al desarrollo pueda clonar el repositorio y generar automáticamente, con un único comando, todas las capas desde los archivos fuente hasta el DW y el DataMart. La guía de E2 exige específicamente esa prueba.</p>
-<p>Antes de declarar el pipeline completo como reproducible, el equipo deberá:</p>
-<ol type="1">
-<li><strong>Definir un único punto de entrada</strong>, con configuración de proyecto, datasets, rutas y orden de dependencias, que ejecute la ingesta, preparación, validaciones y carga del DW. Este orquestador <strong>no está documentado aquí como implementado</strong>.</li>
-<li><strong>Incorporar la creación automática de las 13 vistas</strong> usando sus definiciones originales; que aparezcan en un notebook no sustituye su ejecución ordenada.</li>
-<li><strong>Automatizar los controles esenciales</strong> para detectar errores en lugar de solo mostrar tablas de resultados: conservación, claves, unicidad, categorías y referencias válidas.</li>
-<li><strong>Registrar entradas y salidas</strong> de cada etapa y las decisiones de limpieza; declarar las semillas y parámetros efectivos del muestreo.</li>
-<li><strong>Fijar dependencias y proteger las credenciales</strong>. No incorporar archivos JSON de cuentas de servicio ni secretos al repositorio público.</li>
-<li><strong>Completar la carga del esquema estrella y el DataMart</strong>, con evidencia de dimensiones, hechos, ausencia de claves huérfanas y consultas analíticas del proyecto E1.</li>
-<li><strong>Ejecutar una prueba externa desde un clon limpio</strong>, realizada por otra persona del equipo, y documentar tanto el procedimiento como los resultados.</li>
-</ol>
-<p>Estas acciones son <strong>pendientes de la entrega global</strong>, no evidencia de un fallo de las vistas que ya validamos.</p>
-</section>
-<section id="responsabilidades-y-transferencia-al-equipo" class="level2" data-number="16.8">
-<h2 data-number="16.8" class="anchored" data-anchor-id="responsabilidades-y-transferencia-al-equipo"><span class="header-section-number">16.8</span> Responsabilidades y transferencia al equipo</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Actividad</th>
-<th style="text-align: left;">Responsable principal / coordinación</th>
-<th style="text-align: left;">Estado descrito</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Preparación de staging, diagnósticos, normalización y reconciliación</td>
-<td style="text-align: left;">Persona 1</td>
-<td style="text-align: left;">Implementado y comprobado en BigQuery</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">EDA, reducción y evaluación del muestreo</td>
-<td style="text-align: left;">Personas del equipo asignadas a esas tareas</td>
-<td style="text-align: left;">Sus evidencias se incorporan por separado</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Carga del DW, dimensiones, tabla de hechos y DataMart</td>
-<td style="text-align: left;">Persona 4</td>
-<td style="text-align: left;">Pendiente de evidencia en esta página</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Orquestación integral y prueba desde clon limpio</td>
-<td style="text-align: left;">Trabajo coordinado del equipo</td>
-<td style="text-align: left;">Pendiente</td>
-</tr>
-</tbody>
-</table>
-<p>Para evitar errores posteriores, se deben respetar estas reglas de transferencia:</p>
+<section id="orquestación-y-reglas-de-integración" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="orquestación-y-reglas-de-integración"><span class="header-section-number">16.7</span> Orquestación y reglas de integración</h2>
+<p>El punto de entrada es <code>pipeline.py</code>; <code>config_pipeline.json</code> centraliza proyecto, datasets, ubicación y catálogos. El código SQL independiente se organiza en <code>sql/normalizacion/</code>, <code>sql/integracion/</code>, <code>sql/validacion/</code>, <code>sql/preparacion/</code>, <code>sql/carga_dw/</code>, <code>sql/validacion_dw/</code> y <code>sql/datamart/</code>. Los controles y consultas recuperados del notebook 03 se ejecutan sin abrir el notebook; las consultas de EDA generan los CSV de frecuencias y municipios. Los resultados exploratorios anteriores deben distinguirse de las consultas del DW con las reglas definitivas.</p>
+<p>La guía de ejecución se encuentra en el <a href="../../README.md">README del repositorio</a>. Se parte de las 26 tablas existentes, no se descarga ni se vuelve a muestrear la información. La semilla histórica documentada en el notebook de ingesta es 42; no interviene en la recarga desde staging. Las dependencias de la ejecución se fijaron en <code>requirements-pipeline-lock.txt</code> y las credenciales se obtienen mediante ADC.</p>
+<p>Los siguientes criterios se aplican al integrar las fuentes:</p>
 <ul>
 <li><strong>Egresos:</strong> identificador <code>(anio_edicion, id_egreso)</code> y una fila por hospitalización.</li>
 <li><strong>Afecciones:</strong> relación <strong>1:N</strong> con Egresos; no sumar afecciones como egresos independientes.</li>
@@ -825,9 +798,554 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Categorías no conciliables:</strong> conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.</li>
 </ul>
 </section>
-<section id="conclusión" class="level2" data-number="16.9">
-<h2 data-number="16.9" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">16.9</span> Conclusión</h2>
-<p>La fase de integración ofrece <strong>fuentes preparadas y contrastadas</strong>, con reglas homogéneas y evidencia de conservación y compatibilidad entre claves. La documentación permite identificar de dónde procede cada vista, cómo se creó y qué consultas se utilizaron para verificarla. El siguiente paso del equipo es utilizar estos insumos en el análisis y la carga del DW, además de realizar la <strong>prueba integral de reproducibilidad</strong> exigida por la entrega E2.</p>
+<section id="decisiones-metodológicas-para-la-carga-del-almacén" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="decisiones-metodológicas-para-la-carga-del-almacén"><span class="header-section-number">16.8</span> Decisiones metodológicas para la carga del almacén</h2>
+<section id="motivo-de-egreso-hospitalario" class="level3" data-number="16.8.1">
+<h3 data-number="16.8.1" class="anchored" data-anchor-id="motivo-de-egreso-hospitalario"><span class="header-section-number">16.8.1</span> Motivo de egreso hospitalario</h3>
+<p>Se estableció el código <code>MOTEGRE = 5</code> como identificador de los egresos hospitalarios por defunción para las ediciones comprendidas entre 2012 y 2019. Los registros con motivo desconocido se mantienen como valores faltantes para evitar clasificarlos incorrectamente.</p>
+</section>
+<section id="tratamiento-de-días-de-estancia-hospitalaria" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="tratamiento-de-días-de-estancia-hospitalaria"><span class="header-section-number">16.8.2</span> Tratamiento de días de estancia hospitalaria</h3>
+<p>Se consideran válidos los valores no negativos de la variable <code>DIAS_ESTA</code>, incluyendo las estancias de cero días. Los valores negativos y faltantes se excluyen del cálculo de las medidas de estancia, sin eliminar los eventos hospitalarios correspondientes.</p>
+<p>Los valores atípicos positivos se conservan debido a que no existe evidencia suficiente para clasificarlos como errores de registro. No se establece un límite superior arbitrario, evitando introducir sesgos derivados de la eliminación injustificada de observaciones.</p>
+</section>
+<section id="catálogo-de-causas-y-diagnósticos-cie-10" class="level3" data-number="16.8.3">
+<h3 data-number="16.8.3" class="anchored" data-anchor-id="catálogo-de-causas-y-diagnósticos-cie-10"><span class="header-section-number">16.8.3</span> Catálogo de causas y diagnósticos CIE-10</h3>
+<p>Se seleccionó el catálogo <code>DIAGNOSTICOS_20240416.xlsx</code> (abril de 2024). De sus 14,498 registros se recuperaron 1,811 categorías de tres caracteres y 260 categorías representadas con una X adicional de acuerdo con el descriptor. Al homologar estas últimas se obtuvieron <strong>2,071 categorías únicas</strong>, con sus descripciones y capítulos originales. Se utiliza el identificador <code>DGIS_CIE_ABRIL_2024_20240416</code> para la versión de referencia.</p>
+<p>El miembro desconocido conserva eventos que no encuentran una categoría aplicable. La publicación registra dos egresos con causa desconocida y ninguna defunción con esa condición. Una coincidencia de categoría no certifica la vigencia histórica de cada subcategoría ni la validez como causa básica o afección principal. No se aplican retrospectivamente las marcas de vigencia de 2024 como regla de exclusión de eventos.</p>
+</section>
+<section id="homologación-territorial-de-los-municipios" class="level3" data-number="16.8.4">
+<h3 data-number="16.8.4" class="anchored" data-anchor-id="homologación-territorial-de-los-municipios"><span class="header-section-number">16.8.4</span> Homologación territorial de los municipios</h3>
+<p>Para la integración de las fuentes poblacionales y sanitarias se adoptó como referencia el Marco Geoestadístico de diciembre de 2022, utilizado en la reconstrucción y las proyecciones municipales de CONAPO.</p>
+<p>Se consultaron el descriptor de datos de CONAPO 2024, el catálogo municipal de INEGI, el registro de actualizaciones y la tabla de equivalencias municipales. Se verificó la coincidencia de las 2,475 claves municipales entre ambos catálogos.</p>
+<p>Mediante la integración de las clasificaciones territoriales de CONAPO y los registros de creación de municipios de INEGI, se identificaron 44 municipios que requieren precaución territorial para las comparaciones históricas.</p>
+<p>Se estableció un criterio conservador mediante el cual los eventos sanitarios de estos municipios se conservan en miembros separados, identificados como <code>EVENTOS_HIST_NO_HOMOLOGADO</code>, mientras que la población utiliza la versión <code>CONAPO_MG2022</code>.</p>
+<p>Las comparaciones entre eventos e indicadores poblacionales se realizan mediante el año y la llave sustituta municipal, evitando relacionar registros pertenecientes a versiones territoriales incompatibles.</p>
+<p>Esta estrategia permite conservar los registros originales sin realizar redistribuciones geográficas arbitrarias. Los municipios restantes se consideran comparables por coincidencia nominal de sus claves, reconociendo que esta condición no garantiza una equivalencia exhaustiva de sus límites históricos.</p>
+<p>Como limitación, no se dispone de información suficiente para establecer todas las vigencias territoriales históricas requeridas por una implementación completa de SCD Tipo 2. Por ello, se utilizan versiones geográficas de referencia y miembros históricos no homologados, sin asignar fechas de vigencia no verificadas.</p>
+</section>
+<section id="tratamiento-de-las-muestras-y-alcance-del-análisis" class="level3" data-number="16.8.5">
+<h3 data-number="16.8.5" class="anchored" data-anchor-id="tratamiento-de-las-muestras-y-alcance-del-análisis"><span class="header-section-number">16.8.5</span> Tratamiento de las muestras y alcance del análisis</h3>
+<p>Se conservaron las muestras originales de 70,000 registros por edición de las fuentes de defunciones y egresos hospitalarios, correspondientes al periodo 2012-2019. No se realizó un nuevo muestreo ni se aplicaron factores de expansión, debido a que no se dispone de una justificación estadística suficiente para estimar los totales poblacionales a partir de las muestras.</p>
+<p>El análisis de los eventos sanitarios tiene un alcance descriptivo y exploratorio, utilizando frecuencias observadas, proporciones internas, rankings de causas y asociaciones estadísticas mediante los coeficientes de correlación de Pearson y Spearman.</p>
+<p>Los indicadores demográficos se calcularon utilizando las estimaciones poblacionales de CONAPO. Sin embargo, no se calcularon tasas reales de mortalidad o morbilidad municipal utilizando directamente los eventos muestreados como numeradores.</p>
+</section>
+<section id="validación-y-normalización-temporal" class="level3" data-number="16.8.6">
+<h3 data-number="16.8.6" class="anchored" data-anchor-id="validación-y-normalización-temporal"><span class="header-section-number">16.8.6</span> Validación y normalización temporal</h3>
+<p>Se compararon las reglas de normalización temporal originales con las utilizadas durante la construcción del conjunto analítico validado.</p>
+<p>La metodología basada únicamente en la pertenencia del año de ocurrencia al periodo de estudio identificó 557,308 defunciones con año válido, mientras que la normalización original identificó 557,177.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Año de edición</th>
+<th style="text-align: right;">Metodología simple</th>
+<th style="text-align: right;">Normalización original</th>
+<th style="text-align: right;">Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2012</td>
+<td style="text-align: right;">68,306</td>
+<td style="text-align: right;">68,306</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2013</td>
+<td style="text-align: right;">69,741</td>
+<td style="text-align: right;">69,741</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2014</td>
+<td style="text-align: right;">69,793</td>
+<td style="text-align: right;">69,743</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;">69,862</td>
+<td style="text-align: right;">69,846</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;">69,886</td>
+<td style="text-align: right;">69,838</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017</td>
+<td style="text-align: right;">69,910</td>
+<td style="text-align: right;">69,907</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018</td>
+<td style="text-align: right;">69,893</td>
+<td style="text-align: right;">69,891</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;">69,917</td>
+<td style="text-align: right;">69,905</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>557,308</strong></td>
+<td style="text-align: right;"><strong>557,177</strong></td>
+<td style="text-align: right;"><strong>131</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Mediante consultas de validación en BigQuery se comprobó que los 131 registros discrepantes presentan la clasificación <code>INCONSISTENCIA_TEMPORAL</code>, representando aproximadamente el 0.0234 % de la muestra de defunciones.</p>
+<p>Se decidió conservar las reglas de normalización originales debido a sus controles adicionales de coherencia temporal.</p>
+<p>Los eventos sin año de análisis válido se conservaron mediante el miembro desconocido de la dimensión fecha (<code>fecha_sk = 0</code>), evitando eliminar información o realizar imputaciones temporales sin fundamento.</p>
+<p>La validación de la tabla de hechos confirmó la existencia de 2,701 filas agregadas que representan 2,823 defunciones sin año de análisis válido. En conjunto con las 557,177 defunciones temporalmente válidas, se conservó la totalidad de los 560,000 eventos originales.</p>
+<p>Los registros sin año válido no se consideran en las consultas analíticas que requieren una referencia temporal específica.</p>
+</section>
+</section>
+<section id="carga-del-data-warehouse" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="carga-del-data-warehouse"><span class="header-section-number">16.9</span> Carga del Data Warehouse</h2>
+<p>Se ejecuta el DDL de E1 y después los scripts numerados de <code>sql/carga_dw/</code> en una única transacción. Se vacían los hechos y las dimensiones del destino, se cargan las dimensiones y luego los hechos; las comprobaciones críticas abortan la transacción ante inconsistencias. Las siete tablas mantienen el grano diseñado en E1. La llave municipal distingue las versiones territoriales; se utilizan llaves deterministas y numeración ordenada de hechos. Las claves de hechos no identifican personas.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tabla</th>
+<th style="text-align: right;">Filas de la publicación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>dim_fecha</code></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>dim_municipio</code></td>
+<td style="text-align: right;">2,520</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dim_causa_diagnostico</code></td>
+<td style="text-align: right;">2,072</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>dim_perfil_demografico</code></td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dim_tipo_evento</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fact_eventos_salud</code></td>
+<td style="text-align: right;">892,253</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>fact_poblacion</code></td>
+<td style="text-align: right;">712,800</td>
+</tr>
+</tbody>
+</table>
+<p>La dimensión municipal incluye 2,475 miembros de referencia, 44 históricos no homologados y un desconocido. La población tiene 2,475 × 8 × 2 × 18 = 712,800 filas. En los hechos sanitarios se agrupa por fecha, municipio, causa, perfil demográfico y tipo de evento. No se unen afecciones adicionales al conteo de egresos; las medidas hospitalarias se recuperan por <code>(anio_edicion, id_egreso)</code>. Para motivos de egreso se adoptó <code>MOTEGRE=5</code> según la confirmación del equipo; no se adjuntaron aquí los ocho diccionarios históricos que permitan una auditoría independiente de esa regla.</p>
+</section>
+<section id="validaciones-de-la-publicación" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="validaciones-de-la-publicación"><span class="header-section-number">16.10</span> Validaciones de la publicación</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: right;">Filas agregadas</th>
+<th style="text-align: right;">Eventos preparados</th>
+<th style="text-align: right;">Eventos DW</th>
+<th style="text-align: right;">Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Defunción</td>
+<td style="text-align: right;">472,427</td>
+<td style="text-align: right;">560,000</td>
+<td style="text-align: right;">560,000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Egreso</td>
+<td style="text-align: right;">419,826</td>
+<td style="text-align: right;">560,000</td>
+<td style="text-align: right;">560,000</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>892,253</strong></td>
+<td style="text-align: right;"><strong>1,120,000</strong></td>
+<td style="text-align: right;"><strong>1,120,000</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Las 17 pruebas de <code>04_integridad.csv</code> presentan cero errores: siete controles de llaves primarias, ocho referencias dimensionales y dos comprobaciones de grano. Las 18 filas de balance por tipo y año (incluido año desconocido) tienen diferencia cero. Se conservan 1,984,410 días de estancia y 560,000 estancias válidas, según los balances de origen y DW. La reconciliación de población por año, municipio y sexo tiene 39,600 filas, todas con diferencia cero; no se suma el total por sexo repetido por edad.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Año</th>
+<th style="text-align: right;">Población de origen</th>
+<th style="text-align: right;">Población DW</th>
+<th style="text-align: right;">Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2012</td>
+<td style="text-align: right;">118,060,514</td>
+<td style="text-align: right;">118,060,514</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2013</td>
+<td style="text-align: right;">119,597,654</td>
+<td style="text-align: right;">119,597,654</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2014</td>
+<td style="text-align: right;">121,048,604</td>
+<td style="text-align: right;">121,048,604</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2015</td>
+<td style="text-align: right;">122,368,490</td>
+<td style="text-align: right;">122,368,490</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: right;">123,587,407</td>
+<td style="text-align: right;">123,587,407</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2017</td>
+<td style="text-align: right;">124,777,172</td>
+<td style="text-align: right;">124,777,172</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2018</td>
+<td style="text-align: right;">125,995,825</td>
+<td style="text-align: right;">125,995,825</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2019</td>
+<td style="text-align: right;">127,215,666</td>
+<td style="text-align: right;">127,215,666</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<section id="cobertura-territorial" class="level3" data-number="16.10.1">
+<h3 data-number="16.10.1" class="anchored" data-anchor-id="cobertura-territorial"><span class="header-section-number">16.10.1</span> Cobertura territorial</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: right;">No homologados</th>
+<th style="text-align: right;">% de eventos del tipo</th>
+<th style="text-align: right;">Municipio desconocido</th>
+<th style="text-align: right;">Referencia nominal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Defunción</td>
+<td style="text-align: right;">14,910</td>
+<td style="text-align: right;">2.6625</td>
+<td style="text-align: right;">5,628</td>
+<td style="text-align: right;">539,462</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Egreso</td>
+<td style="text-align: right;">14,714</td>
+<td style="text-align: right;">2.6275</td>
+<td style="text-align: right;">5,141</td>
+<td style="text-align: right;">540,145</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">29,624</td>
+<td style="text-align: right;">2.6450</td>
+<td style="text-align: right;">10,769</td>
+<td style="text-align: right;">1,079,607</td>
+</tr>
+</tbody>
+</table>
+<p>La marca territorial no elimina eventos. Los miembros históricos se excluyen de las comparaciones con población por medio de la llave municipal; la referencia nominal tampoco garantiza que todos los eventos sean aptos para el análisis (por ejemplo, puede faltar el año).</p>
+<p>Las consultas y evidencias se encuentran en <code>sql/validacion_dw/</code> y <a href="evidencias/README.md">evidencias/README.md</a>. Los CSV conservan el detalle de los controles.</p>
+</section>
+</section>
+<section id="datamart-resultados-e-interpretación" class="level2" data-number="16.11">
+<h2 data-number="16.11" class="anchored" data-anchor-id="datamart-resultados-e-interpretación"><span class="header-section-number">16.11</span> DataMart: resultados e interpretación</h2>
+<p>Las consultas fuente están en <code>sql/datamart/</code>; el proceso genera CSV completos y SQL con los destinos efectivos. Los ejemplos siguientes se obtuvieron de la publicación, no son datos simulados.</p>
+<section id="p1.-principales-causas-observadas" class="level3" data-number="16.11.1">
+<h3 data-number="16.11.1" class="anchored" data-anchor-id="p1.-principales-causas-observadas"><span class="header-section-number">16.11.1</span> P1. Principales causas observadas</h3>
+<p><code>01_p1_ranking.sql</code> suma los eventos por año, municipio, versión territorial, tipo y categoría y calcula <code>DENSE_RANK() OVER (PARTITION BY anio,cvegeo,version_territorial,codigo_tipo ORDER BY eventos_observados DESC)</code>. Se muestran las primeras cinco posiciones, incluyendo empates. Excluye llaves desconocidas de fecha, municipio y causa. El resultado contiene <strong>372,855 filas</strong>.</p>
+<p>Ejemplo: municipio de Aguascalientes (<code>01001</code>), 2019, versión <code>CONAPO_MG2022</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Categoría</th>
+<th style="text-align: right;">Eventos observados</th>
+<th style="text-align: right;">Posición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Defunción</td>
+<td style="text-align: left;">E11</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Defunción</td>
+<td style="text-align: left;">I21</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Defunción</td>
+<td style="text-align: left;">J44</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Egreso</td>
+<td style="text-align: left;">O80</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Egreso</td>
+<td style="text-align: left;">N18</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Egreso</td>
+<td style="text-align: left;">C91</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>En esta muestra, E11 encabeza las defunciones del municipio y O80 los egresos; I21 y J44 empatan. Los conteos no representan la mortalidad ni morbilidad total del municipio. En el conjunto del ranking, I21 aparece en primera posición en 8,453 grupos municipio-versión-año de defunciones y O80 en 11,420 grupos de egresos (incluye empates). No debe interpretarse como número de municipios distintos ni como frecuencia nacional total.</p>
+</section>
+<section id="p2.-indicadores-demográficos" class="level3" data-number="16.11.2">
+<h3 data-number="16.11.2" class="anchored" data-anchor-id="p2.-indicadores-demográficos"><span class="header-section-number">16.11.2</span> P2. Indicadores demográficos</h3>
+<p><code>02_p2_indicadores.sql</code> agrega población dentro del año por municipio y utiliza los grupos 0–14, 15–64 y 65+. Devuelve <strong>19,800 filas</strong> municipio-año. Ejemplo de Aguascalientes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Año</th>
+<th style="text-align: right;">Población</th>
+<th style="text-align: right;">% 65+</th>
+<th style="text-align: right;">Índice de envejecimiento</th>
+<th style="text-align: right;">Dependencia</th>
+<th style="text-align: right;">Hombres por 100 mujeres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2012</td>
+<td style="text-align: right;">849,528</td>
+<td style="text-align: right;">5.26</td>
+<td style="text-align: right;">17.64</td>
+<td style="text-align: right;">54.01</td>
+<td style="text-align: right;">95.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2019</td>
+<td style="text-align: right;">956,982</td>
+<td style="text-align: right;">6.50</td>
+<td style="text-align: right;">24.50</td>
+<td style="text-align: right;">49.31</td>
+<td style="text-align: right;">95.71</td>
+</tr>
+</tbody>
+</table>
+<p>Aumentó la población y la proporción de 65 años o más. El índice de envejecimiento pasó de aproximadamente 18 a 24.5 mayores por cada 100 menores de 15 años, mientras que la razón de dependencia disminuyó. Son indicadores de población estimada, no resultados inferidos de los eventos sanitarios.</p>
+</section>
+<section id="p3.-asociación-entre-estructura-poblacional-y-eventos" class="level3" data-number="16.11.3">
+<h3 data-number="16.11.3" class="anchored" data-anchor-id="p3.-asociación-entre-estructura-poblacional-y-eventos"><span class="header-section-number">16.11.3</span> P3. Asociación entre estructura poblacional y eventos</h3>
+<p><code>03_p3_asociacion.sql</code> relaciona la fracción de población de 65+ con la proporción interna de I21 en defunciones y O80 en egresos. Agrega primero los hechos, cruza por año y <code>municipio_sk</code>, exige población positiva y compara umbrales de 1 y 20 eventos observados. Spearman se calcula como la correlación de los rangos medios (incluidos empates). Devuelve <strong>32 filas</strong>. Ejemplo de 2019:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo y causa</th>
+<th style="text-align: right;">Umbral</th>
+<th style="text-align: right;">Municipios</th>
+<th style="text-align: right;">Pearson</th>
+<th style="text-align: right;">Spearman</th>
+<th style="text-align: right;">Cuota agrupada (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Defunción I21</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,426</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">-0.0004</td>
+<td style="text-align: right;">14.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Defunción I21</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">609</td>
+<td style="text-align: right;">0.263</td>
+<td style="text-align: right;">0.282</td>
+<td style="text-align: right;">13.94</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Egreso O80</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,428</td>
+<td style="text-align: right;">-0.197</td>
+<td style="text-align: right;">-0.310</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Egreso O80</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">655</td>
+<td style="text-align: right;">-0.259</td>
+<td style="text-align: right;">-0.255</td>
+<td style="text-align: right;">16.13</td>
+</tr>
+</tbody>
+</table>
+<p>En 2019 la asociación para I21 es casi nula por rangos con umbral 1 y positiva con umbral 20; para O80 es negativa en ambos escenarios. El umbral cambia los municipios incluidos y no constituye una corrección del diseño muestral. Las asociaciones son ecológicas y descriptivas; no establecen causalidad ni riesgo individual.</p>
+</section>
+<section id="consulta-complementaria-estancias-hospitalarias" class="level3" data-number="16.11.4">
+<h3 data-number="16.11.4" class="anchored" data-anchor-id="consulta-complementaria-estancias-hospitalarias"><span class="header-section-number">16.11.4</span> Consulta complementaria: estancias hospitalarias</h3>
+<p><code>04_estancia.sql</code> calcula un promedio ponderado por el número de estancias válidas, no un promedio de promedios. Incluye una fila de año desconocido y ocho filas de años válidos.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Indicador global de la muestra</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Egresos observados</td>
+<td style="text-align: right;">560,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Días acumulados</td>
+<td style="text-align: right;">1,984,410</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Estancias válidas</td>
+<td style="text-align: right;">560,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estancia promedio</td>
+<td style="text-align: right;">3.54 días</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Egresos por defunción</td>
+<td style="text-align: right;">12,174</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proporción de egresos por defunción</td>
+<td style="text-align: right;">2.1739 %</td>
+</tr>
+</tbody>
+</table>
+<p>Entre los años válidos, la estancia media oscila entre 3.35 días (2016) y 3.70 días (2013). El año desconocido reúne 1,078 egresos y su promedio es 9.93 días; no corresponde a un año calendario. Se conservaron valores positivos extremos, por lo que el promedio puede ser sensible a ellos. El porcentaje de egresos por defunción se refiere a la muestra hospitalaria y no equivale a una tasa poblacional ni se suma a las defunciones INEGI.</p>
+<p>Los CSV de P3 y estancia están completos en <code>evidencias/datamart/</code>; allí también se incluyen extractos de P1/P2 y resúmenes derivados. Las salidas completas se pueden regenerar desde staging.</p>
+</section>
+</section>
+<section id="reproducibilidad-y-publicación" class="level2" data-number="16.12">
+<h2 data-number="16.12" class="anchored" data-anchor-id="reproducibilidad-y-publicación"><span class="header-section-number">16.12</span> Reproducibilidad y publicación</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ejecución (UTC)</th>
+<th style="text-align: left;">Destinos</th>
+<th style="text-align: right;">Duración registrada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>20261213T024040_224713Z</code></td>
+<td style="text-align: left;"><code>preparado_pruebas</code>, <code>dw_pruebas</code></td>
+<td style="text-align: right;">1,292.18 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>20261213T040845_541109Z</code></td>
+<td style="text-align: left;"><code>preparado_pruebas</code>, <code>dw_pruebas</code></td>
+<td style="text-align: right;">1,439.90 s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>20261213T044535_762347Z</code></td>
+<td style="text-align: left;"><code>preparado_dw</code>, <code>dw</code></td>
+<td style="text-align: right;">879.91 s</td>
+</tr>
+</tbody>
+</table>
+<p><code>comparar_corridas.py</code> confirmó las nueve comprobaciones de las dos corridas de prueba: conteos y huellas, balances de eventos y población, integridad, cobertura territorial y las cuatro consultas DataMart. Las huellas y conteos de las siete tablas de publicación coinciden exactamente con la segunda corrida de prueba. En una comparación posterior de los nueve CSV exportados, ocho coincidieron byte a byte y P3 coincidió dentro de la tolerancia numérica del comparador (relativa 1e-9, absoluta 1e-10). No se utilizó el comparador original para cruzar destinos diferentes, pues exige configuración idéntica.</p>
+<p>La ejecución definitiva registró <code>EXITO.txt</code> con <code>completo</code>, 62 operaciones auditadas y 879.91 segundos de duración (aproximadamente 14 min 40 s). Los tiempos dependen de BigQuery y no constituyen una garantía. Los logs, configuraciones y comprobaciones se conservaron en <code>evidencias/reproducibilidad/</code>. El comando de publicación es <code>python entregas/E2_EDA/pipeline.py --publicar</code> con los destinos definitivos; la prueba ordinaria debe usar destinos separados y no requiere publicar.</p>
+</section>
+<section id="limitaciones-y-conclusión" class="level2" data-number="16.13">
+<h2 data-number="16.13" class="anchored" data-anchor-id="limitaciones-y-conclusión"><span class="header-section-number">16.13</span> Limitaciones y conclusión</h2>
+<p>La automatización parte de staging disponible y no acredita la ingesta desde archivos originales ni una ejecución por otra persona desde un clon limpio. Se mantienen las limitaciones de las muestras, los diagnósticos históricos y la equivalencia territorial nominal. El diseño territorial conserva versiones de referencia sin pretender reconstruir un SCD Tipo 2 exhaustivo. Los resultados publicados conservan los 1,120,000 eventos y 712,800 filas de población, respetan el grano y pasan los controles ejecutados; las consultas permiten análisis descriptivos y reproducibles con las entradas disponibles.</p>
 
 
 </section>

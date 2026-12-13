@@ -1,0 +1,1 @@
+SELECT table_name,view_definition FROM `proyectomineria-511105.preparado.INFORMATION_SCHEMA.VIEWS` ORDER BY table_name

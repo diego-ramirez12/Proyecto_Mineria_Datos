@@ -1,0 +1,560 @@
+[
+  {
+    "paso": "inventario_staging",
+    "job_id": "cb1ae5c7-834c-4760-a3a0-002515de27e6",
+    "segundos": 3.882,
+    "bytes_procesados": 10485760,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 26,
+    "filas_dml": null
+  },
+  {
+    "paso": "inventario",
+    "job_id": "46db860d-a712-441a-a41f-8a45325deb4e",
+    "segundos": 9.853,
+    "bytes_procesados": 10485760,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 858,
+    "filas_dml": null
+  },
+  {
+    "paso": "vistas_originales",
+    "job_id": "282f1754-694d-451a-b51f-79ff7519e842",
+    "segundos": 8.509,
+    "bytes_procesados": 10485760,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "dw_original",
+    "job_id": "6431ac43-a527-431b-ba3e-593994279cc2",
+    "segundos": 36.358,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": 7,
+    "filas_dml": null
+  },
+  {
+    "paso": "01_conapo_geografia",
+    "job_id": "992fd709-c79e-4036-94da-67bb418702d8",
+    "segundos": 28.088,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "02_conapo_sexo",
+    "job_id": "d181fd7a-86f2-4fe7-b352-ede86098db2c",
+    "segundos": 6.328,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "03_conapo_edad",
+    "job_id": "7b29fa5c-cd45-4773-a426-245735df27ef",
+    "segundos": 8.694,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "04_egresos_geografia",
+    "job_id": "de9354e3-40d1-4a81-ad60-f3c171503f84",
+    "segundos": 20.531,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "05_egresos_edad",
+    "job_id": "63ca7a52-508f-466e-9a3c-1ccb0b1ae514",
+    "segundos": 2.219,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "06_egresos_tiempo",
+    "job_id": "f98e60ce-f3a8-40f9-8b58-35193bf0701c",
+    "segundos": 16.677,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "07_egresos_diagnosticos",
+    "job_id": "a07a1839-8a54-45e2-a202-7cb367cfb1f2",
+    "segundos": 13.745,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "08_defunciones_geografia",
+    "job_id": "f508dbf3-138f-4ec3-85dd-654a4817ca2b",
+    "segundos": 14.229,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "09_defunciones_edad",
+    "job_id": "95e4c3ac-f5c7-442d-a216-5ce9b21ac88e",
+    "segundos": 29.878,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "10_defunciones_tiempo",
+    "job_id": "df92b14f-0003-4d09-a1c8-9a8c9a3e3588",
+    "segundos": 17.932,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "11_defunciones_causa",
+    "job_id": "a384fd11-a624-4880-b6c0-af7b54cafa7a",
+    "segundos": 49.699,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "12_afecciones_vinculadas",
+    "job_id": "e48eab22-1583-4ba6-841d-1ab024734313",
+    "segundos": 14.799,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "13_afecciones_normalizadas",
+    "job_id": "4f95f94f-0873-434d-a763-bb664d65da09",
+    "segundos": 5.791,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "conapo_integrado",
+    "job_id": "51e86358-2f28-4594-828b-e9f9d174f148",
+    "segundos": 45.852,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "defunciones_integradas",
+    "job_id": "f163fa3c-5a84-4b78-b463-7ac063e318cb",
+    "segundos": 23.388,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "egresos_integrados",
+    "job_id": "50dbdf28-3c91-4e93-aa52-f74011bce4fd",
+    "segundos": 23.388,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_egresos_afecciones",
+    "job_id": "6a024856-112d-4d66-abbc-a53c399615f3",
+    "segundos": 24.415,
+    "bytes_procesados": 399640261,
+    "bytes_facturados": 400556032,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_1",
+    "job_id": "15c7e0ca-f4b6-497f-93b9-803c08e5011e",
+    "segundos": 18.398,
+    "bytes_procesados": 53480210,
+    "bytes_facturados": 115343360,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_2",
+    "job_id": "aa639009-f0ea-49d0-a77f-48d8424c4dad",
+    "segundos": 25.67,
+    "bytes_procesados": 59182610,
+    "bytes_facturados": 115343360,
+    "filas_resultado": 2,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_3",
+    "job_id": "8b48e8f2-6660-4764-9446-9b5d54b5d3c0",
+    "segundos": 12.951,
+    "bytes_procesados": 59811170,
+    "bytes_facturados": 115343360,
+    "filas_resultado": 4,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_4",
+    "job_id": "a6bfbd35-d19f-4a39-bf98-4bea8a53b3aa",
+    "segundos": 38.904,
+    "bytes_procesados": 7954560,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 22,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_5",
+    "job_id": "9f2bdc4f-7508-4f06-a1ea-6eded2c0fe18",
+    "segundos": 48.646,
+    "bytes_procesados": 45908663,
+    "bytes_facturados": 115343360,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "reconciliacion_global_6",
+    "job_id": "badfc980-e895-484c-8456-65a34a53882d",
+    "segundos": 39.784,
+    "bytes_procesados": 45591863,
+    "bytes_facturados": 115343360,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "validacion_conapo_integrado",
+    "job_id": "432ec41e-ad43-46ea-b624-287b2574431a",
+    "segundos": 46.079,
+    "bytes_procesados": 7326000,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "validacion_defunciones_integradas",
+    "job_id": "9f867e29-2cb6-49cd-8f56-ffef33f4661d",
+    "segundos": 39.82,
+    "bytes_procesados": 23593600,
+    "bytes_facturados": 24117248,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "validacion_egresos_integrados",
+    "job_id": "27f7d4dc-d701-454b-8442-48f0f9cb5b46",
+    "segundos": 22.131,
+    "bytes_procesados": 43865510,
+    "bytes_facturados": 104857600,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "calidad",
+    "job_id": "14596d77-99c8-4823-a864-944aec08e932",
+    "segundos": 4.224,
+    "bytes_procesados": 36364984,
+    "bytes_facturados": 167772160,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "egresos_anuales",
+    "job_id": "14576243-1a5c-4774-b7b6-5cc537040a82",
+    "segundos": 2.25,
+    "bytes_procesados": 14939834,
+    "bytes_facturados": 15728640,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "defunciones_anuales",
+    "job_id": "d5814b04-4472-4d82-a2fa-95f6bd52c219",
+    "segundos": 1.41,
+    "bytes_procesados": 21280000,
+    "bytes_facturados": 22020096,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "control_conapo",
+    "job_id": "e1351d59-189e-4edf-80eb-1700d8e6e855",
+    "segundos": 2.497,
+    "bytes_procesados": 7009200,
+    "bytes_facturados": 10485760,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "conapo_anual",
+    "job_id": "fb952e7a-c523-4f28-864e-d0848502bfc0",
+    "segundos": 15.431,
+    "bytes_procesados": 9959400,
+    "bytes_facturados": 20971520,
+    "filas_resultado": 8,
+    "filas_dml": null
+  },
+  {
+    "paso": "balance",
+    "job_id": "d2a539a3-8f6a-46d0-91e7-6c4f7d6542a6",
+    "segundos": 11.026,
+    "bytes_procesados": 25867701,
+    "bytes_facturados": 178257920,
+    "filas_resultado": 2,
+    "filas_dml": null
+  },
+  {
+    "paso": "05_validacion_integracion",
+    "job_id": "de483227-a001-4f19-9fc2-0cfe986b71d5",
+    "segundos": 12.783,
+    "bytes_procesados": 49221647,
+    "bytes_facturados": 178257920,
+    "filas_resultado": 19,
+    "filas_dml": null
+  },
+  {
+    "paso": "frecuencias",
+    "job_id": "b31eb916-90fe-45fb-b1a3-b9e0894c26a2",
+    "segundos": 44.765,
+    "bytes_procesados": 8437753,
+    "bytes_facturados": 20971520,
+    "filas_resultado": 17428,
+    "filas_dml": null
+  },
+  {
+    "paso": "municipios",
+    "job_id": "c4699478-9b6b-4334-b7b6-6b3c6c478351",
+    "segundos": 12.589,
+    "bytes_procesados": 39022700,
+    "bytes_facturados": 39845888,
+    "filas_resultado": 19800,
+    "filas_dml": null
+  },
+  {
+    "paso": "reglas_hospitalarias",
+    "job_id": "6912f16b-a52b-4bbd-ab4e-d36ab4f7c48d",
+    "segundos": 12.507,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "10_poblacion_base",
+    "job_id": "e46591a4-e83c-4013-ba52-2839e58b6265",
+    "segundos": 22.419,
+    "bytes_procesados": 8441376,
+    "bytes_facturados": 10485760,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "11_egresos_medidas",
+    "job_id": "2de5b18f-fbbc-4387-9c41-96ac9ada8df0",
+    "segundos": 24.807,
+    "bytes_procesados": 8219835,
+    "bytes_facturados": 83886080,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "12_eventos_base",
+    "job_id": "f14076b5-9b58-4d9b-b61e-1b10ab01f5d0",
+    "segundos": 11.058,
+    "bytes_procesados": 77789218,
+    "bytes_facturados": 136314880,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "13_controles_base",
+    "job_id": "ded426e0-f77b-4299-bae0-2de0539f2c56",
+    "segundos": 149.787,
+    "bytes_procesados": 193985836,
+    "bytes_facturados": 395313152,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "14_balance_base",
+    "job_id": "e4c28f36-90bc-461a-bcff-8e0fb63362dc",
+    "segundos": 1.728,
+    "bytes_procesados": 66099417,
+    "bytes_facturados": 67108864,
+    "filas_resultado": 16,
+    "filas_dml": null
+  },
+  {
+    "paso": "control_catalogo_cie10",
+    "job_id": "26eae4a1-256d-4144-8850-1276c8f4e5ec",
+    "segundos": 18.995,
+    "bytes_procesados": 296301,
+    "bytes_facturados": 10485760,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "control_categorias_datamart",
+    "job_id": "df29f9a5-f3c9-47b3-92bd-e3b2f70918db",
+    "segundos": 20.283,
+    "bytes_procesados": 10355,
+    "bytes_facturados": 10485760,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "control_mapa_territorio",
+    "job_id": "ef29a279-436f-462b-a433-b30b23536dcd",
+    "segundos": 2.082,
+    "bytes_procesados": 5252361,
+    "bytes_facturados": 31457280,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "municipio_mapa",
+    "job_id": "b05ab4be-0504-4280-97b1-a4798ae6a208",
+    "segundos": 3.848,
+    "bytes_procesados": 10781511,
+    "bytes_facturados": 20971520,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "control_municipio_mapa",
+    "job_id": "dbc51b99-095c-415a-87eb-ecec4beb2817",
+    "segundos": 0.851,
+    "bytes_procesados": 316800,
+    "bytes_facturados": 10485760,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "15_conteos_preparado",
+    "job_id": "63ce0d06-34c9-4c31-8d38-f072b42a8b9e",
+    "segundos": 3.768,
+    "bytes_procesados": 405800261,
+    "bytes_facturados": 406847488,
+    "filas_resultado": 9,
+    "filas_dml": null
+  },
+  {
+    "paso": "ddl_dw",
+    "job_id": "fddc30be-91b8-46db-b8d6-0bcd817ad31d",
+    "segundos": 7.357,
+    "bytes_procesados": 0,
+    "bytes_facturados": 0,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "carga_transaccional",
+    "job_id": "c00d6f09-dd8a-4cd6-a930-8a242f445a14",
+    "segundos": 62.033,
+    "bytes_procesados": 628193799,
+    "bytes_facturados": 1047527424,
+    "filas_resultado": null,
+    "filas_dml": null
+  },
+  {
+    "paso": "01_conteos_dw",
+    "job_id": "dd2c8fb6-a289-482d-b7dd-8f4f133df35a",
+    "segundos": 13.237,
+    "bytes_procesados": 89039229,
+    "bytes_facturados": 89128960,
+    "filas_resultado": 7,
+    "filas_dml": null
+  },
+  {
+    "paso": "02_balance_eventos",
+    "job_id": "5e3bb349-218c-489e-8e45-89d34d1f6b64",
+    "segundos": 6.365,
+    "bytes_procesados": 69814936,
+    "bytes_facturados": 70254592,
+    "filas_resultado": 18,
+    "filas_dml": null
+  },
+  {
+    "paso": "03_balance_poblacion",
+    "job_id": "b461d905-ba92-4791-a9d3-5b44c44fef58",
+    "segundos": 6.896,
+    "bytes_procesados": 41380964,
+    "bytes_facturados": 52428800,
+    "filas_resultado": 39600,
+    "filas_dml": null
+  },
+  {
+    "paso": "04_integridad",
+    "job_id": "b6ab5dc4-1cb7-4043-b683-af56a794f1f7",
+    "segundos": 8.601,
+    "bytes_procesados": 65675032,
+    "bytes_facturados": 73400320,
+    "filas_resultado": 17,
+    "filas_dml": null
+  },
+  {
+    "paso": "05_cobertura_territorial",
+    "job_id": "8c2de764-94fd-493d-9792-f82a4832f60a",
+    "segundos": 5.988,
+    "bytes_procesados": 28610813,
+    "bytes_facturados": 41943040,
+    "filas_resultado": 18,
+    "filas_dml": null
+  },
+  {
+    "paso": "01_p1_ranking",
+    "job_id": "f20cecff-fec1-4079-a877-97fefbda91f7",
+    "segundos": 54.22,
+    "bytes_procesados": 35833355,
+    "bytes_facturados": 52428800,
+    "filas_resultado": 372855,
+    "filas_dml": null
+  },
+  {
+    "paso": "02_p2_indicadores",
+    "job_id": "c000fa14-5303-4ade-aad4-75e90bc81c2a",
+    "segundos": 10.37,
+    "bytes_procesados": 22888537,
+    "bytes_facturados": 41943040,
+    "filas_resultado": 19800,
+    "filas_dml": null
+  },
+  {
+    "paso": "03_p3_asociacion",
+    "job_id": "0abc4016-cfb2-4013-8026-83292bc0891d",
+    "segundos": 10.2,
+    "bytes_procesados": 58547912,
+    "bytes_facturados": 73400320,
+    "filas_resultado": 32,
+    "filas_dml": null
+  },
+  {
+    "paso": "04_estancia",
+    "job_id": "704a02b8-dc2c-45b1-85dd-d31fa155c348",
+    "segundos": 2.58,
+    "bytes_procesados": 31490040,
+    "bytes_facturados": 32505856,
+    "filas_resultado": 9,
+    "filas_dml": null
+  }
+]

@@ -20,3 +20,9 @@ _site/
 _book/
 /.quarto/
 **/*.quarto_ipynb
+
+# Excluir ejecuciones preliminares del pipeline
+/entregas/E2_EDA/resultados_pipeline/*
+
+# Conservar los resultados de la publicación definitiva
+!/entregas/E2_EDA/resultados_pipeline/20261213T044535_762347Z/

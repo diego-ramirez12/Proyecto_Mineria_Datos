@@ -1,0 +1,1 @@
+SELECT table_id,row_count FROM `proyectomineria-511105.dw.__TABLES__` ORDER BY table_id

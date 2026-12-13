@@ -1,0 +1,18 @@
+prueba,errores
+dim_causa_diagnostico: PK,0
+dim_fecha: PK,0
+dim_municipio: PK,0
+dim_perfil_demografico: PK,0
+dim_tipo_evento: PK,0
+fact_eventos_salud: PK,0
+fact_eventos_salud: causa_diagnostico_sk,0
+fact_eventos_salud: fecha_sk,0
+fact_eventos_salud: grano,0
+fact_eventos_salud: municipio_sk,0
+fact_eventos_salud: perfil_demografico_sk,0
+fact_eventos_salud: tipo_evento_sk,0
+fact_poblacion: PK,0
+fact_poblacion: fecha_sk,0
+fact_poblacion: grano,0
+fact_poblacion: municipio_sk,0
+fact_poblacion: perfil_demografico_sk,0

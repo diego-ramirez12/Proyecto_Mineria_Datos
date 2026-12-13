@@ -1,0 +1,8 @@
+table_id,row_count
+dim_causa_diagnostico,0
+dim_fecha,0
+dim_municipio,0
+dim_perfil_demografico,0
+dim_tipo_evento,0
+fact_eventos_salud,0
+fact_poblacion,0

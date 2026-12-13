@@ -1,0 +1,23 @@
+anio_evento,anio_poblacion,nombre_municipio,sexo_normalizado,grupo_edad,poblacion,poblacion_total_sexo
+2012,2012,Santa Magdalena Jicotlán,1,15-19,0,42
+2012,2012,Santa Magdalena Jicotlán,2,15-19,5,54
+2012,2013,Santa Magdalena Jicotlán,1,15-19,5,44
+2012,2013,Santa Magdalena Jicotlán,2,15-19,5,53
+2013,2012,Santiago Tepetlapa,1,15-19,5,63
+2013,2012,Santiago Tepetlapa,2,15-19,0,63
+2013,2013,Santiago Tepetlapa,1,15-19,5,60
+2013,2013,Santiago Tepetlapa,2,15-19,0,63
+2013,2014,Santiago Tepetlapa,1,15-19,5,60
+2013,2014,Santiago Tepetlapa,2,15-19,0,63
+2015,2014,San Miguel Yotao,1,85+,0,284
+2015,2014,San Miguel Yotao,2,85+,2,321
+2015,2015,San Miguel Yotao,1,85+,0,281
+2015,2015,San Miguel Yotao,2,85+,2,329
+2015,2016,San Miguel Yotao,1,85+,0,279
+2015,2016,San Miguel Yotao,2,85+,2,324
+2016,2015,San Miguel del Río,1,85+,3,124
+2016,2015,San Miguel del Río,2,85+,2,122
+2016,2016,San Miguel del Río,1,85+,4,126
+2016,2016,San Miguel del Río,2,85+,0,121
+2016,2017,San Miguel del Río,1,85+,0,122
+2016,2017,San Miguel del Río,2,85+,4,126

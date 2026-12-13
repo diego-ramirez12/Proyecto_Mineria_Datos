@@ -1,0 +1,11 @@
+ASSERT (SELECT COUNT(*)=COUNT(DISTINCT fecha_sk) AND COUNTIF(fecha_sk=0)=1 FROM `proyectomineria-511105.dw.dim_fecha`) AS 'Llave invalida en dim_fecha';
+ASSERT (SELECT COUNT(*)=COUNT(DISTINCT municipio_sk) AND COUNTIF(municipio_sk=0)=1 FROM `proyectomineria-511105.dw.dim_municipio`) AS 'Llave invalida en dim_municipio';
+ASSERT (SELECT COUNT(*)=COUNT(DISTINCT causa_diagnostico_sk) AND COUNTIF(causa_diagnostico_sk=0)=1 FROM `proyectomineria-511105.dw.dim_causa_diagnostico`) AS 'Llave invalida en dim_causa_diagnostico';
+ASSERT (SELECT COUNT(*)=COUNT(DISTINCT perfil_demografico_sk) AND COUNTIF(perfil_demografico_sk=0)=1 FROM `proyectomineria-511105.dw.dim_perfil_demografico`) AS 'Llave invalida en dim_perfil_demografico';
+ASSERT (SELECT COUNT(*)=COUNT(DISTINCT tipo_evento_sk) AND COUNTIF(tipo_evento_sk=0)=1 FROM `proyectomineria-511105.dw.dim_tipo_evento`) AS 'Llave invalida en dim_tipo_evento';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.dw.dim_fecha` GROUP BY anio HAVING COUNT(*)>1) AS 'Clave de negocio duplicada en dim_fecha';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.dw.dim_causa_diagnostico` GROUP BY categoria_cie10 HAVING COUNT(*)>1) AS 'Clave de negocio duplicada en dim_causa_diagnostico';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.dw.dim_perfil_demografico` GROUP BY sexo,grupo_edad HAVING COUNT(*)>1) AS 'Clave de negocio duplicada en dim_perfil_demografico';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.dw.dim_municipio` GROUP BY cvegeo,version_territorial HAVING COUNT(*)>1) AS 'Clave de negocio duplicada en dim_municipio';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.dw.dim_tipo_evento` GROUP BY codigo_tipo HAVING COUNT(*)>1) AS 'Clave de negocio duplicada en dim_tipo_evento';
+ASSERT NOT EXISTS (SELECT 1 FROM `proyectomineria-511105.preparado.municipio_mapa` GROUP BY anio,cvegeo HAVING COUNT(*)!=1) AS 'Mapa municipal duplicado';

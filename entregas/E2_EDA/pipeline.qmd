@@ -1,5 +1,5 @@
 ---
-title: "Pipeline de preparación e integración"
+title: "Pipeline de preparación, carga del DW y DataMart"
 author: "Gúzman Ramírez Diego Arturo,
 Murillo Espinosa Gustavo Adrián,
 Vega Alonso Diego Hazael,
@@ -17,9 +17,9 @@ execute:
 
 ## Propósito y alcance
 
-Esta página explica **cómo se prepararon y relacionaron** las fuentes de Egresos hospitalarios (DGIS), Defunciones generales (INEGI), Afecciones (DGIS) y proyecciones poblacionales (CONAPO), durante **2012–2019**, en el proyecto de BigQuery `proyectomineria-511105`. Documenta las dependencias entre los insumos, las vistas y las consultas de validación, con énfasis en las tareas de **integración y calidad de datos de la Persona 1**.
+Esta página documenta la reconstrucción automatizada desde las tablas existentes en `staging` hasta el Data Warehouse y las consultas del DataMart, para el periodo **2012–2019**, en BigQuery (`proyectomineria-511105`). Se reutilizaron las reglas de integración y calidad ya desarrolladas y se añadieron la carga transaccional, los catálogos y los controles del almacén.
 
-El proceso descrito produjo vistas utilizables en el dataset `preparado`. **No implica que el pipeline completo de la entrega E2 —hasta la carga del DW y el DataMart— esté automatizado ni verificado desde un clon limpio.** Esa prueba de reproducibilidad y la carga de las capas analíticas requieren trabajo coordinado con el resto del equipo.
+La publicación definitiva finalizó correctamente el 13 de diciembre de 2026 (UTC), ejecución `20261213T044535_762347Z`. La reproducibilidad se comprobó mediante dos ejecuciones completas de prueba y se contrastaron sus resultados con la publicación. La reconstrucción desde los archivos originales y una ejecución independiente desde un clon limpio no están demostradas por estas evidencias.
 
 ::: {.callout-note title="Alcance de esta página"}
 El detalle de los problemas de datos, sus tratamientos y sus resultados está en [Preparación de datos](preparacion.qmd). Las consultas SQL originales y las definiciones históricas de las vistas normalizadas están en `notebooks/02_normalizacion.ipynb`; los scripts finales de integración y reconciliación se encuentran en `sql/`.
@@ -33,10 +33,10 @@ Se mantuvieron separados **los datos de entrada** y **las transformaciones**:
 |:--|:--|:--|:--|
 | Archivos de origen y muestreo | Preparación local; `notebooks/00_preparacion_staging_INEGI_DGIS_CONAPO.ipynb` | Verificar esquemas, preparar muestras y documentar la ingesta | Proceso documentado; no se afirma una ejecución integral automática |
 | Datos fuente | `proyectomineria-511105.staging` | Mantener las tablas cargadas para reproducir las transformaciones | Disponible en BigQuery durante las validaciones |
-| Normalización | `proyectomineria-511105.preparado` | Homologar claves, sexo, edades, fechas y diagnósticos | **13 vistas** creadas y documentadas |
-| Integración | `proyectomineria-511105.preparado` | Consolidar Egresos, Defunciones y CONAPO sin cambiar sus granos | **3 vistas integradas** verificadas |
+| Normalización | `proyectomineria-511105.preparado_dw` | Homologar claves, sexo, edades, fechas y diagnósticos | **13 vistas** creadas y documentadas |
+| Integración | `proyectomineria-511105.preparado_dw` | Consolidar Egresos, Defunciones y CONAPO sin cambiar sus granos | **3 vistas integradas** verificadas |
 | Controles de calidad | Consultas en `sql/validacion/` | Comprobar conservación, unicidad, vinculación y compatibilidad | Consultas ejecutadas; resultados analizados |
-| DW y DataMart | Arquitectura definida en E1 | Poblar dimensiones, hechos y ejecutar consultas analíticas | **Pendiente de evidencia de carga y validación del equipo** |
+| DW y DataMart | Arquitectura definida en E1 | Poblar dimensiones, hechos y ejecutar consultas analíticas | Publicado y validado en `dw`; consultas analíticas exportadas |
 
 ```{mermaid}
 flowchart TD
@@ -47,7 +47,7 @@ flowchart TD
     CI["conapo_integrado"]
     A["afecciones_normalizadas"]
     V["Pruebas de conservación y reconciliación"]
-    DW["Carga DW / DataMart — responsabilidad del equipo"]
+    DW["Carga DW / DataMart"]
     S --> N
     N --> EI
     S --> DI
@@ -58,8 +58,10 @@ flowchart TD
     DI --> V
     CI --> V
     A --> V
-    V -.->|Insumos validados, no carga demostrada| DW
+    V -->|Insumos validados| DW
 ```
+
+Las vistas originales en `preparado` se conservaron; la publicación reconstruye las mismas dependencias en `preparado_dw`.
 
 La salida de esta etapa **no es una única tabla combinada**. Cada fuente conserva su granularidad; las relaciones entre ellas se evalúan mediante claves y agregaciones apropiadas.
 
@@ -79,6 +81,8 @@ Los conteos de hospitalizaciones o defunciones de estas muestras **no son estima
 :::
 
 ## Dependencias y orden de creación de vistas
+
+Los nombres de vistas de esta sección corresponden al diseño original; el orquestador adapta las referencias al dataset de destino configurado.
 
 La secuencia se obtiene de las definiciones originales de las vistas consultadas en BigQuery. El orden es importante para evitar referenciar vistas todavía inexistentes.
 
@@ -186,34 +190,13 @@ E2_EDA/
 
 El notebook **`02_normalizacion.ipynb` contiene las definiciones originales de las 13 vistas normalizadas**; los tres archivos de `integracion/` contienen la creación de vistas finales. Los scripts de `validacion/` verifican resultados, pero no transforman las fuentes. Las vistas en BigQuery se crean con `CREATE OR REPLACE VIEW`, por lo que **repetir esas instrucciones reemplaza la definición de la vista**, no vuelve a cargar una tabla física.
 
-## Reproducibilidad: estado actual y requisitos para el cierre
+## Orquestación y reglas de integración
 
-**Lo que ya se demostró:** las vistas de normalización e integración existen en BigQuery; se preservaron los conteos previstos, se verificaron las reglas y las reconciliaciones produjeron resultados analizados.
+El punto de entrada es `pipeline.py`; `config_pipeline.json` centraliza proyecto, datasets, ubicación y catálogos. El código SQL independiente se organiza en `sql/normalizacion/`, `sql/integracion/`, `sql/validacion/`, `sql/preparacion/`, `sql/carga_dw/`, `sql/validacion_dw/` y `sql/datamart/`. Los controles y consultas recuperados del notebook 03 se ejecutan sin abrir el notebook; las consultas de EDA generan los CSV de frecuencias y municipios. Los resultados exploratorios anteriores deben distinguirse de las consultas del DW con las reglas definitivas.
 
-**Lo que todavía no se demostró:** que una persona ajena al desarrollo pueda clonar el repositorio y generar automáticamente, con un único comando, todas las capas desde los archivos fuente hasta el DW y el DataMart. La guía de E2 exige específicamente esa prueba.
+La guía de ejecución se encuentra en el [README del repositorio](../../README.md). Se parte de las 26 tablas existentes, no se descarga ni se vuelve a muestrear la información. La semilla histórica documentada en el notebook de ingesta es 42; no interviene en la recarga desde staging. Las dependencias de la ejecución se fijaron en `requirements-pipeline-lock.txt` y las credenciales se obtienen mediante ADC.
 
-Antes de declarar el pipeline completo como reproducible, el equipo deberá:
-
-1. **Definir un único punto de entrada**, con configuración de proyecto, datasets, rutas y orden de dependencias, que ejecute la ingesta, preparación, validaciones y carga del DW. Este orquestador **no está documentado aquí como implementado**.
-2. **Incorporar la creación automática de las 13 vistas** usando sus definiciones originales; que aparezcan en un notebook no sustituye su ejecución ordenada.
-3. **Automatizar los controles esenciales** para detectar errores en lugar de solo mostrar tablas de resultados: conservación, claves, unicidad, categorías y referencias válidas.
-4. **Registrar entradas y salidas** de cada etapa y las decisiones de limpieza; declarar las semillas y parámetros efectivos del muestreo.
-5. **Fijar dependencias y proteger las credenciales**. No incorporar archivos JSON de cuentas de servicio ni secretos al repositorio público.
-6. **Completar la carga del esquema estrella y el DataMart**, con evidencia de dimensiones, hechos, ausencia de claves huérfanas y consultas analíticas del proyecto E1.
-7. **Ejecutar una prueba externa desde un clon limpio**, realizada por otra persona del equipo, y documentar tanto el procedimiento como los resultados.
-
-Estas acciones son **pendientes de la entrega global**, no evidencia de un fallo de las vistas que ya validamos.
-
-## Responsabilidades y transferencia al equipo
-
-| Actividad | Responsable principal / coordinación | Estado descrito |
-|:--|:--|:--|
-| Preparación de staging, diagnósticos, normalización y reconciliación | Persona 1 | Implementado y comprobado en BigQuery |
-| EDA, reducción y evaluación del muestreo | Personas del equipo asignadas a esas tareas | Sus evidencias se incorporan por separado |
-| Carga del DW, dimensiones, tabla de hechos y DataMart | Persona 4 | Pendiente de evidencia en esta página |
-| Orquestación integral y prueba desde clon limpio | Trabajo coordinado del equipo | Pendiente |
-
-Para evitar errores posteriores, se deben respetar estas reglas de transferencia:
+Los siguientes criterios se aplican al integrar las fuentes:
 
 - **Egresos:** identificador `(anio_edicion, id_egreso)` y una fila por hospitalización.
 - **Afecciones:** relación **1:N** con Egresos; no sumar afecciones como egresos independientes.
@@ -222,6 +205,200 @@ Para evitar errores posteriores, se deben respetar estas reglas de transferencia
 - **Fechas:** distinguir año de edición del año de ocurrencia o análisis.
 - **Categorías no conciliables:** conservar las marcas de calidad y documentar cualquier filtrado analítico posterior.
 
-## Conclusión
+## Decisiones metodológicas para la carga del almacén
 
-La fase de integración ofrece **fuentes preparadas y contrastadas**, con reglas homogéneas y evidencia de conservación y compatibilidad entre claves. La documentación permite identificar de dónde procede cada vista, cómo se creó y qué consultas se utilizaron para verificarla. El siguiente paso del equipo es utilizar estos insumos en el análisis y la carga del DW, además de realizar la **prueba integral de reproducibilidad** exigida por la entrega E2.
+### Motivo de egreso hospitalario
+
+Se estableció el código `MOTEGRE = 5` como identificador de los egresos hospitalarios por defunción para las ediciones comprendidas entre 2012 y 2019. Los registros con motivo desconocido se mantienen como valores faltantes para evitar clasificarlos incorrectamente.
+
+### Tratamiento de días de estancia hospitalaria
+
+Se consideran válidos los valores no negativos de la variable `DIAS_ESTA`, incluyendo las estancias de cero días. Los valores negativos y faltantes se excluyen del cálculo de las medidas de estancia, sin eliminar los eventos hospitalarios correspondientes.
+
+Los valores atípicos positivos se conservan debido a que no existe evidencia suficiente para clasificarlos como errores de registro. No se establece un límite superior arbitrario, evitando introducir sesgos derivados de la eliminación injustificada de observaciones.
+
+### Catálogo de causas y diagnósticos CIE-10
+
+Se seleccionó el catálogo `DIAGNOSTICOS_20240416.xlsx` (abril de 2024). De sus 14,498 registros se recuperaron 1,811 categorías de tres caracteres y 260 categorías representadas con una X adicional de acuerdo con el descriptor. Al homologar estas últimas se obtuvieron **2,071 categorías únicas**, con sus descripciones y capítulos originales. Se utiliza el identificador `DGIS_CIE_ABRIL_2024_20240416` para la versión de referencia.
+
+El miembro desconocido conserva eventos que no encuentran una categoría aplicable. La publicación registra dos egresos con causa desconocida y ninguna defunción con esa condición. Una coincidencia de categoría no certifica la vigencia histórica de cada subcategoría ni la validez como causa básica o afección principal. No se aplican retrospectivamente las marcas de vigencia de 2024 como regla de exclusión de eventos.
+
+### Homologación territorial de los municipios
+
+Para la integración de las fuentes poblacionales y sanitarias se adoptó como referencia el Marco Geoestadístico de diciembre de 2022, utilizado en la reconstrucción y las proyecciones municipales de CONAPO.
+
+Se consultaron el descriptor de datos de CONAPO 2024, el catálogo municipal de INEGI, el registro de actualizaciones y la tabla de equivalencias municipales. Se verificó la coincidencia de las 2,475 claves municipales entre ambos catálogos.
+
+Mediante la integración de las clasificaciones territoriales de CONAPO y los registros de creación de municipios de INEGI, se identificaron 44 municipios que requieren precaución territorial para las comparaciones históricas.
+
+Se estableció un criterio conservador mediante el cual los eventos sanitarios de estos municipios se conservan en miembros separados, identificados como `EVENTOS_HIST_NO_HOMOLOGADO`, mientras que la población utiliza la versión `CONAPO_MG2022`.
+
+Las comparaciones entre eventos e indicadores poblacionales se realizan mediante el año y la llave sustituta municipal, evitando relacionar registros pertenecientes a versiones territoriales incompatibles.
+
+Esta estrategia permite conservar los registros originales sin realizar redistribuciones geográficas arbitrarias. Los municipios restantes se consideran comparables por coincidencia nominal de sus claves, reconociendo que esta condición no garantiza una equivalencia exhaustiva de sus límites históricos.
+
+Como limitación, no se dispone de información suficiente para establecer todas las vigencias territoriales históricas requeridas por una implementación completa de SCD Tipo 2. Por ello, se utilizan versiones geográficas de referencia y miembros históricos no homologados, sin asignar fechas de vigencia no verificadas.
+
+
+### Tratamiento de las muestras y alcance del análisis
+
+Se conservaron las muestras originales de 70,000 registros por edición de las fuentes de defunciones y egresos hospitalarios, correspondientes al periodo 2012-2019. No se realizó un nuevo muestreo ni se aplicaron factores de expansión, debido a que no se dispone de una justificación estadística suficiente para estimar los totales poblacionales a partir de las muestras.
+
+El análisis de los eventos sanitarios tiene un alcance descriptivo y exploratorio, utilizando frecuencias observadas, proporciones internas, rankings de causas y asociaciones estadísticas mediante los coeficientes de correlación de Pearson y Spearman.
+
+Los indicadores demográficos se calcularon utilizando las estimaciones poblacionales de CONAPO. Sin embargo, no se calcularon tasas reales de mortalidad o morbilidad municipal utilizando directamente los eventos muestreados como numeradores.
+
+### Validación y normalización temporal
+
+Se compararon las reglas de normalización temporal originales con las utilizadas durante la construcción del conjunto analítico validado.
+
+La metodología basada únicamente en la pertenencia del año de ocurrencia al periodo de estudio identificó 557,308 defunciones con año válido, mientras que la normalización original identificó 557,177.
+
+| Año de edición | Metodología simple | Normalización original | Diferencia |
+|:--|--:|--:|--:|
+| 2012 | 68,306 | 68,306 | 0 |
+| 2013 | 69,741 | 69,741 | 0 |
+| 2014 | 69,793 | 69,743 | 50 |
+| 2015 | 69,862 | 69,846 | 16 |
+| 2016 | 69,886 | 69,838 | 48 |
+| 2017 | 69,910 | 69,907 | 3 |
+| 2018 | 69,893 | 69,891 | 2 |
+| 2019 | 69,917 | 69,905 | 12 |
+| **Total** | **557,308** | **557,177** | **131** |
+
+Mediante consultas de validación en BigQuery se comprobó que los 131 registros discrepantes presentan la clasificación `INCONSISTENCIA_TEMPORAL`, representando aproximadamente el 0.0234 % de la muestra de defunciones.
+
+Se decidió conservar las reglas de normalización originales debido a sus controles adicionales de coherencia temporal.
+
+Los eventos sin año de análisis válido se conservaron mediante el miembro desconocido de la dimensión fecha (`fecha_sk = 0`), evitando eliminar información o realizar imputaciones temporales sin fundamento.
+
+La validación de la tabla de hechos confirmó la existencia de 2,701 filas agregadas que representan 2,823 defunciones sin año de análisis válido. En conjunto con las 557,177 defunciones temporalmente válidas, se conservó la totalidad de los 560,000 eventos originales.
+
+Los registros sin año válido no se consideran en las consultas analíticas que requieren una referencia temporal específica.
+
+## Carga del Data Warehouse
+
+Se ejecuta el DDL de E1 y después los scripts numerados de `sql/carga_dw/` en una única transacción. Se vacían los hechos y las dimensiones del destino, se cargan las dimensiones y luego los hechos; las comprobaciones críticas abortan la transacción ante inconsistencias. Las siete tablas mantienen el grano diseñado en E1. La llave municipal distingue las versiones territoriales; se utilizan llaves deterministas y numeración ordenada de hechos. Las claves de hechos no identifican personas.
+
+| Tabla | Filas de la publicación |
+|:--|--:|
+| `dim_fecha` | 9 |
+| `dim_municipio` | 2,520 |
+| `dim_causa_diagnostico` | 2,072 |
+| `dim_perfil_demografico` | 57 |
+| `dim_tipo_evento` | 3 |
+| `fact_eventos_salud` | 892,253 |
+| `fact_poblacion` | 712,800 |
+
+La dimensión municipal incluye 2,475 miembros de referencia, 44 históricos no homologados y un desconocido. La población tiene 2,475 × 8 × 2 × 18 = 712,800 filas. En los hechos sanitarios se agrupa por fecha, municipio, causa, perfil demográfico y tipo de evento. No se unen afecciones adicionales al conteo de egresos; las medidas hospitalarias se recuperan por `(anio_edicion, id_egreso)`. Para motivos de egreso se adoptó `MOTEGRE=5` según la confirmación del equipo; no se adjuntaron aquí los ocho diccionarios históricos que permitan una auditoría independiente de esa regla.
+
+## Validaciones de la publicación
+
+| Tipo | Filas agregadas | Eventos preparados | Eventos DW | Diferencia |
+|:--|--:|--:|--:|--:|
+| Defunción | 472,427 | 560,000 | 560,000 | 0 |
+| Egreso | 419,826 | 560,000 | 560,000 | 0 |
+| **Total** | **892,253** | **1,120,000** | **1,120,000** | **0** |
+
+Las 17 pruebas de `04_integridad.csv` presentan cero errores: siete controles de llaves primarias, ocho referencias dimensionales y dos comprobaciones de grano. Las 18 filas de balance por tipo y año (incluido año desconocido) tienen diferencia cero. Se conservan 1,984,410 días de estancia y 560,000 estancias válidas, según los balances de origen y DW. La reconciliación de población por año, municipio y sexo tiene 39,600 filas, todas con diferencia cero; no se suma el total por sexo repetido por edad.
+
+| Año | Población de origen | Población DW | Diferencia |
+|--:|--:|--:|--:|
+| 2012 | 118,060,514 | 118,060,514 | 0 |
+| 2013 | 119,597,654 | 119,597,654 | 0 |
+| 2014 | 121,048,604 | 121,048,604 | 0 |
+| 2015 | 122,368,490 | 122,368,490 | 0 |
+| 2016 | 123,587,407 | 123,587,407 | 0 |
+| 2017 | 124,777,172 | 124,777,172 | 0 |
+| 2018 | 125,995,825 | 125,995,825 | 0 |
+| 2019 | 127,215,666 | 127,215,666 | 0 |
+
+### Cobertura territorial
+
+| Tipo | No homologados | % de eventos del tipo | Municipio desconocido | Referencia nominal |
+|:--|--:|--:|--:|--:|
+| Defunción | 14,910 | 2.6625 | 5,628 | 539,462 |
+| Egreso | 14,714 | 2.6275 | 5,141 | 540,145 |
+| Total | 29,624 | 2.6450 | 10,769 | 1,079,607 |
+
+La marca territorial no elimina eventos. Los miembros históricos se excluyen de las comparaciones con población por medio de la llave municipal; la referencia nominal tampoco garantiza que todos los eventos sean aptos para el análisis (por ejemplo, puede faltar el año).
+
+Las consultas y evidencias se encuentran en `sql/validacion_dw/` y [evidencias/README.md](evidencias/README.md). Los CSV conservan el detalle de los controles.
+
+## DataMart: resultados e interpretación
+
+Las consultas fuente están en `sql/datamart/`; el proceso genera CSV completos y SQL con los destinos efectivos. Los ejemplos siguientes se obtuvieron de la publicación, no son datos simulados.
+
+### P1. Principales causas observadas
+
+`01_p1_ranking.sql` suma los eventos por año, municipio, versión territorial, tipo y categoría y calcula `DENSE_RANK() OVER (PARTITION BY anio,cvegeo,version_territorial,codigo_tipo ORDER BY eventos_observados DESC)`. Se muestran las primeras cinco posiciones, incluyendo empates. Excluye llaves desconocidas de fecha, municipio y causa. El resultado contiene **372,855 filas**.
+
+Ejemplo: municipio de Aguascalientes (`01001`), 2019, versión `CONAPO_MG2022`.
+
+| Tipo | Categoría | Eventos observados | Posición |
+|:--|:--|--:|--:|
+| Defunción | E11 | 29 | 1 |
+| Defunción | I21 | 24 | 2 |
+| Defunción | J44 | 24 | 2 |
+| Egreso | O80 | 83 | 1 |
+| Egreso | N18 | 75 | 2 |
+| Egreso | C91 | 18 | 3 |
+
+En esta muestra, E11 encabeza las defunciones del municipio y O80 los egresos; I21 y J44 empatan. Los conteos no representan la mortalidad ni morbilidad total del municipio. En el conjunto del ranking, I21 aparece en primera posición en 8,453 grupos municipio-versión-año de defunciones y O80 en 11,420 grupos de egresos (incluye empates). No debe interpretarse como número de municipios distintos ni como frecuencia nacional total.
+
+### P2. Indicadores demográficos
+
+`02_p2_indicadores.sql` agrega población dentro del año por municipio y utiliza los grupos 0–14, 15–64 y 65+. Devuelve **19,800 filas** municipio-año. Ejemplo de Aguascalientes:
+
+| Año | Población | % 65+ | Índice de envejecimiento | Dependencia | Hombres por 100 mujeres |
+|--:|--:|--:|--:|--:|--:|
+| 2012 | 849,528 | 5.26 | 17.64 | 54.01 | 95.01 |
+| 2019 | 956,982 | 6.50 | 24.50 | 49.31 | 95.71 |
+
+Aumentó la población y la proporción de 65 años o más. El índice de envejecimiento pasó de aproximadamente 18 a 24.5 mayores por cada 100 menores de 15 años, mientras que la razón de dependencia disminuyó. Son indicadores de población estimada, no resultados inferidos de los eventos sanitarios.
+
+### P3. Asociación entre estructura poblacional y eventos
+
+`03_p3_asociacion.sql` relaciona la fracción de población de 65+ con la proporción interna de I21 en defunciones y O80 en egresos. Agrega primero los hechos, cruza por año y `municipio_sk`, exige población positiva y compara umbrales de 1 y 20 eventos observados. Spearman se calcula como la correlación de los rangos medios (incluidos empates). Devuelve **32 filas**. Ejemplo de 2019:
+
+| Tipo y causa | Umbral | Municipios | Pearson | Spearman | Cuota agrupada (%) |
+|:--|--:|--:|--:|--:|--:|
+| Defunción I21 | 1 | 2,426 | 0.081 | -0.0004 | 14.16 |
+| Defunción I21 | 20 | 609 | 0.263 | 0.282 | 13.94 |
+| Egreso O80 | 1 | 2,428 | -0.197 | -0.310 | 16.47 |
+| Egreso O80 | 20 | 655 | -0.259 | -0.255 | 16.13 |
+
+En 2019 la asociación para I21 es casi nula por rangos con umbral 1 y positiva con umbral 20; para O80 es negativa en ambos escenarios. El umbral cambia los municipios incluidos y no constituye una corrección del diseño muestral. Las asociaciones son ecológicas y descriptivas; no establecen causalidad ni riesgo individual.
+
+### Consulta complementaria: estancias hospitalarias
+
+`04_estancia.sql` calcula un promedio ponderado por el número de estancias válidas, no un promedio de promedios. Incluye una fila de año desconocido y ocho filas de años válidos.
+
+| Indicador global de la muestra | Resultado |
+|:--|--:|
+| Egresos observados | 560,000 |
+| Días acumulados | 1,984,410 |
+| Estancias válidas | 560,000 |
+| Estancia promedio | 3.54 días |
+| Egresos por defunción | 12,174 |
+| Proporción de egresos por defunción | 2.1739 % |
+
+Entre los años válidos, la estancia media oscila entre 3.35 días (2016) y 3.70 días (2013). El año desconocido reúne 1,078 egresos y su promedio es 9.93 días; no corresponde a un año calendario. Se conservaron valores positivos extremos, por lo que el promedio puede ser sensible a ellos. El porcentaje de egresos por defunción se refiere a la muestra hospitalaria y no equivale a una tasa poblacional ni se suma a las defunciones INEGI.
+
+Los CSV de P3 y estancia están completos en `evidencias/datamart/`; allí también se incluyen extractos de P1/P2 y resúmenes derivados. Las salidas completas se pueden regenerar desde staging.
+
+## Reproducibilidad y publicación
+
+| Ejecución (UTC) | Destinos | Duración registrada |
+|:--|:--|--:|
+| `20261213T024040_224713Z` | `preparado_pruebas`, `dw_pruebas` | 1,292.18 s |
+| `20261213T040845_541109Z` | `preparado_pruebas`, `dw_pruebas` | 1,439.90 s |
+| `20261213T044535_762347Z` | `preparado_dw`, `dw` | 879.91 s |
+
+`comparar_corridas.py` confirmó las nueve comprobaciones de las dos corridas de prueba: conteos y huellas, balances de eventos y población, integridad, cobertura territorial y las cuatro consultas DataMart. Las huellas y conteos de las siete tablas de publicación coinciden exactamente con la segunda corrida de prueba. En una comparación posterior de los nueve CSV exportados, ocho coincidieron byte a byte y P3 coincidió dentro de la tolerancia numérica del comparador (relativa 1e-9, absoluta 1e-10). No se utilizó el comparador original para cruzar destinos diferentes, pues exige configuración idéntica.
+
+La ejecución definitiva registró `EXITO.txt` con `completo`, 62 operaciones auditadas y 879.91 segundos de duración (aproximadamente 14 min 40 s). Los tiempos dependen de BigQuery y no constituyen una garantía. Los logs, configuraciones y comprobaciones se conservaron en `evidencias/reproducibilidad/`. El comando de publicación es `python entregas/E2_EDA/pipeline.py --publicar` con los destinos definitivos; la prueba ordinaria debe usar destinos separados y no requiere publicar.
+
+## Limitaciones y conclusión
+
+La automatización parte de staging disponible y no acredita la ingesta desde archivos originales ni una ejecución por otra persona desde un clon limpio. Se mantienen las limitaciones de las muestras, los diagnósticos históricos y la equivalencia territorial nominal. El diseño territorial conserva versiones de referencia sin pretender reconstruir un SCD Tipo 2 exhaustivo. Los resultados publicados conservan los 1,120,000 eventos y 712,800 filas de población, respetan el grano y pasan los controles ejecutados; las consultas permiten análisis descriptivos y reproducibles con las entradas disponibles.

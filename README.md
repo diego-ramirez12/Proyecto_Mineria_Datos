@@ -33,7 +33,7 @@ Proyecto_Mineria_Datos/
 │   │   ├── riesgos_supuestos.qmd
 │   │   └── uso_ia.qmd
 │   │
-│   └── E1_arquitectura_dw/
+│   ├── E1_arquitectura_dw/
 │       ├── fuentes.qmd
 │       ├── arquitectura.qmd
 │       ├── estrella.qmd
@@ -42,6 +42,17 @@ Proyecto_Mineria_Datos/
 │       ├── uso_ia.qmd
 │       ├── sql/
 │       └── img/
+│
+│   └── E2_EDA/
+│       ├── notebooks/
+│       ├── sql/
+│       ├── configuracion/
+│       ├── evidencias/
+│       ├── config_pipeline.json
+│       ├── pipeline.py
+│       ├── comparar_corridas.py
+│       ├── requirements-pipeline-lock.txt
+│       └── pipeline.qmd
 │
 ├── _quarto.yml
 ├── index.qmd

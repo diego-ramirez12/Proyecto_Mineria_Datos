@@ -1,0 +1,139 @@
+2026-12-12 22:08:45,542 INFO Proyecto proyectomineria-511105 | ubicación US | destinos preparado_pruebas, dw_pruebas
+2026-12-12 22:08:45,729 INFO Ejecutando inventario_staging
+2026-12-12 22:08:52,278 INFO {'paso': 'inventario_staging', 'job_id': '15346c3e-7649-46d1-bc34-329579ea6c67', 'segundos': 6.549, 'bytes_procesados': 10485760, 'bytes_facturados': 10485760, 'filas_resultado': 26, 'filas_dml': None}
+2026-12-12 22:08:52,306 INFO Ejecutando inventario
+2026-12-12 22:08:55,719 INFO {'paso': 'inventario', 'job_id': '02ba4759-7f64-417c-8143-1c11c4265264', 'segundos': 3.412, 'bytes_procesados': 10485760, 'bytes_facturados': 10485760, 'filas_resultado': 858, 'filas_dml': None}
+2026-12-12 22:08:57,695 INFO Ejecutando vistas_originales
+2026-12-12 22:09:10,136 INFO {'paso': 'vistas_originales', 'job_id': '54f54fb5-9e0c-4fee-b2cf-8c884a599f0a', 'segundos': 12.441, 'bytes_procesados': 10485760, 'bytes_facturados': 10485760, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:09:12,978 INFO Ejecutando dw_original
+2026-12-12 22:09:42,552 INFO {'paso': 'dw_original', 'job_id': '06e57f44-d281-4d57-95d7-986067a8d264', 'segundos': 29.574, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': 7, 'filas_dml': None}
+2026-12-12 22:09:49,133 INFO Ejecutando 01_conapo_geografia
+2026-12-12 22:09:55,188 INFO {'paso': '01_conapo_geografia', 'job_id': '5e95a1a9-b651-47f8-b93a-581b313cf312', 'segundos': 6.055, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:09:55,189 INFO Ejecutando 02_conapo_sexo
+2026-12-12 22:10:12,588 INFO {'paso': '02_conapo_sexo', 'job_id': '16e893b7-b508-41f2-badf-492427d371d0', 'segundos': 17.398, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:10:12,589 INFO Ejecutando 03_conapo_edad
+2026-12-12 22:10:37,172 INFO {'paso': '03_conapo_edad', 'job_id': 'bb8528f4-877f-4d4f-8105-4098c66fcbd9', 'segundos': 24.583, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:10:37,173 INFO Ejecutando 04_egresos_geografia
+2026-12-12 22:10:53,145 INFO {'paso': '04_egresos_geografia', 'job_id': 'b53764c8-cb5c-4dc1-a34b-a51ea4c88df7', 'segundos': 15.972, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:10:53,146 INFO Ejecutando 05_egresos_edad
+2026-12-12 22:11:26,326 INFO {'paso': '05_egresos_edad', 'job_id': 'f1ad83aa-5e00-4097-9b77-a0670964b75c', 'segundos': 33.18, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:11:26,330 INFO Ejecutando 06_egresos_tiempo
+2026-12-12 22:11:41,365 INFO {'paso': '06_egresos_tiempo', 'job_id': 'b434a4a9-eaa0-4e84-8ad1-a34313d12135', 'segundos': 15.035, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:11:41,367 INFO Ejecutando 07_egresos_diagnosticos
+2026-12-12 22:11:47,108 INFO {'paso': '07_egresos_diagnosticos', 'job_id': '2713d4a1-4e13-4ddd-8b18-84bf7d650a3a', 'segundos': 5.741, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:11:47,109 INFO Ejecutando 08_defunciones_geografia
+2026-12-12 22:11:50,669 INFO {'paso': '08_defunciones_geografia', 'job_id': '2609b70e-7c0b-414b-8ae0-f126e91a960a', 'segundos': 3.559, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:11:50,670 INFO Ejecutando 09_defunciones_edad
+2026-12-12 22:12:21,628 INFO {'paso': '09_defunciones_edad', 'job_id': 'f3eea8aa-b8a3-4b5e-9a8c-1b748ac43c52', 'segundos': 30.958, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:12:21,643 INFO Ejecutando 10_defunciones_tiempo
+2026-12-12 22:12:27,164 INFO {'paso': '10_defunciones_tiempo', 'job_id': '83a8b6de-1ccf-4070-8f12-395c3264ad40', 'segundos': 5.522, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:12:27,165 INFO Ejecutando 11_defunciones_causa
+2026-12-12 22:12:53,354 INFO {'paso': '11_defunciones_causa', 'job_id': '2a28f974-fe88-4138-8f7f-bc32ec97cc86', 'segundos': 26.189, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:12:53,355 INFO Ejecutando 12_afecciones_vinculadas
+2026-12-12 22:13:09,748 INFO {'paso': '12_afecciones_vinculadas', 'job_id': 'ecbf4308-eb4e-404a-9c0a-b37c6f75f8fd', 'segundos': 16.393, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:13:09,750 INFO Ejecutando 13_afecciones_normalizadas
+2026-12-12 22:13:15,702 INFO {'paso': '13_afecciones_normalizadas', 'job_id': '53d89b31-6d53-46bc-918f-216adf87457f', 'segundos': 5.952, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:13:15,703 INFO Ejecutando conapo_integrado
+2026-12-12 22:13:22,199 INFO {'paso': 'conapo_integrado', 'job_id': 'fb865bd0-193e-48c0-8e4f-eaf741df2124', 'segundos': 6.496, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:13:22,200 INFO Ejecutando defunciones_integradas
+2026-12-12 22:13:23,335 INFO {'paso': 'defunciones_integradas', 'job_id': '20093530-43a5-4032-8796-7733b2724f55', 'segundos': 1.135, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:13:23,336 INFO Ejecutando egresos_integrados
+2026-12-12 22:13:24,611 INFO {'paso': 'egresos_integrados', 'job_id': '1c0e2ae9-f49d-4e70-8e17-16913de5fdf0', 'segundos': 1.275, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:13:24,613 INFO Ejecutando reconciliacion_egresos_afecciones
+2026-12-12 22:13:38,110 INFO {'paso': 'reconciliacion_egresos_afecciones', 'job_id': 'd7601555-9726-4ddb-b5b0-0a62eac98300', 'segundos': 13.498, 'bytes_procesados': 399640261, 'bytes_facturados': 400556032, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:13:38,111 INFO Ejecutando reconciliacion_global_1
+2026-12-12 22:14:05,232 INFO {'paso': 'reconciliacion_global_1', 'job_id': '53989da5-022a-4aa9-bc39-7964edb8cfee', 'segundos': 27.121, 'bytes_procesados': 53480210, 'bytes_facturados': 115343360, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:14:05,233 INFO Ejecutando reconciliacion_global_2
+2026-12-12 22:14:15,804 INFO {'paso': 'reconciliacion_global_2', 'job_id': 'b9a1d4eb-a16a-47cd-9ff7-4f7ea250e352', 'segundos': 10.571, 'bytes_procesados': 59182610, 'bytes_facturados': 115343360, 'filas_resultado': 2, 'filas_dml': None}
+2026-12-12 22:14:15,805 INFO Ejecutando reconciliacion_global_3
+2026-12-12 22:14:40,802 INFO {'paso': 'reconciliacion_global_3', 'job_id': 'be25129f-8272-427f-80ef-9cb87cd36323', 'segundos': 24.997, 'bytes_procesados': 59811170, 'bytes_facturados': 115343360, 'filas_resultado': 4, 'filas_dml': None}
+2026-12-12 22:14:40,831 INFO Ejecutando reconciliacion_global_4
+2026-12-12 22:14:58,294 INFO {'paso': 'reconciliacion_global_4', 'job_id': '5c6935c7-9b0a-4967-a7bf-91cdec00e5ef', 'segundos': 17.463, 'bytes_procesados': 7954560, 'bytes_facturados': 10485760, 'filas_resultado': 22, 'filas_dml': None}
+2026-12-12 22:14:58,295 INFO Ejecutando reconciliacion_global_5
+2026-12-12 22:15:17,069 INFO {'paso': 'reconciliacion_global_5', 'job_id': 'e1aa815c-034f-457d-81a5-dc411f3955d7', 'segundos': 18.774, 'bytes_procesados': 45908663, 'bytes_facturados': 115343360, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:15:17,070 INFO Ejecutando reconciliacion_global_6
+2026-12-12 22:15:36,528 INFO {'paso': 'reconciliacion_global_6', 'job_id': '6159c1ff-bbf0-45e9-8adf-0fe2900a5da0', 'segundos': 19.458, 'bytes_procesados': 45591863, 'bytes_facturados': 115343360, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:15:36,529 INFO Ejecutando validacion_conapo_integrado
+2026-12-12 22:16:08,948 INFO {'paso': 'validacion_conapo_integrado', 'job_id': '510143b7-adcf-44d8-bb38-cd19dcda38f8', 'segundos': 32.419, 'bytes_procesados': 7326000, 'bytes_facturados': 10485760, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:16:08,949 INFO Ejecutando validacion_defunciones_integradas
+2026-12-12 22:16:30,538 INFO {'paso': 'validacion_defunciones_integradas', 'job_id': '77b79c52-dafc-4452-8f03-337c94b3ce70', 'segundos': 21.589, 'bytes_procesados': 23593600, 'bytes_facturados': 24117248, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:16:30,540 INFO Ejecutando validacion_egresos_integrados
+2026-12-12 22:16:42,807 INFO {'paso': 'validacion_egresos_integrados', 'job_id': '458d21d1-e9a5-4854-9dad-8a1e0b352456', 'segundos': 12.268, 'bytes_procesados': 43865510, 'bytes_facturados': 104857600, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:16:42,809 INFO Ejecutando calidad
+2026-12-12 22:16:47,975 INFO {'paso': 'calidad', 'job_id': '09dc6cd4-f1f0-4109-971b-4d7370d3e7e5', 'segundos': 5.166, 'bytes_procesados': 36364984, 'bytes_facturados': 167772160, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:16:47,976 INFO Ejecutando egresos_anuales
+2026-12-12 22:17:20,712 INFO {'paso': 'egresos_anuales', 'job_id': '44f27819-94ab-4113-bf6e-9e7c7207f7fe', 'segundos': 32.736, 'bytes_procesados': 14939834, 'bytes_facturados': 15728640, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:17:20,713 INFO Ejecutando defunciones_anuales
+2026-12-12 22:18:03,305 INFO {'paso': 'defunciones_anuales', 'job_id': 'eb20c311-a3a4-4b4c-9705-86f32c799e4b', 'segundos': 42.592, 'bytes_procesados': 21280000, 'bytes_facturados': 22020096, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:18:03,306 INFO Ejecutando control_conapo
+2026-12-12 22:18:24,603 INFO {'paso': 'control_conapo', 'job_id': '42b74e21-08ba-4860-b9d5-3732871a0426', 'segundos': 21.298, 'bytes_procesados': 7009200, 'bytes_facturados': 10485760, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:18:24,604 INFO Ejecutando conapo_anual
+2026-12-12 22:18:29,811 INFO {'paso': 'conapo_anual', 'job_id': '1462396d-1376-4ac9-a768-f0d68fe6f78b', 'segundos': 5.207, 'bytes_procesados': 9959400, 'bytes_facturados': 20971520, 'filas_resultado': 8, 'filas_dml': None}
+2026-12-12 22:18:29,812 INFO Ejecutando balance
+2026-12-12 22:19:08,808 INFO {'paso': 'balance', 'job_id': 'd97612d6-87ba-4a34-afda-92ba292446ed', 'segundos': 38.996, 'bytes_procesados': 25867701, 'bytes_facturados': 178257920, 'filas_resultado': 2, 'filas_dml': None}
+2026-12-12 22:19:08,810 INFO Ejecutando 05_validacion_integracion
+2026-12-12 22:19:28,523 INFO {'paso': '05_validacion_integracion', 'job_id': '6b42d939-77ef-4190-9e1b-c615d9916cdb', 'segundos': 19.714, 'bytes_procesados': 49221647, 'bytes_facturados': 178257920, 'filas_resultado': 19, 'filas_dml': None}
+2026-12-12 22:19:28,525 INFO Ejecutando frecuencias
+2026-12-12 22:20:05,446 INFO {'paso': 'frecuencias', 'job_id': '3be97973-6215-45ab-a37e-88dd97fd188a', 'segundos': 36.921, 'bytes_procesados': 8437753, 'bytes_facturados': 20971520, 'filas_resultado': 17428, 'filas_dml': None}
+2026-12-12 22:20:05,452 INFO Ejecutando municipios
+2026-12-12 22:20:54,550 INFO {'paso': 'municipios', 'job_id': '8961a280-cd79-4a84-bb34-a42a2d2a7704', 'segundos': 49.098, 'bytes_procesados': 39022700, 'bytes_facturados': 39845888, 'filas_resultado': 19800, 'filas_dml': None}
+2026-12-12 22:20:54,563 INFO Ejecutando reglas_hospitalarias
+2026-12-12 22:21:02,229 INFO {'paso': 'reglas_hospitalarias', 'job_id': 'ae74407d-963e-49ad-a5c0-12f14b23a747', 'segundos': 7.666, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:21:02,231 INFO Ejecutando 10_poblacion_base
+2026-12-12 22:21:14,336 INFO {'paso': '10_poblacion_base', 'job_id': '086a031a-0c23-46ce-b73c-a29085b13602', 'segundos': 12.105, 'bytes_procesados': 8441376, 'bytes_facturados': 10485760, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:21:14,337 INFO Ejecutando 11_egresos_medidas
+2026-12-12 22:21:26,565 INFO {'paso': '11_egresos_medidas', 'job_id': '11ae1ecc-4566-484d-a4da-ced29983a744', 'segundos': 12.228, 'bytes_procesados': 8219835, 'bytes_facturados': 83886080, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:21:26,567 INFO Ejecutando 12_eventos_base
+2026-12-12 22:21:41,354 INFO {'paso': '12_eventos_base', 'job_id': 'f82344d1-b7ad-4eb6-b512-ea4d1014638f', 'segundos': 14.787, 'bytes_procesados': 77789218, 'bytes_facturados': 136314880, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:21:41,356 INFO Ejecutando 13_controles_base
+2026-12-12 22:22:04,053 INFO {'paso': '13_controles_base', 'job_id': 'f0c4a45f-4105-4e33-a690-a50a10a7944d', 'segundos': 22.697, 'bytes_procesados': 193985836, 'bytes_facturados': 395313152, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:22:04,054 INFO Ejecutando 14_balance_base
+2026-12-12 22:22:25,418 INFO {'paso': '14_balance_base', 'job_id': 'd358921d-8109-4733-8622-4e2fef32a47b', 'segundos': 21.364, 'bytes_procesados': 66099417, 'bytes_facturados': 67108864, 'filas_resultado': 16, 'filas_dml': None}
+2026-12-12 22:22:50,356 INFO Catálogo /home/oscarpago/Semestre 7/Almacenes/Proyecto_Mineria_Datos/entregas/E2_EDA/configuracion/catalogo_cie10.csv: 2071 filas, job ec4a8781-413a-414b-ae29-89f2701787aa
+2026-12-12 22:22:50,359 INFO Ejecutando control_catalogo_cie10
+2026-12-12 22:22:51,198 INFO {'paso': 'control_catalogo_cie10', 'job_id': '445d8933-9684-4124-92a2-9ed07732ad73', 'segundos': 0.839, 'bytes_procesados': 296301, 'bytes_facturados': 10485760, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:22:51,199 INFO Ejecutando control_categorias_datamart
+2026-12-12 22:23:13,888 INFO {'paso': 'control_categorias_datamart', 'job_id': 'cd5ee25f-6523-4f94-8713-728a21a85f00', 'segundos': 22.689, 'bytes_procesados': 10355, 'bytes_facturados': 10485760, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:23:24,727 INFO Catálogo /home/oscarpago/Semestre 7/Almacenes/Proyecto_Mineria_Datos/entregas/E2_EDA/configuracion/territorio.csv: 2475 filas, job 0d5e90ae-c599-443f-b036-a3fb1f03c250
+2026-12-12 22:23:24,729 INFO Ejecutando control_mapa_territorio
+2026-12-12 22:23:35,990 INFO {'paso': 'control_mapa_territorio', 'job_id': '361fae72-1f66-4cb9-88ab-418281fd47fa', 'segundos': 11.261, 'bytes_procesados': 5252361, 'bytes_facturados': 31457280, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:23:35,991 INFO Ejecutando municipio_mapa
+2026-12-12 22:23:50,062 INFO {'paso': 'municipio_mapa', 'job_id': '349b0aff-2953-4f21-8506-b8e7cf91aaed', 'segundos': 14.071, 'bytes_procesados': 10781511, 'bytes_facturados': 20971520, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:23:50,063 INFO Ejecutando control_municipio_mapa
+2026-12-12 22:24:09,357 INFO {'paso': 'control_municipio_mapa', 'job_id': '6ee08808-9889-4f46-ab59-e8308c62f5a3', 'segundos': 19.294, 'bytes_procesados': 316800, 'bytes_facturados': 10485760, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:24:09,358 INFO Ejecutando 15_conteos_preparado
+2026-12-12 22:24:33,890 INFO {'paso': '15_conteos_preparado', 'job_id': '1c261561-40a3-4e56-8e34-f22ea88a1d2d', 'segundos': 24.532, 'bytes_procesados': 405800261, 'bytes_facturados': 406847488, 'filas_resultado': 9, 'filas_dml': None}
+2026-12-12 22:24:33,892 INFO Diferencia metodológica Egresos: 0
+2026-12-12 22:24:33,892 INFO Diferencia metodológica Defunciones: -131
+2026-12-12 22:24:33,892 INFO Catálogos y reglas confirmados según archivos de configuración: True. No implica validación externa de sus fuentes.
+2026-12-12 22:24:33,893 INFO Ejecutando ddl_dw
+2026-12-12 22:24:51,978 INFO {'paso': 'ddl_dw', 'job_id': '12d4db21-063b-4ae8-b666-aefbb14ee459', 'segundos': 18.085, 'bytes_procesados': 0, 'bytes_facturados': 0, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:24:51,982 INFO Ejecutando carga_transaccional
+2026-12-12 22:26:04,186 INFO {'paso': 'carga_transaccional', 'job_id': 'ea32f2c7-5cce-4567-b639-55970eb5095c', 'segundos': 72.204, 'bytes_procesados': 628193799, 'bytes_facturados': 1047527424, 'filas_resultado': None, 'filas_dml': None}
+2026-12-12 22:26:04,188 INFO Ejecutando 01_conteos_dw
+2026-12-12 22:26:10,609 INFO {'paso': '01_conteos_dw', 'job_id': '382b7068-46a9-4d86-9bbb-caf3e05b31e7', 'segundos': 6.421, 'bytes_procesados': 89039229, 'bytes_facturados': 89128960, 'filas_resultado': 7, 'filas_dml': None}
+2026-12-12 22:26:10,610 INFO DW dim_causa_diagnostico: 2072 filas
+2026-12-12 22:26:10,610 INFO DW dim_fecha: 9 filas
+2026-12-12 22:26:10,610 INFO DW dim_municipio: 2520 filas
+2026-12-12 22:26:10,610 INFO DW dim_perfil_demografico: 57 filas
+2026-12-12 22:26:10,610 INFO DW dim_tipo_evento: 3 filas
+2026-12-12 22:26:10,610 INFO DW fact_eventos_salud: 892253 filas
+2026-12-12 22:26:10,610 INFO DW fact_poblacion: 712800 filas
+2026-12-12 22:26:10,611 INFO Ejecutando 02_balance_eventos
+2026-12-12 22:26:30,931 INFO {'paso': '02_balance_eventos', 'job_id': 'bce57e53-b4f8-42b5-92b2-3d09142d61ef', 'segundos': 20.319, 'bytes_procesados': 69814936, 'bytes_facturados': 70254592, 'filas_resultado': 18, 'filas_dml': None}
+2026-12-12 22:26:30,932 INFO Ejecutando 03_balance_poblacion
+2026-12-12 22:26:47,980 INFO {'paso': '03_balance_poblacion', 'job_id': '269adf89-3c8d-4cfb-a896-7dc2af13d388', 'segundos': 17.048, 'bytes_procesados': 41380964, 'bytes_facturados': 52428800, 'filas_resultado': 39600, 'filas_dml': None}
+2026-12-12 22:26:47,983 INFO Ejecutando 04_integridad
+2026-12-12 22:26:51,125 INFO {'paso': '04_integridad', 'job_id': 'c9cf1eb3-91e0-4c03-9330-7c434a6f7f84', 'segundos': 3.142, 'bytes_procesados': 65675032, 'bytes_facturados': 73400320, 'filas_resultado': 17, 'filas_dml': None}
+2026-12-12 22:26:51,138 INFO Ejecutando 05_cobertura_territorial
+2026-12-12 22:27:02,705 INFO {'paso': '05_cobertura_territorial', 'job_id': '2cced8ff-f033-4912-9573-5a6968f6de6e', 'segundos': 11.567, 'bytes_procesados': 28610813, 'bytes_facturados': 41943040, 'filas_resultado': 18, 'filas_dml': None}
+2026-12-12 22:27:02,707 INFO Ejecutando 01_p1_ranking
+2026-12-12 22:31:38,665 INFO {'paso': '01_p1_ranking', 'job_id': '4be34da3-6653-4e73-9dda-05d47712e4e3', 'segundos': 275.958, 'bytes_procesados': 35833355, 'bytes_facturados': 52428800, 'filas_resultado': 372855, 'filas_dml': None}
+2026-12-12 22:31:38,813 INFO Ejecutando 02_p2_indicadores
+2026-12-12 22:31:54,387 INFO {'paso': '02_p2_indicadores', 'job_id': '33c2626b-3dd1-4aac-a5eb-14e6817cbdf5', 'segundos': 15.574, 'bytes_procesados': 22888537, 'bytes_facturados': 41943040, 'filas_resultado': 19800, 'filas_dml': None}
+2026-12-12 22:31:54,401 INFO Ejecutando 03_p3_asociacion
+2026-12-12 22:32:07,816 INFO {'paso': '03_p3_asociacion', 'job_id': '5a1276e3-240a-4633-b646-591fd551d2cf', 'segundos': 13.415, 'bytes_procesados': 58547912, 'bytes_facturados': 73400320, 'filas_resultado': 32, 'filas_dml': None}
+2026-12-12 22:32:07,845 INFO Ejecutando 04_estancia
+2026-12-12 22:32:45,438 INFO {'paso': '04_estancia', 'job_id': '3524307d-2365-4390-a24d-6d6c88255fc6', 'segundos': 37.593, 'bytes_procesados': 31490040, 'bytes_facturados': 32505856, 'filas_resultado': 9, 'filas_dml': None}
+2026-12-12 22:32:45,438 INFO ÉXITO fase completo
+2026-12-12 22:32:45,439 INFO Duración total 1439.90 segundos. Evidencias: entregas/E2_EDA/resultados_pipeline/20261213T040845_541109Z

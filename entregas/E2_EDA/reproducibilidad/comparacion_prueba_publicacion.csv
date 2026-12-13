@@ -1,0 +1,10 @@
+resultado,comparacion,criterio,max_diferencia_absoluta
+01_conteos_dw,OK,exacta,0
+02_balance_eventos,OK,exacta,0
+03_balance_poblacion,OK,exacta,0
+04_integridad,OK,exacta,0
+05_cobertura_territorial,OK,exacta,0
+01_p1_ranking,OK,exacta,0
+02_p2_indicadores,OK,exacta,0
+03_p3_asociacion,OK,tolerancia numerica,2.6367796834847468e-15
+04_estancia,OK,exacta,0

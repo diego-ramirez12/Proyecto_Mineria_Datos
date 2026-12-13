@@ -1,0 +1,31 @@
+## Automatización de la carga del DW y DataMart
+
+La ejecución se organiza en `pipeline.py` a partir de las tablas existentes en staging. Recupera las 13 vistas del notebook 02, ejecuta las tres integraciones, los controles existentes y las consultas de calidad del notebook 03. Las reglas de preparación se contrastan con los resultados anteriores; las discrepancias se documentan en `diferencias_metodologia.csv`.
+
+El DW mantiene el DDL de E1: cinco dimensiones, dos hechos y llaves sustitutas. La carga agrega los eventos después de resolver dimensiones; las afecciones adicionales no multiplican los egresos. La población utiliza el valor de cada quinquenio; `POB_TOTAL` es un control. Las medidas hospitalarias se documentan según la configuración y su grado de verificación.
+
+### Evidencias de ejecución (completar con resultados reales)
+
+| Tabla | Filas corrida 1 | Filas corrida 2 | Coinciden |
+|---|---:|---:|---|
+| dim_fecha | Pendiente | Pendiente | Pendiente |
+| dim_municipio | Pendiente | Pendiente | Pendiente |
+| dim_causa_diagnostico | Pendiente | Pendiente | Pendiente |
+| dim_perfil_demografico | Pendiente | Pendiente | Pendiente |
+| dim_tipo_evento | Pendiente | Pendiente | Pendiente |
+| fact_eventos_salud | Pendiente | Pendiente | Pendiente |
+| fact_poblacion | Pendiente | Pendiente | Pendiente |
+
+- Conteos de eventos por fuente y año: completar desde `02_balance_eventos.csv`.
+- Conciliación de población por municipio, sexo y año: completar desde `03_balance_poblacion.csv`.
+- Integridad de llaves y grano: completar desde `04_integridad.csv`.
+- Tiempos y jobs de las dos corridas: completar desde `pasos.json` y `pipeline.log`.
+- Prueba de idempotencia: completar desde `comparacion_corridas.csv`.
+
+### Consultas DataMart
+
+P1: ranking de las categorías observadas por municipio, año y tipo, con `DENSE_RANK`. Incluir una tabla de ejemplo e interpretación real. P2: estructura quinquenal, porcentaje de mayores de 65, índices de envejecimiento, dependencia y relación hombres-mujeres. Incluir resultados e interpretación real. P3: asociaciones de la proporción de mayores con las cuotas de I21 (defunciones) y O80 (egresos) entre municipios, con umbrales 1 y 20 eventos. Reportar Pearson y Spearman, tamaño de grupo y sensibilidad al umbral; no implica causalidad ni tasa poblacional. La consulta adicional de estancias usa suma de días válidos y su denominador correspondiente.
+
+### Limitaciones y alcance
+
+Completar con el estado real de la verificación CIE-10, correspondencias territoriales y vigencias SCD 2, catálogos DGIS y decisiones de limpieza y preparación de datos. Si se emplea la configuración provisional, indicar que las versiones son cortes anuales CONAPO, las categorías solo están validadas sintácticamente y las defunciones hospitalarias no confirmadas quedan nulas. Distinguir el dataset de prueba del DW definitivo. No afirmar reproducción desde archivos originales; la ejecución comienza en staging. No presentar resultados de muestras como tasas poblacionales sin una justificación inferencial.
